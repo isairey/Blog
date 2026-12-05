@@ -1,0 +1,325 @@
+
+/* =========================================
+   DROPDOWN BASE
+========================================= */
+
+.dropdown {
+  position: relative;
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.dropdown--full-width {
+  width: 100%;
+}
+
+.dropdown--disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* =========================================
+   DEFAULT TRIGGER
+========================================= */
+
+.dropdown__default-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 9px 14px;
+
+  color: var(--color-text, #222222);
+  background: var(--color-surface, #ffffff);
+
+  border: 1px solid var(--color-border, #e5e5e5);
+  border-radius: var(--radius-md, 8px);
+
+  font: inherit;
+  cursor: pointer;
+
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
+}
+
+.dropdown__default-trigger:hover {
+  background: var(--color-surface-secondary, #f5f5f5);
+}
+
+.dropdown__default-trigger:focus-visible {
+  outline: 2px solid var(--color-primary, #6366f1);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   MENU
+========================================= */
+
+.dropdown__menu {
+  position: absolute;
+  z-index: 1100;
+
+  min-width: 200px;
+  max-width: min(320px, calc(100vw - 32px));
+  max-height: min(400px, calc(100vh - 32px));
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  padding: 6px;
+
+  color: var(--color-text, #222222);
+  background: var(--color-surface, #ffffff);
+
+  border: 1px solid var(--color-border, #e5e5e5);
+  border-radius: var(--radius-lg, 12px);
+
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.08),
+    0 2px 6px rgba(0, 0, 0, 0.04);
+
+  animation: dropdown-appear 150ms ease;
+}
+
+.dropdown--full-width .dropdown__menu {
+  width: 100%;
+}
+
+/* =========================================
+   POSITIONS
+========================================= */
+
+.dropdown--bottom-left .dropdown__menu {
+  top: calc(100% + 8px);
+  left: 0;
+}
+
+.dropdown--bottom-right .dropdown__menu {
+  top: calc(100% + 8px);
+  right: 0;
+}
+
+.dropdown--top-left .dropdown__menu {
+  bottom: calc(100% + 8px);
+  left: 0;
+}
+
+.dropdown--top-right .dropdown__menu {
+  right: 0;
+  bottom: calc(100% + 8px);
+}
+
+/* =========================================
+   MENU ITEM
+========================================= */
+
+.dropdown__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 38px;
+
+  padding: 9px 10px;
+
+  color: var(--color-text, #222222);
+  background: transparent;
+
+  border: none;
+  border-radius: var(--radius-sm, 6px);
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 140ms ease,
+    color 140ms ease;
+}
+
+.dropdown__item:hover:not(:disabled) {
+  background: var(--color-surface-secondary, #f5f5f5);
+}
+
+.dropdown__item:focus-visible {
+  outline: 2px solid var(--color-primary, #6366f1);
+  outline-offset: -2px;
+}
+
+.dropdown__item:disabled,
+.dropdown__item--disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   ITEM ICON
+========================================= */
+
+.dropdown__item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 18px;
+  height: 18px;
+
+  flex-shrink: 0;
+
+  color: var(--color-text-secondary, #737373);
+}
+
+.dropdown__item-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* =========================================
+   ITEM CONTENT
+========================================= */
+
+.dropdown__item-content {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  min-width: 0;
+}
+
+.dropdown__item-label {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropdown__item-description {
+  display: block;
+
+  color: var(--color-text-secondary, #737373);
+
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* =========================================
+   DANGER ITEM
+========================================= */
+
+.dropdown__item--danger {
+  color: var(--color-danger, #dc2626);
+}
+
+.dropdown__item--danger .dropdown__item-icon {
+  color: inherit;
+}
+
+.dropdown__item--danger:hover:not(:disabled) {
+  background: var(--color-danger-soft, #fef2f2);
+}
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.dropdown__divider {
+  height: 1px;
+  margin: 5px 4px;
+
+  background: var(--color-border, #e5e5e5);
+}
+
+/* =========================================
+   GROUPS
+========================================= */
+
+.dropdown__group {
+  padding: 3px 0;
+}
+
+.dropdown__group-label {
+  padding: 8px 10px 5px;
+
+  color: var(--color-text-secondary, #737373);
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   HEADER AND FOOTER
+========================================= */
+
+.dropdown__header,
+.dropdown__footer {
+  padding: 10px;
+
+  font-size: 12px;
+}
+
+.dropdown__header {
+  border-bottom: 1px solid var(--color-border, #e5e5e5);
+}
+
+.dropdown__footer {
+  border-top: 1px solid var(--color-border, #e5e5e5);
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.dropdown__empty {
+  padding: 18px 12px;
+
+  color: var(--color-text-secondary, #737373);
+
+  font-size: 12px;
+  text-align: center;
+}
+
+/* =========================================
+   ANIMATION
+========================================= */
+
+@keyframes dropdown-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 480px) {
+  .dropdown__menu {
+    min-width: 180px;
+    max-width: calc(100vw - 24px);
+  }
+
+  .dropdown__item {
+    min-height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropdown__menu {
+    animation: none;
+  }
+}

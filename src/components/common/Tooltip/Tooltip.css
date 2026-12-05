@@ -1,0 +1,224 @@
+
+/* =========================================
+   TOOLTIP
+========================================= */
+
+.tooltip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.tooltip--disabled {
+  pointer-events: auto;
+}
+
+/* =========================================
+   TOOLTIP CONTENT
+========================================= */
+
+.tooltip__content {
+  position: absolute;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: max-content;
+  max-width: 240px;
+
+  padding: 8px 12px;
+
+  color: var(--color-tooltip-text, #ffffff);
+  background: var(--color-tooltip-bg, #252525);
+
+  border: 1px solid
+    var(--color-tooltip-border, transparent);
+
+  border-radius: var(--radius-sm, 6px);
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+
+  white-space: normal;
+  overflow-wrap: break-word;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    opacity 160ms ease,
+    visibility 160ms ease,
+    transform 160ms ease;
+}
+
+.tooltip__text {
+  display: block;
+  width: 100%;
+}
+
+/* =========================================
+   VISIBILITY
+========================================= */
+
+.tooltip--visible .tooltip__content {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* =========================================
+   POSITION: TOP
+========================================= */
+
+.tooltip--top .tooltip__content {
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translate(-50%, 4px);
+}
+
+.tooltip--top.tooltip--visible .tooltip__content {
+  transform: translate(-50%, 0);
+}
+
+/* =========================================
+   POSITION: BOTTOM
+========================================= */
+
+.tooltip--bottom .tooltip__content {
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translate(-50%, -4px);
+}
+
+.tooltip--bottom.tooltip--visible .tooltip__content {
+  transform: translate(-50%, 0);
+}
+
+/* =========================================
+   POSITION: LEFT
+========================================= */
+
+.tooltip--left .tooltip__content {
+  top: 50%;
+  right: calc(100% + 10px);
+  transform: translate(4px, -50%);
+}
+
+.tooltip--left.tooltip--visible .tooltip__content {
+  transform: translate(0, -50%);
+}
+
+/* =========================================
+   POSITION: RIGHT
+========================================= */
+
+.tooltip--right .tooltip__content {
+  top: 50%;
+  left: calc(100% + 10px);
+  transform: translate(-4px, -50%);
+}
+
+.tooltip--right.tooltip--visible .tooltip__content {
+  transform: translate(0, -50%);
+}
+
+/* =========================================
+   ARROW
+========================================= */
+
+.tooltip__arrow {
+  position: absolute;
+
+  width: 8px;
+  height: 8px;
+
+  background: var(--color-tooltip-bg, #252525);
+
+  transform: rotate(45deg);
+}
+
+/* Top arrow */
+
+.tooltip--top .tooltip__arrow {
+  bottom: -4px;
+  left: calc(50% - 4px);
+}
+
+/* Bottom arrow */
+
+.tooltip--bottom .tooltip__arrow {
+  top: -4px;
+  left: calc(50% - 4px);
+}
+
+/* Left arrow */
+
+.tooltip--left .tooltip__arrow {
+  top: calc(50% - 4px);
+  right: -4px;
+}
+
+/* Right arrow */
+
+.tooltip--right .tooltip__arrow {
+  top: calc(50% - 4px);
+  left: -4px;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.tooltip:focus-visible {
+  outline: none;
+}
+
+.tooltip:focus-within .tooltip__content {
+  opacity: 1;
+  visibility: visible;
+}
+
+.tooltip:focus-within.tooltip--top .tooltip__content {
+  transform: translate(-50%, 0);
+}
+
+.tooltip:focus-within.tooltip--bottom .tooltip__content {
+  transform: translate(-50%, 0);
+}
+
+.tooltip:focus-within.tooltip--left .tooltip__content {
+  transform: translate(0, -50%);
+}
+
+.tooltip:focus-within.tooltip--right .tooltip__content {
+  transform: translate(0, -50%);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 480px) {
+  .tooltip__content {
+    max-width: min(220px, calc(100vw - 32px));
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .tooltip__content {
+    transition: none;
+  }
+}

@@ -1,11 +1,36 @@
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
 
-// https://vite.dev/config/
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { fileURLToPath, URL } from 'node:url';
+
 export default defineConfig({
-  devtools: {
-    // Remove this `apply` property to enable devtools for build as well
-    apply: 'serve',
+  plugins: [
+    react(),
+  ],
+
+  resolve: {
+    alias: {
+      '@': fileURLToPath(
+        new URL('./src', import.meta.url),
+      ),
+    },
   },
-  plugins: [react()],
-})
+
+  server: {
+    host: '0.0.0.0',
+    port: 5173,
+    strictPort: false,
+    open: true,
+  },
+
+  preview: {
+    host: '0.0.0.0',
+    port: 4173,
+  },
+
+  build: {
+    outDir: 'dist',
+    sourcemap: false,
+    emptyOutDir: true,
+  },
+});

@@ -1,0 +1,225 @@
+
+/* ==========================================
+   INPUT CONTAINER
+========================================== */
+
+.input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.input-container--full-width {
+  width: 100%;
+}
+
+/* ==========================================
+   LABEL
+========================================== */
+
+.input-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text, #171717);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.input-required {
+  color: #dc2626;
+}
+
+/* ==========================================
+   INPUT WRAPPER
+========================================== */
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border: 1px solid var(--color-border, #d4d4d4);
+  border-radius: var(--radius-md, 8px);
+  background: var(--color-background, #ffffff);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.input-wrapper:focus-within {
+  border-color: var(--color-primary, #2563eb);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--color-primary, #2563eb) 15%, transparent);
+}
+
+/* ==========================================
+   VARIANTS
+========================================== */
+
+.input-wrapper--default {
+  background: var(--color-background, #ffffff);
+}
+
+.input-wrapper--filled {
+  background: var(--color-surface-secondary, #f5f5f5);
+  border-color: transparent;
+}
+
+.input-wrapper--outlined {
+  background: transparent;
+  border-width: 1.5px;
+}
+
+/* ==========================================
+   SIZES
+========================================== */
+
+.input-wrapper--small {
+  min-height: 34px;
+}
+
+.input-wrapper--medium {
+  min-height: 44px;
+}
+
+.input-wrapper--large {
+  min-height: 52px;
+}
+
+/* ==========================================
+   INPUT FIELD
+========================================== */
+
+.input-field {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-text, #171717);
+  font-family: inherit;
+}
+
+.input-wrapper--small .input-field {
+  padding: 7px 10px;
+  font-size: 13px;
+}
+
+.input-wrapper--medium .input-field {
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+.input-wrapper--large .input-field {
+  padding: 13px 14px;
+  font-size: 16px;
+}
+
+.input-field::placeholder {
+  color: var(--color-text-secondary, #a3a3a3);
+  opacity: 1;
+}
+
+/* ==========================================
+   ICONS
+========================================== */
+
+.input-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-text-secondary, #737373);
+}
+
+.input-icon--left {
+  padding-left: 12px;
+}
+
+.input-icon--right {
+  padding-right: 12px;
+}
+
+/* ==========================================
+   ERROR STATE
+========================================== */
+
+.input-wrapper--error {
+  border-color: #dc2626;
+}
+
+.input-wrapper--error:focus-within {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgb(220 38 38 / 12%);
+}
+
+.input-message {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.input-message--error {
+  color: #dc2626;
+}
+
+.input-message--helper {
+  color: var(--color-text-secondary, #737373);
+}
+
+/* ==========================================
+   DISABLED STATE
+========================================== */
+
+.input-wrapper--disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.input-wrapper--disabled .input-field {
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   LOADING
+========================================== */
+
+.input-loader {
+  width: 16px;
+  height: 16px;
+  margin-right: 12px;
+  border: 2px solid var(--color-border, #d4d4d4);
+  border-top-color: var(--color-primary, #2563eb);
+  border-radius: 50%;
+  animation: input-spin 0.7s linear infinite;
+}
+
+.input-wrapper--loading {
+  cursor: wait;
+}
+
+@keyframes input-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.input-field:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input-wrapper {
+    transition: none;
+  }
+
+  .input-loader {
+    animation-duration: 1.5s;
+  }
+}

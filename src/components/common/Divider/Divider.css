@@ -1,0 +1,170 @@
+
+/* =========================================
+   DIVIDER BASE
+========================================= */
+
+.divider {
+  --divider-thickness: 1px;
+  --divider-color: var(--color-border, #e5e5e5);
+  --divider-spacing: 16px;
+
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+
+  color: var(--color-text-secondary, #737373);
+}
+
+/* =========================================
+   HORIZONTAL
+========================================= */
+
+.divider--horizontal {
+  width: 100%;
+  flex-direction: row;
+
+  margin-top: var(--divider-spacing);
+  margin-bottom: var(--divider-spacing);
+}
+
+.divider--horizontal .divider__line {
+  width: 100%;
+  height: var(--divider-thickness);
+}
+
+/* =========================================
+   VERTICAL
+========================================= */
+
+.divider--vertical {
+  align-self: stretch;
+  flex-direction: column;
+
+  min-height: 24px;
+
+  margin-left: var(--divider-spacing);
+  margin-right: var(--divider-spacing);
+}
+
+.divider--vertical .divider__line {
+  width: var(--divider-thickness);
+  height: 100%;
+  min-height: 24px;
+}
+
+/* =========================================
+   LINE
+========================================= */
+
+.divider__line {
+  display: block;
+  flex: 1;
+
+  background-color: var(--divider-color);
+}
+
+/* =========================================
+   VARIANTS
+========================================= */
+
+.divider--solid .divider__line {
+  border: none;
+}
+
+.divider--dashed .divider__line {
+  background: none;
+  border-top: var(--divider-thickness) dashed var(--divider-color);
+}
+
+.divider--dotted .divider__line {
+  background: none;
+  border-top: var(--divider-thickness) dotted var(--divider-color);
+}
+
+.divider--vertical.divider--dashed .divider__line {
+  border-top: none;
+  border-left: var(--divider-thickness) dashed var(--divider-color);
+}
+
+.divider--vertical.divider--dotted .divider__line {
+  border-top: none;
+  border-left: var(--divider-thickness) dotted var(--divider-color);
+}
+
+/* =========================================
+   LABEL
+========================================= */
+
+.divider--with-label {
+  gap: 12px;
+}
+
+.divider__label {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+
+  color: var(--color-text-secondary, #737373);
+
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* =========================================
+   LABEL POSITIONS
+========================================= */
+
+.divider--label-left .divider__line:first-child {
+  flex: 0 0 24px;
+}
+
+.divider--label-center .divider__line {
+  flex: 1;
+}
+
+.divider--label-right .divider__line:last-child {
+  flex: 0 0 24px;
+}
+
+/* =========================================
+   SPACING
+========================================= */
+
+.divider--spacing-none {
+  --divider-spacing: 0;
+}
+
+.divider--spacing-small {
+  --divider-spacing: 8px;
+}
+
+.divider--spacing-medium {
+  --divider-spacing: 16px;
+}
+
+.divider--spacing-large {
+  --divider-spacing: 24px;
+}
+
+/* =========================================
+   VERTICAL LABEL
+========================================= */
+
+.divider--vertical.divider--with-label {
+  min-height: 80px;
+}
+
+.divider--vertical .divider__label {
+  writing-mode: vertical-rl;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (forced-colors: active) {
+  .divider__line {
+    background: CanvasText;
+  }
+}
