@@ -1,0 +1,174 @@
+
+/* =========================================
+   PROJECTS SECTION
+========================================= */
+
+.projects-section {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: 6rem 0;
+  overflow: hidden;
+}
+
+.projects-section__container {
+  display: flex;
+  flex-direction: column;
+  width: min(100% - 3rem, 1200px);
+  margin-inline: auto;
+  gap: 4rem;
+}
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.projects-section__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.projects-section__heading {
+  max-width: 720px;
+}
+
+.projects-section__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  color: var(--color-primary, #6366f1);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.projects-section__title {
+  margin: 0;
+  color: var(--color-text-primary, #171717);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 750;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.projects-section__description {
+  max-width: 650px;
+  margin: 1.25rem 0 0;
+  color: var(--color-text-secondary, #737373);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* =========================================
+   FEATURED PROJECT
+========================================= */
+
+.projects-section__featured {
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   PROJECT CATALOG
+========================================= */
+
+.projects-section__catalog {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.projects-section__catalog-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.projects-section__subtitle {
+  margin: 0;
+  color: var(--color-text-primary, #171717);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+
+.projects-section__supporting-text {
+  margin: 0.5rem 0 0;
+  color: var(--color-text-secondary, #737373);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* =========================================
+   FILTERS
+========================================= */
+
+.projects-section__catalog > * {
+  min-width: 0;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+  .projects-section {
+    padding: 5rem 0;
+  }
+
+  .projects-section__container {
+    gap: 3.5rem;
+  }
+
+  .projects-section__description {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .projects-section {
+    padding: 3.5rem 0;
+  }
+
+  .projects-section__container {
+    width: calc(100% - 2rem);
+    gap: 2.75rem;
+  }
+
+  .projects-section__catalog {
+    gap: 1.5rem;
+  }
+
+  .projects-section__description {
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .projects-section__catalog-header {
+    align-items: flex-start;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-section *,
+  .projects-section *::before,
+  .projects-section *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

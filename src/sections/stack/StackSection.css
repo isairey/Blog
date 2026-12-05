@@ -1,0 +1,229 @@
+
+/* =========================================
+   STACK SECTION
+========================================= */
+
+.stack-section {
+  position: relative;
+  width: 100%;
+  padding: 6rem 0;
+  overflow: hidden;
+}
+
+/* =========================================
+   CONTAINER
+========================================= */
+
+.stack-section__container {
+  width: min(100% - 3rem, 1200px);
+  margin-inline: auto;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.stack-section__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 3.5rem;
+}
+
+.stack-section__heading {
+  max-width: 760px;
+}
+
+.stack-section__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  color: var(--color-primary, #2563eb);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.stack-section__title {
+  margin: 0;
+  color: var(--color-text, #171717);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+.stack-section__description {
+  max-width: 680px;
+  margin: 1.25rem 0 0;
+  color: var(--color-text-secondary, #737373);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* =========================================
+   FILTERS
+========================================= */
+
+.stack-section__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 3rem;
+}
+
+/* =========================================
+   CATEGORY SECTIONS
+========================================= */
+
+.stack-section__category {
+  margin-bottom: 3.5rem;
+}
+
+.stack-section__category:last-of-type {
+  margin-bottom: 0;
+}
+
+/* =========================================
+   TECHNOLOGY GRID
+========================================= */
+
+.stack-section__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.stack-section__footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-border, #e5e5e5);
+  text-align: center;
+}
+
+.stack-section__footer-text {
+  max-width: 600px;
+  margin: 0;
+  color: var(--color-text-secondary, #737373);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* =========================================
+   RESPONSIVE: LARGE TABLETS
+========================================= */
+
+@media (max-width: 1024px) {
+  .stack-section {
+    padding: 5rem 0;
+  }
+
+  .stack-section__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .stack-section__header {
+    margin-bottom: 3rem;
+  }
+}
+
+/* =========================================
+   RESPONSIVE: TABLETS
+========================================= */
+
+@media (max-width: 768px) {
+  .stack-section {
+    padding: 4.5rem 0;
+  }
+
+  .stack-section__container {
+    width: min(100% - 2.5rem, 1200px);
+  }
+
+  .stack-section__header {
+    margin-bottom: 2.5rem;
+  }
+
+  .stack-section__description {
+    font-size: 1rem;
+  }
+
+  .stack-section__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .stack-section__category {
+    margin-bottom: 2.75rem;
+  }
+}
+
+/* =========================================
+   RESPONSIVE: MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .stack-section {
+    padding: 3.5rem 0;
+  }
+
+  .stack-section__container {
+    width: min(100% - 2rem, 1200px);
+  }
+
+  .stack-section__title {
+    font-size: 2rem;
+  }
+
+  .stack-section__description {
+    margin-top: 1rem;
+    font-size: 0.94rem;
+    line-height: 1.7;
+  }
+
+  .stack-section__filters {
+    gap: 0.5rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .stack-section__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .stack-section__category {
+    margin-bottom: 2.25rem;
+  }
+
+  .stack-section__footer {
+    margin-top: 2.75rem;
+  }
+
+  .stack-section__footer-text {
+    font-size: 0.88rem;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-section *,
+  .stack-section *::before,
+  .stack-section *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

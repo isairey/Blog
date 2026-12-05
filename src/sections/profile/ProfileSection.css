@@ -1,0 +1,82 @@
+
+/* ============================================
+   DEVBLOG — PROFILE SECTION
+   Main section layout
+============================================ */
+
+.profile-section {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  padding: 6rem 0;
+
+  overflow: hidden;
+}
+
+/* ============================================
+   PROFILE CONTAINER
+============================================ */
+
+.profile-section__container {
+  display: flex;
+  flex-direction: column;
+
+  width: min(100% - 3rem, 1200px);
+  margin-inline: auto;
+
+  gap: 3.5rem;
+}
+
+/* ============================================
+   PROFILE CONTENT BLOCKS
+============================================ */
+
+.profile-section__container > * {
+  min-width: 0;
+  width: 100%;
+}
+
+/* ============================================
+   RESPONSIVE — TABLETS
+============================================ */
+
+@media (max-width: 900px) {
+  .profile-section {
+    padding: 5rem 0;
+  }
+
+  .profile-section__container {
+    gap: 3rem;
+  }
+}
+
+/* ============================================
+   RESPONSIVE — MOBILE
+============================================ */
+
+@media (max-width: 600px) {
+  .profile-section {
+    padding: 3.5rem 0;
+  }
+
+  .profile-section__container {
+    width: calc(100% - 2rem);
+    gap: 2.5rem;
+  }
+}
+
+/* ============================================
+   ACCESSIBILITY
+============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-section *,
+  .profile-section *::before,
+  .profile-section *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

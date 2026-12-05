@@ -1,233 +1,252 @@
 
 /* ==========================================================================
    DevBlog — Global Styles
-   Application structure, shared elements and global visual foundations
+   Global layout, visual foundations and shared components
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   1. ROOT APPLICATION
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   01. ROOT APPLICATION
+   ========================================================================== */
 
 html {
+  width: 100%;
   min-width: 320px;
   min-height: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: var(--header-height);
+  scroll-padding-top: var(--header-height, 72px);
+  background-color: var(--color-background, #ffffff);
 }
 
 body {
+  width: 100%;
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
   overflow-x: hidden;
-  color: var(--color-text-primary);
-  background: var(--color-background);
+  color: var(--color-text-primary, #0f172a);
+  background-color: var(--color-background, #ffffff);
+  font-family: var(--font-family-base, sans-serif);
+  font-size: var(--font-size-base, 16px);
+  line-height: var(--line-height-normal, 1.5);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 #root {
   display: flex;
   flex-direction: column;
+  width: 100%;
   min-height: 100vh;
   isolation: isolate;
 }
 
-/* --------------------------------------------------------------------------
-   2. MAIN APPLICATION LAYOUT
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   02. APPLICATION LAYOUT
+   ========================================================================== */
 
 .app {
   display: flex;
   flex: 1;
   flex-direction: column;
-  min-height: 100vh;
   width: 100%;
+  min-height: 100vh;
+  background-color: var(--color-background);
 }
 
 .app-main {
   flex: 1;
   width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+  background-color: var(--color-background);
 }
 
 .app-content {
   width: 100%;
-  max-width: var(--container-xl);
+  max-width: var(--container-xl, 1200px);
   margin-inline: auto;
-  padding-inline: var(--spacing-6);
+  padding-inline: var(--spacing-6, 24px);
 }
 
-/* --------------------------------------------------------------------------
-   3. CONTAINERS
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   03. CONTAINERS
+   ========================================================================== */
 
 .container {
   width: 100%;
-  max-width: var(--container-xl);
+  max-width: var(--container-xl, 1200px);
   margin-inline: auto;
-  padding-inline: var(--spacing-6);
+  padding-inline: var(--spacing-6, 24px);
 }
 
 .container-xs {
-  max-width: var(--container-xs);
+  max-width: var(--container-xs, 480px);
 }
 
 .container-sm {
-  max-width: var(--container-sm);
+  max-width: var(--container-sm, 640px);
 }
 
 .container-md {
-  max-width: var(--container-md);
+  max-width: var(--container-md, 768px);
 }
 
 .container-lg {
-  max-width: var(--container-lg);
+  max-width: var(--container-lg, 1024px);
 }
 
 .container-xl {
-  max-width: var(--container-xl);
+  max-width: var(--container-xl, 1200px);
 }
 
 .container-2xl {
-  max-width: var(--container-2xl);
+  max-width: var(--container-2xl, 1400px);
 }
 
 .container-full {
-  max-width: var(--container-full);
+  max-width: 100%;
 }
 
 .container-fluid {
   width: 100%;
   max-width: none;
-  padding-inline: var(--spacing-6);
+  padding-inline: var(--spacing-6, 24px);
 }
 
-/* --------------------------------------------------------------------------
-   4. SECTIONS
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   04. SECTIONS
+   ========================================================================== */
 
 .section {
   position: relative;
   width: 100%;
-  padding-block: var(--section-spacing);
+  padding-block: var(--section-spacing, 96px);
 }
 
 .section-inner {
   width: 100%;
-  max-width: var(--container-xl);
+  max-width: var(--container-xl, 1200px);
   margin-inline: auto;
-  padding-inline: var(--spacing-6);
+  padding-inline: var(--spacing-6, 24px);
 }
 
 .section-header {
   max-width: 720px;
-  margin-bottom: var(--spacing-10);
+  margin-bottom: var(--spacing-10, 40px);
 }
 
 .section-title {
-  margin-bottom: var(--spacing-4);
+  margin: 0 0 var(--spacing-4, 16px);
   color: var(--color-text-primary);
+  font-family: var(--font-family-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: var(--font-weight-bold, 700);
+  line-height: var(--line-height-tight, 1.15);
+  letter-spacing: var(--letter-spacing-tight, -0.04em);
 }
 
 .section-description {
   max-width: 640px;
+  margin: 0;
   color: var(--color-text-secondary);
-  font-size: var(--font-size-lg);
-  line-height: var(--line-height-relaxed);
+  font-size: var(--font-size-lg, 1.25rem);
+  line-height: var(--line-height-relaxed, 1.75);
 }
 
 .section-subtitle {
-  margin-bottom: var(--spacing-3);
+  margin: 0 0 var(--spacing-3, 12px);
   color: var(--color-text-tertiary);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.1em;
+  font-size: var(--font-size-sm, 0.875rem);
+  font-weight: var(--font-weight-semibold, 600);
+  letter-spacing: var(--letter-spacing-wider, 0.08em);
   text-transform: uppercase;
 }
 
-/* --------------------------------------------------------------------------
-   5. SURFACES
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   05. SURFACES
+   ========================================================================== */
 
 .surface {
   color: var(--color-text-primary);
-  background-color: var(--color-surface);
+  background-color: var(--color-surface, #ffffff);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-lg, 14px);
 }
 
 .surface-secondary {
-  background-color: var(--color-surface-secondary);
+  background-color: var(--color-surface-secondary, #f8fafc);
 }
 
 .surface-tertiary {
-  background-color: var(--color-surface-tertiary);
+  background-color: var(--color-surface-tertiary, #f1f5f9);
 }
 
 .surface-elevated {
-  background-color: var(--color-background-elevated);
-  box-shadow: var(--shadow-theme-md);
+  background-color: var(--color-background-elevated, #ffffff);
+  box-shadow: var(--shadow-theme-md, var(--shadow-md));
 }
 
 .surface-interactive {
   transition:
-    background-color var(--transition-normal) var(--ease-out),
-    border-color var(--transition-normal) var(--ease-out),
-    box-shadow var(--transition-normal) var(--ease-out),
-    transform var(--transition-normal) var(--ease-out);
+    background-color var(--transition-normal, 250ms ease),
+    border-color var(--transition-normal, 250ms ease),
+    box-shadow var(--transition-normal, 250ms ease),
+    transform var(--transition-normal, 250ms ease);
 }
 
 .surface-interactive:hover {
-  background-color: var(--color-card-hover);
+  background-color: var(--color-card-hover, #ffffff);
   border-color: var(--color-border-strong);
-  box-shadow: var(--shadow-theme-md);
+  box-shadow: var(--shadow-theme-md, var(--shadow-md));
 }
 
-/* --------------------------------------------------------------------------
-   6. CARDS
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   06. CARDS
+   ========================================================================== */
 
 .card {
   overflow: hidden;
   color: var(--color-text-primary);
-  background-color: var(--color-card);
-  border: 1px solid var(--color-card-border);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-theme-sm);
+  background-color: var(--color-card, #ffffff);
+  border: 1px solid var(--color-card-border, #e2e8f0);
+  border-radius: var(--radius-xl, 20px);
+  box-shadow: var(--shadow-theme-sm, var(--shadow-sm));
 }
 
 .card-header {
-  padding: var(--spacing-5);
+  padding: var(--spacing-5, 20px);
   border-bottom: 1px solid var(--color-border);
 }
 
 .card-body {
-  padding: var(--spacing-5);
+  padding: var(--spacing-5, 20px);
 }
 
 .card-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-4);
-  padding: var(--spacing-5);
+  gap: var(--spacing-4, 16px);
+  padding: var(--spacing-5, 20px);
   border-top: 1px solid var(--color-border);
 }
 
 .card-interactive {
   transition:
-    transform var(--transition-normal) var(--ease-out),
-    box-shadow var(--transition-normal) var(--ease-out),
-    border-color var(--transition-normal) var(--ease-out);
+    transform var(--transition-normal, 250ms ease),
+    box-shadow var(--transition-normal, 250ms ease),
+    border-color var(--transition-normal, 250ms ease);
 }
 
 .card-interactive:hover {
   transform: translateY(-3px);
   border-color: var(--color-border-strong);
-  box-shadow: var(--shadow-theme-lg);
+  box-shadow: var(--shadow-theme-lg, var(--shadow-lg));
 }
 
-/* --------------------------------------------------------------------------
-   7. IMAGES AND MEDIA
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   07. IMAGES AND MEDIA
+   ========================================================================== */
 
 img,
 picture,
@@ -256,13 +275,13 @@ img {
 
 .image-rounded {
   overflow: hidden;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-lg, 14px);
 }
 
 .image-circle {
   overflow: hidden;
-  border-radius: var(--radius-full);
   aspect-ratio: 1;
+  border-radius: var(--radius-full, 9999px);
 }
 
 .avatar {
@@ -271,8 +290,8 @@ img {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  width: var(--avatar-size-md);
-  height: var(--avatar-size-md);
+  width: var(--avatar-size-md, 44px);
+  height: var(--avatar-size-md, 44px);
   color: var(--color-text-secondary);
   background-color: var(--color-background-tertiary);
   border-radius: var(--radius-full);
@@ -285,23 +304,23 @@ img {
 }
 
 .avatar-sm {
-  width: var(--avatar-size-sm);
-  height: var(--avatar-size-sm);
+  width: var(--avatar-size-sm, 32px);
+  height: var(--avatar-size-sm, 32px);
 }
 
 .avatar-lg {
-  width: var(--avatar-size-lg);
-  height: var(--avatar-size-lg);
+  width: var(--avatar-size-lg, 64px);
+  height: var(--avatar-size-lg, 64px);
 }
 
 .avatar-xl {
-  width: var(--avatar-size-xl);
-  height: var(--avatar-size-xl);
+  width: var(--avatar-size-xl, 96px);
+  height: var(--avatar-size-xl, 96px);
 }
 
-/* --------------------------------------------------------------------------
-   8. BUTTONS
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   08. BUTTONS
+   ========================================================================== */
 
 button {
   font: inherit;
@@ -315,29 +334,29 @@ button,
 button:disabled,
 [role="button"][aria-disabled="true"] {
   cursor: not-allowed;
-  opacity: 0.55;
+  opacity: var(--opacity-disabled, 0.5);
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--spacing-2);
-  min-height: var(--button-height-md);
-  padding: var(--spacing-2) var(--spacing-4);
+  gap: var(--spacing-2, 8px);
+  min-height: var(--button-height-md, 44px);
+  padding: var(--spacing-2, 8px) var(--spacing-4, 16px);
   color: var(--color-text-primary);
   background-color: var(--color-background-secondary);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
+  border-radius: var(--radius-md, 10px);
+  font-size: var(--font-size-sm, 14px);
+  font-weight: var(--font-weight-semibold, 600);
   line-height: 1.2;
   text-align: center;
   transition:
-    color var(--transition-fast) var(--ease-out),
-    background-color var(--transition-fast) var(--ease-out),
-    border-color var(--transition-fast) var(--ease-out),
-    transform var(--transition-fast) var(--ease-out);
+    color var(--transition-fast, 150ms ease),
+    background-color var(--transition-fast, 150ms ease),
+    border-color var(--transition-fast, 150ms ease),
+    transform var(--transition-fast, 150ms ease);
 }
 
 .btn:hover:not(:disabled) {
@@ -346,7 +365,7 @@ button:disabled,
 }
 
 .btn:active:not(:disabled) {
-  transform: scale(0.98);
+  transform: scale(var(--state-active-scale, 0.98));
 }
 
 .btn-primary {
@@ -379,20 +398,20 @@ button:disabled,
 }
 
 .btn-sm {
-  min-height: var(--button-height-sm);
-  padding: var(--spacing-1) var(--spacing-3);
-  font-size: var(--font-size-xs);
+  min-height: var(--button-height-sm, 36px);
+  padding: var(--spacing-1, 4px) var(--spacing-3, 12px);
+  font-size: var(--font-size-xs, 12px);
 }
 
 .btn-lg {
-  min-height: var(--button-height-lg);
-  padding: var(--spacing-3) var(--spacing-6);
-  font-size: var(--font-size-base);
+  min-height: var(--button-height-lg, 52px);
+  padding: var(--spacing-3, 12px) var(--spacing-6, 24px);
+  font-size: var(--font-size-base, 16px);
 }
 
-/* --------------------------------------------------------------------------
-   9. FORM ELEMENTS
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   09. FORM ELEMENTS
+   ========================================================================== */
 
 input,
 textarea,
@@ -405,16 +424,16 @@ select {
 .textarea,
 .select {
   width: 100%;
-  min-height: var(--input-height-md);
-  padding: var(--spacing-3) var(--spacing-4);
+  min-height: var(--input-height, 44px);
+  padding: var(--spacing-3, 12px) var(--spacing-4, 16px);
   color: var(--color-text-primary);
-  background-color: var(--color-input-background);
-  border: 1px solid var(--color-input-border);
-  border-radius: var(--radius-md);
-  font-size: var(--font-size-sm);
+  background-color: var(--color-input-background, #ffffff);
+  border: 1px solid var(--color-input-border, #cbd5e1);
+  border-radius: var(--radius-md, 10px);
+  font-size: var(--font-size-sm, 14px);
   transition:
-    border-color var(--transition-fast) var(--ease-out),
-    box-shadow var(--transition-fast) var(--ease-out);
+    border-color var(--transition-fast, 150ms ease),
+    box-shadow var(--transition-fast, 150ms ease);
 }
 
 .textarea {
@@ -426,42 +445,42 @@ select {
 .textarea:focus,
 .select:focus {
   outline: none;
-  border-color: var(--color-input-focus);
-  box-shadow: var(--shadow-focus);
+  border-color: var(--color-input-focus, var(--color-primary));
+  box-shadow: var(--shadow-focus, 0 0 0 3px rgb(37 99 235 / 18%));
 }
 
 .input:disabled,
 .textarea:disabled,
 .select:disabled {
   cursor: not-allowed;
-  opacity: 0.6;
+  opacity: var(--opacity-disabled, 0.5);
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-2);
+  gap: var(--spacing-2, 8px);
 }
 
 .form-label {
   color: var(--color-text-primary);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm, 14px);
+  font-weight: var(--font-weight-medium, 500);
 }
 
 .form-hint {
   color: var(--color-text-tertiary);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-xs, 12px);
 }
 
 .form-error {
   color: var(--color-danger);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-xs, 12px);
 }
 
-/* --------------------------------------------------------------------------
+/* ==========================================================================
    10. DIVIDERS
-   -------------------------------------------------------------------------- */
+   ========================================================================== */
 
 .divider {
   width: 100%;
@@ -477,22 +496,22 @@ select {
   background-color: var(--color-border);
 }
 
-/* --------------------------------------------------------------------------
+/* ==========================================================================
    11. BADGES
-   -------------------------------------------------------------------------- */
+   ========================================================================== */
 
 .badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--spacing-1);
-  padding: var(--spacing-1) var(--spacing-2);
+  gap: var(--spacing-1, 4px);
+  padding: var(--spacing-1, 4px) var(--spacing-2, 8px);
   color: var(--color-text-secondary);
   background-color: var(--color-background-tertiary);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-full);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-xs, 12px);
+  font-weight: var(--font-weight-medium, 500);
   line-height: 1.4;
 }
 
@@ -520,12 +539,17 @@ select {
   border-color: transparent;
 }
 
-/* --------------------------------------------------------------------------
+/* ==========================================================================
    12. LINKS AND INTERACTIVE ELEMENTS
-   -------------------------------------------------------------------------- */
+   ========================================================================== */
+
+a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
 
 button,
-a,
 input,
 textarea,
 select {
@@ -537,8 +561,8 @@ a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 3px;
+  outline: var(--state-focus-outline-width, 2px) solid var(--focus-ring-color, #2563eb);
+  outline-offset: var(--state-focus-outline-offset, 3px);
 }
 
 [hidden] {
@@ -549,9 +573,9 @@ select:focus-visible {
   pointer-events: none;
 }
 
-/* --------------------------------------------------------------------------
+/* ==========================================================================
    13. LOADING AND EMPTY STATES
-   -------------------------------------------------------------------------- */
+   ========================================================================== */
 
 .loading {
   display: flex;
@@ -566,8 +590,8 @@ select:focus-visible {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--spacing-3);
-  padding: var(--spacing-12) var(--spacing-6);
+  gap: var(--spacing-3, 12px);
+  padding: var(--spacing-12, 48px) var(--spacing-6, 24px);
   text-align: center;
 }
 
@@ -585,7 +609,7 @@ select:focus-visible {
     var(--color-background-tertiary) 75%
   );
   background-size: 200% 100%;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-md, 10px);
   animation: skeleton-loading 1.5s ease-in-out infinite;
 }
 
@@ -599,9 +623,9 @@ select:focus-visible {
   }
 }
 
-/* --------------------------------------------------------------------------
+/* ==========================================================================
    14. SCROLL BEHAVIOR
-   -------------------------------------------------------------------------- */
+   ========================================================================== */
 
 .scroll-container {
   overflow: auto;
@@ -622,59 +646,84 @@ select:focus-visible {
   overflow: hidden;
 }
 
-/* --------------------------------------------------------------------------
-   15. RESPONSIVE GLOBAL LAYOUT
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   15. ACCESSIBILITY
+   ========================================================================== */
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: var(--z-max, 9999);
+  padding: 12px 20px;
+  color: #ffffff;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-md, 10px);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+::selection {
+  color: var(--color-selection-text, #0f172a);
+  background-color: var(--color-selection-background, rgb(37 99 235 / 18%));
+}
+
+/* ==========================================================================
+   16. RESPONSIVE GLOBAL LAYOUT
+   ========================================================================== */
 
 @media (max-width: 1024px) {
   .container,
   .section-inner,
   .app-content {
-    padding-inline: var(--spacing-5);
+    padding-inline: var(--spacing-5, 20px);
   }
 }
 
 @media (max-width: 768px) {
   .section {
-    padding-block: var(--spacing-12);
+    padding-block: var(--section-spacing-mobile, 64px);
   }
 
   .section-header {
-    margin-bottom: var(--spacing-8);
+    margin-bottom: var(--spacing-8, 32px);
   }
 
   .container,
   .section-inner,
   .app-content {
-    padding-inline: var(--spacing-4);
+    padding-inline: var(--spacing-4, 16px);
   }
 
   .card-header,
   .card-body,
   .card-footer {
-    padding: var(--spacing-4);
+    padding: var(--spacing-4, 16px);
   }
 }
 
 @media (max-width: 480px) {
   .section {
-    padding-block: var(--spacing-10);
+    padding-block: var(--spacing-10, 40px);
   }
 
   .container,
   .section-inner,
   .app-content {
-    padding-inline: var(--spacing-4);
+    padding-inline: var(--spacing-4, 16px);
   }
 
   .btn {
-    min-height: var(--button-height-md);
+    min-height: var(--button-height-md, 44px);
   }
 }
 
-/* --------------------------------------------------------------------------
-   16. ACCESSIBILITY AND MOTION PREFERENCES
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   17. REDUCED MOTION
+   ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
   html {

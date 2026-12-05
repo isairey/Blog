@@ -1,0 +1,251 @@
+
+/* ==========================================
+   TEXTAREA CONTAINER
+========================================== */
+
+.textarea-container {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.textarea-container--full-width {
+  width: 100%;
+}
+
+/* ==========================================
+   LABEL
+========================================== */
+
+.textarea-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text, #171717);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.textarea-required {
+  color: #dc2626;
+}
+
+/* ==========================================
+   TEXTAREA WRAPPER
+========================================== */
+
+.textarea-wrapper {
+  position: relative;
+  display: flex;
+  width: 100%;
+  border: 1px solid var(--color-border, #d4d4d4);
+  border-radius: var(--radius-md, 8px);
+  background: var(--color-background, #ffffff);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.textarea-wrapper:focus-within {
+  border-color: var(--color-primary, #2563eb);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--color-primary, #2563eb) 15%, transparent);
+}
+
+/* ==========================================
+   VARIANTS
+========================================== */
+
+.textarea-wrapper--default {
+  background: var(--color-background, #ffffff);
+}
+
+.textarea-wrapper--filled {
+  background: var(--color-surface-secondary, #f5f5f5);
+  border-color: transparent;
+}
+
+.textarea-wrapper--outlined {
+  background: transparent;
+  border-width: 1.5px;
+}
+
+/* ==========================================
+   SIZES
+========================================== */
+
+.textarea-wrapper--small .textarea-field {
+  min-height: 70px;
+  padding: 9px 10px;
+  font-size: 13px;
+}
+
+.textarea-wrapper--medium .textarea-field {
+  min-height: 110px;
+  padding: 11px 12px;
+  font-size: 14px;
+}
+
+.textarea-wrapper--large .textarea-field {
+  min-height: 160px;
+  padding: 14px;
+  font-size: 16px;
+}
+
+/* ==========================================
+   TEXTAREA FIELD
+========================================== */
+
+.textarea-field {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-text, #171717);
+  font-family: inherit;
+  line-height: 1.6;
+}
+
+.textarea-field::placeholder {
+  color: var(--color-text-secondary, #a3a3a3);
+  opacity: 1;
+}
+
+/* ==========================================
+   RESIZE OPTIONS
+========================================== */
+
+.textarea-wrapper--resize-none .textarea-field {
+  resize: none;
+}
+
+.textarea-wrapper--resize-vertical .textarea-field {
+  resize: vertical;
+}
+
+.textarea-wrapper--resize-horizontal .textarea-field {
+  resize: horizontal;
+}
+
+.textarea-wrapper--resize-both .textarea-field {
+  resize: both;
+}
+
+/* ==========================================
+   ERROR STATE
+========================================== */
+
+.textarea-wrapper--error {
+  border-color: #dc2626;
+}
+
+.textarea-wrapper--error:focus-within {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgb(220 38 38 / 12%);
+}
+
+/* ==========================================
+   DISABLED STATE
+========================================== */
+
+.textarea-wrapper--disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.textarea-wrapper--disabled .textarea-field {
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   LOADING
+========================================== */
+
+.textarea-wrapper--loading {
+  cursor: wait;
+}
+
+.textarea-loader {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--color-border, #d4d4d4);
+  border-top-color: var(--color-primary, #2563eb);
+  border-radius: 50%;
+  animation: textarea-spin 0.7s linear infinite;
+}
+
+@keyframes textarea-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.textarea-footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.textarea-footer__message {
+  flex: 1;
+  min-width: 0;
+}
+
+.textarea-message {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.textarea-message--error {
+  color: #dc2626;
+}
+
+.textarea-message--helper {
+  color: var(--color-text-secondary, #737373);
+}
+
+/* ==========================================
+   CHARACTER COUNTER
+========================================== */
+
+.textarea-counter {
+  flex-shrink: 0;
+  color: var(--color-text-secondary, #737373);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.textarea-counter--limit {
+  color: #dc2626;
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.textarea-field:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .textarea-wrapper {
+    transition: none;
+  }
+
+  .textarea-loader {
+    animation-duration: 1.5s;
+  }
+}

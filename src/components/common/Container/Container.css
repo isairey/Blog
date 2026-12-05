@@ -1,0 +1,195 @@
+
+/* =========================================
+   CONTAINER BASE
+========================================= */
+
+.container {
+  --container-gap: 16px;
+  --container-custom-width: none;
+
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+
+  margin-inline: auto;
+}
+
+/* =========================================
+   SIZES
+========================================= */
+
+.container--xs {
+  max-width: 480px;
+}
+
+.container--sm {
+  max-width: 640px;
+}
+
+.container--md {
+  max-width: 768px;
+}
+
+.container--lg {
+  max-width: 1024px;
+}
+
+.container--xl {
+  max-width: 1200px;
+}
+
+.container--2xl {
+  max-width: 1400px;
+}
+
+.container--full {
+  max-width: 100%;
+}
+
+/* =========================================
+   CUSTOM WIDTH
+========================================= */
+
+.container--custom-width {
+  max-width: var(--container-custom-width);
+}
+
+/* =========================================
+   FLUID
+========================================= */
+
+.container--fluid {
+  max-width: none;
+  width: 100%;
+}
+
+/* =========================================
+   WIDTH AND HEIGHT
+========================================= */
+
+.container--full-width {
+  width: 100%;
+  max-width: none;
+}
+
+.container--full-height {
+  min-height: 100%;
+}
+
+/* =========================================
+   CENTERING
+========================================= */
+
+.container--centered {
+  margin-inline: auto;
+}
+
+/* =========================================
+   DISPLAY: BLOCK
+========================================= */
+
+.container--block {
+  display: block;
+}
+
+/* =========================================
+   DISPLAY: FLEX
+========================================= */
+
+.container--flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--container-gap);
+}
+
+.container--flex > * {
+  min-width: 0;
+}
+
+/* =========================================
+   DISPLAY: GRID
+========================================= */
+
+.container--grid {
+  display: grid;
+  gap: var(--container-gap);
+}
+
+/* =========================================
+   SPACING
+========================================= */
+
+.container--spacing-none {
+  margin-block: 0;
+}
+
+.container--spacing-small {
+  margin-block: 8px;
+}
+
+.container--spacing-medium {
+  margin-block: 16px;
+}
+
+.container--spacing-large {
+  margin-block: 32px;
+}
+
+/* =========================================
+   PADDING
+========================================= */
+
+.container--padding-none {
+  padding-inline: 0;
+}
+
+.container--padding-small {
+  padding-inline: 12px;
+}
+
+.container--padding-medium {
+  padding-inline: 24px;
+}
+
+.container--padding-large {
+  padding-inline: 40px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1200px) {
+  .container--padding-large {
+    padding-inline: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container--padding-medium {
+    padding-inline: 18px;
+  }
+
+  .container--padding-large {
+    padding-inline: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container--padding-small {
+    padding-inline: 10px;
+  }
+
+  .container--padding-medium {
+    padding-inline: 16px;
+  }
+
+  .container--padding-large {
+    padding-inline: 16px;
+  }
+
+  .container--spacing-large {
+    margin-block: 20px;
+  }
+}

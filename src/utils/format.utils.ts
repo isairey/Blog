@@ -55,6 +55,8 @@ const isValidNumber = (value: unknown): value is number => {
 /**
  * Converts a number or numeric string into a number.
  */
+
+/** 
 const toNumber = (value: number | string): number | null => {
   if (typeof value === 'number') {
     return Number.isFinite(value) ? value : null;
@@ -68,7 +70,7 @@ const toNumber = (value: number | string): number | null => {
 
   return Number.isFinite(parsed) ? parsed : null;
 };
-
+**/
 /**
  * Clamps a number between a minimum and maximum.
  */
