@@ -1,0 +1,157 @@
+
+/**
+ * Article Types
+ *
+ * Defines the data structures used by the DevBlog
+ * article system.
+ */
+
+/**
+ * Available article publication statuses.
+ */
+export type ArticleStatus = 'draft' | 'published' | 'archived';
+
+/**
+ * Available article categories.
+ */
+export type ArticleCategory =
+  | 'development'
+  | 'programming'
+  | 'artificial-intelligence'
+  | 'web-development'
+  | 'computer-vision'
+  | 'technology'
+  | 'personal';
+
+/**
+ * Article author information.
+ */
+export interface ArticleAuthor {
+  name: string;
+  role?: string;
+  avatar?: string;
+  bio?: string;
+  website?: string;
+}
+
+/**
+ * Article cover image.
+ */
+export interface ArticleImage {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+/**
+ * Article metadata.
+ */
+export interface ArticleMetadata {
+  title: string;
+  description: string;
+  keywords?: string[];
+  canonicalUrl?: string;
+}
+
+/**
+ * Main article structure.
+ */
+export interface Article {
+  id: string;
+  slug: string;
+
+  title: string;
+  excerpt: string;
+
+  content: string;
+
+  category: ArticleCategory;
+  tags: string[];
+
+  coverImage?: ArticleImage;
+
+  author: ArticleAuthor;
+
+  publishedAt: string;
+  updatedAt?: string;
+
+  readingTime: number;
+
+  status: ArticleStatus;
+
+  featured: boolean;
+  pinned?: boolean;
+
+  views?: number;
+  likes?: number;
+
+  metadata?: ArticleMetadata;
+}
+
+/**
+ * Article card information.
+ *
+ * Used in blog listings and featured article sections.
+ */
+export interface ArticleCard {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: ArticleCategory;
+  coverImage?: ArticleImage;
+  publishedAt: string;
+  readingTime: number;
+  featured?: boolean;
+}
+
+/**
+ * Article category information.
+ */
+export interface ArticleCategoryInfo {
+  id: ArticleCategory;
+  name: string;
+  description?: string;
+  color?: string;
+  icon?: string;
+}
+
+/**
+ * Article filters.
+ */
+export interface ArticleFilters {
+  category?: ArticleCategory;
+  tag?: string;
+  search?: string;
+  status?: ArticleStatus;
+  featured?: boolean;
+}
+
+/**
+ * Article pagination.
+ */
+export interface ArticlePagination {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
+/**
+ * Paginated article response.
+ */
+export interface ArticleListResponse {
+  articles: Article[];
+  pagination: ArticlePagination;
+}
+
+/**
+ * Related articles.
+ */
+export interface RelatedArticle {
+  id: string;
+  slug: string;
+  title: string;
+  excerpt: string;
+  coverImage?: ArticleImage;
+}
