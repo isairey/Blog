@@ -1,0 +1,695 @@
+
+/* ==========================================================================
+   DevBlog — Accessibility System
+   WCAG 2.2 accessibility foundations
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. ACCESSIBILITY VARIABLES
+   -------------------------------------------------------------------------- */
+
+:root {
+  --a11y-focus-width: 3px;
+  --a11y-focus-offset: 3px;
+  --a11y-focus-color: var(--color-primary);
+
+  --a11y-target-min-size: 24px;
+  --a11y-target-comfortable-size: 44px;
+
+  --a11y-sr-only-width: 1px;
+  --a11y-sr-only-height: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   2. SCREEN READER UTILITIES
+   -------------------------------------------------------------------------- */
+
+/*
+  Visually hides content while keeping it available
+  to screen readers and assistive technologies.
+*/
+
+.sr-only,
+.visually-hidden {
+  position: absolute !important;
+  width: var(--a11y-sr-only-width) !important;
+  height: var(--a11y-sr-only-height) !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Makes visually hidden content visible when focused. */
+
+.sr-only-focusable:focus,
+.sr-only-focusable:active,
+.visually-hidden-focusable:focus,
+.visually-hidden-focusable:active {
+  position: fixed !important;
+  top: var(--spacing-4);
+  left: var(--spacing-4);
+  z-index: 99999;
+  width: auto !important;
+  height: auto !important;
+  padding: var(--spacing-3) var(--spacing-5) !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  clip: auto !important;
+  white-space: normal !important;
+  color: var(--color-text-inverse);
+  background: var(--color-primary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+/* --------------------------------------------------------------------------
+   3. KEYBOARD NAVIGATION
+   -------------------------------------------------------------------------- */
+
+/* Consistent keyboard focus indicator. */
+
+:focus {
+  outline: var(--a11y-focus-width) solid var(--a11y-focus-color);
+  outline-offset: var(--a11y-focus-offset);
+}
+
+/* Avoids unnecessary focus outlines for mouse interactions
+   in browsers supporting :focus-visible. */
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Strong focus indicator for keyboard navigation. */
+
+:focus-visible {
+  outline: var(--a11y-focus-width) solid var(--a11y-focus-color);
+  outline-offset: var(--a11y-focus-offset);
+}
+
+/* Focus within interactive containers. */
+
+.card:focus-within,
+.project-card:focus-within,
+.article-card:focus-within,
+.form-group:focus-within {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Prevents focus indicators from being clipped. */
+
+button,
+a,
+input,
+select,
+textarea,
+[tabindex]:not([tabindex="-1"]) {
+  scroll-margin-block: var(--spacing-8);
+}
+
+/* --------------------------------------------------------------------------
+   4. SKIP NAVIGATION
+   -------------------------------------------------------------------------- */
+
+.skip-link {
+  position: fixed;
+  top: var(--spacing-3);
+  left: var(--spacing-3);
+  z-index: 99999;
+  transform: translateY(-150%);
+  padding: var(--spacing-3) var(--spacing-5);
+  color: var(--color-text-inverse);
+  background: var(--color-primary);
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  transition: transform var(--transition-fast);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 3px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   5. INTERACTIVE ELEMENTS
+   -------------------------------------------------------------------------- */
+
+/* Accessible minimum target dimensions. */
+
+button,
+[role="button"],
+input[type="checkbox"],
+input[type="radio"],
+input[type="submit"],
+input[type="reset"],
+input[type="button"] {
+  cursor: pointer;
+}
+
+/* Comfortable target size for primary controls. */
+
+.a11y-target,
+.a11y-target button,
+.a11y-target a {
+  min-width: var(--a11y-target-comfortable-size);
+  min-height: var(--a11y-target-comfortable-size);
+}
+
+/* Disabled controls. */
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Prevents interactive elements from becoming visually ambiguous. */
+
+button,
+a,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   6. LINKS AND EXTERNAL NAVIGATION
+   -------------------------------------------------------------------------- */
+
+a:not([class]) {
+  color: var(--color-text-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:not([class]):hover {
+  text-decoration-thickness: 2px;
+}
+
+a[aria-current="page"] {
+  font-weight: var(--font-weight-semibold);
+}
+
+/* --------------------------------------------------------------------------
+   7. FORM ACCESSIBILITY
+   -------------------------------------------------------------------------- */
+
+label {
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+/* Required field indicator. */
+
+.required-indicator {
+  color: var(--color-danger);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Validation states. */
+
+input[aria-invalid="true"],
+select[aria-invalid="true"],
+textarea[aria-invalid="true"],
+.form-control.is-invalid {
+  border-color: var(--color-danger);
+}
+
+input[aria-invalid="true"]:focus-visible,
+select[aria-invalid="true"]:focus-visible,
+textarea[aria-invalid="true"]:focus-visible {
+  outline-color: var(--color-danger);
+}
+
+/* Error messages. */
+
+.form-error,
+.field-error {
+  display: block;
+  margin-top: var(--spacing-1);
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+}
+
+/* Success messages. */
+
+.form-success,
+.field-success {
+  color: var(--color-success);
+  font-size: var(--font-size-sm);
+}
+
+/* Help text. */
+
+.form-help,
+.field-description {
+  display: block;
+  margin-top: var(--spacing-1);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* --------------------------------------------------------------------------
+   8. IMAGES AND MEDIA
+   -------------------------------------------------------------------------- */
+
+/* Images without decorative meaning should have meaningful alt text
+   supplied in the HTML/React markup. */
+
+img {
+  max-width: 100%;
+}
+
+/* Decorative images should use alt="" in their markup. */
+
+img[alt=""] {
+  user-select: none;
+}
+
+/* Captions. */
+
+figcaption {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Media controls. */
+
+video,
+audio {
+  max-width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   9. COLOR AND CONTRAST
+   -------------------------------------------------------------------------- */
+
+/* Do not rely on color alone to communicate information. */
+
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.status-indicator::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: var(--radius-full);
+  background: currentColor;
+}
+
+/* Status labels. */
+
+.status-success {
+  color: var(--color-success);
+}
+
+.status-warning {
+  color: var(--color-warning);
+}
+
+.status-danger {
+  color: var(--color-danger);
+}
+
+.status-info {
+  color: var(--color-info);
+}
+
+/* High contrast mode support. */
+
+@media (forced-colors: active) {
+
+  *,
+  *::before,
+  *::after {
+    forced-color-adjust: auto;
+  }
+
+  :focus,
+  :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 3px;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    border-color: ButtonText;
+  }
+
+  .status-indicator::before {
+    border: 1px solid currentColor;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. MOTION AND ANIMATION PREFERENCES
+   -------------------------------------------------------------------------- */
+
+/* Respects the user's reduced motion preference. */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .animated,
+  .animate-fade-in,
+  .animate-slide-up,
+  .animate-slide-down,
+  .animate-scale-in,
+  .animate-bounce,
+  .animate-float,
+  .skeleton-animated {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. TEXT AND CONTENT ACCESSIBILITY
+   -------------------------------------------------------------------------- */
+
+/* Prevents long content from breaking layouts. */
+
+p,
+li,
+blockquote,
+.article-content,
+.project-description {
+  overflow-wrap: break-word;
+}
+
+/* Improves readability of long-form content. */
+
+.article-content {
+  line-height: var(--line-height-relaxed);
+}
+
+/* Underlines links in article content. */
+
+.article-content a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Selection contrast. */
+
+::selection {
+  color: var(--color-selection-text);
+  background: var(--color-selection);
+}
+
+/* --------------------------------------------------------------------------
+   12. SCREEN READER ANNOUNCEMENTS
+   -------------------------------------------------------------------------- */
+
+.sr-status,
+.sr-alert {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+[aria-live="polite"],
+[aria-live="assertive"] {
+  /* Announcement behavior is controlled by assistive technology. */
+}
+
+/* --------------------------------------------------------------------------
+   13. TABLE ACCESSIBILITY
+   -------------------------------------------------------------------------- */
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th {
+  font-weight: var(--font-weight-semibold);
+  text-align: left;
+}
+
+caption {
+  padding: var(--spacing-2);
+  color: var(--color-text-secondary);
+  text-align: left;
+}
+
+/* --------------------------------------------------------------------------
+   14. DIALOGS AND MODALS
+   -------------------------------------------------------------------------- */
+
+[role="dialog"],
+[role="alertdialog"] {
+  max-width: min(100% - 2rem, 640px);
+}
+
+.dialog-overlay,
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+}
+
+/* --------------------------------------------------------------------------
+   15. TOOLTIP ACCESSIBILITY
+   -------------------------------------------------------------------------- */
+
+[role="tooltip"] {
+  max-width: min(280px, calc(100vw - 2rem));
+  overflow-wrap: break-word;
+}
+
+.tooltip-trigger:focus-visible {
+  outline-offset: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   16. ACCESSIBILITY UTILITIES
+   -------------------------------------------------------------------------- */
+
+.a11y-text-left {
+  text-align: left;
+}
+
+.a11y-text-center {
+  text-align: center;
+}
+
+.a11y-text-right {
+  text-align: right;
+}
+
+.a11y-no-select {
+  user-select: none;
+}
+
+.a11y-selectable {
+  user-select: text;
+}
+
+.a11y-break-word {
+  overflow-wrap: anywhere;
+}
+
+.a11y-focus-ring:focus-visible {
+  outline: var(--a11y-focus-width) solid var(--a11y-focus-color);
+  outline-offset: var(--a11y-focus-offset);
+}
+
+.a11y-reduced-motion {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* --------------------------------------------------------------------------
+   17. PRINT ACCESSIBILITY
+   -------------------------------------------------------------------------- */
+
+@media print {
+
+  *,
+  *::before,
+  *::after {
+    color: #000 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    overflow-wrap: anywhere;
+  }
+
+  .skip-link,
+  .mobile-menu,
+  .no-print,
+  button,
+  video,
+  audio {
+    display: none !important;
+  }
+
+  .sr-only,
+  .visually-hidden {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    clip: auto !important;
+    white-space: normal !important;
+  }
+
+  body {
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+
+  img {
+    max-width: 100% !important;
+    page-break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    page-break-after: avoid;
+  }
+
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   18. ACCESSIBILITY PREFERENCES
+   -------------------------------------------------------------------------- */
+
+/* Increased contrast preference. */
+
+@media (prefers-contrast: more) {
+
+  :root {
+    --a11y-focus-width: 4px;
+  }
+
+  button,
+  input,
+  select,
+  textarea,
+  .card {
+    border-width: 2px;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}
+
+/* Reduced transparency preference. */
+
+@media (prefers-reduced-transparency: reduce) {
+
+  .glass,
+  .glass-effect,
+  .backdrop-blur {
+    background: var(--color-background-elevated);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   19. RESPONSIVE ACCESSIBILITY
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 639px) {
+
+  .skip-link {
+    max-width: calc(100vw - 2rem);
+  }
+
+  .a11y-target,
+  .a11y-target button,
+  .a11y-target a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .form-error,
+  .field-error,
+  .form-help,
+  .field-description {
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   20. ACCESSIBILITY BEST PRACTICES
+   -------------------------------------------------------------------------- */
+
+/*
+  Important implementation notes:
+
+  1. Always provide descriptive alt attributes for meaningful images.
+  2. Use alt="" for decorative images.
+  3. Use semantic HTML elements.
+  4. Associate labels with form controls.
+  5. Use aria-label only when a visible label is not available.
+  6. Provide keyboard access to all interactive components.
+  7. Do not communicate information through color alone.
+  8. Respect prefers-reduced-motion.
+  9. Maintain sufficient text and interface contrast.
+  10. Keep focus visible and predictable.
+*/

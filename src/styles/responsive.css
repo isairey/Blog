@@ -1,0 +1,797 @@
+
+/* ==========================================================================
+   DevBlog — Responsive Design System
+   Mobile-first responsive layouts for all screen sizes
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+
+/*
+  Mobile:       0px     - 639px
+  Small tablet: 640px   - 767px
+  Tablet:       768px   - 1023px
+  Laptop:       1024px  - 1279px
+  Desktop:      1280px  - 1535px
+  Large screen: 1536px+
+*/
+
+/* --------------------------------------------------------------------------
+   2. GLOBAL RESPONSIVE FOUNDATION
+   -------------------------------------------------------------------------- */
+
+* {
+  min-width: 0;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img,
+video,
+iframe,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+pre,
+.code-block {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.container,
+.section-inner,
+.app-content {
+  width: 100%;
+  margin-inline: auto;
+}
+
+/* --------------------------------------------------------------------------
+   3. MOBILE — UP TO 639px
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 639px) {
+
+  /* Application */
+
+  #root,
+  .app {
+    width: 100%;
+    min-height: 100vh;
+  }
+
+  /* Containers */
+
+  .container,
+  .section-inner,
+  .app-content,
+  .container-fluid {
+    padding-inline: var(--spacing-4);
+  }
+
+  /* Sections */
+
+  .section {
+    padding-block: var(--spacing-10);
+  }
+
+  .section-header {
+    margin-bottom: var(--spacing-6);
+  }
+
+  .section-description {
+    font-size: var(--font-size-base);
+  }
+
+  /* Typography */
+
+  h1 {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+    line-height: 1.12;
+  }
+
+  h2 {
+    font-size: clamp(1.65rem, 7vw, 2.25rem);
+  }
+
+  h3 {
+    font-size: clamp(1.35rem, 5vw, 1.75rem);
+  }
+
+  .lead {
+    font-size: var(--font-size-lg);
+  }
+
+  /* Layout */
+
+  .mobile-flex-col {
+    flex-direction: column;
+  }
+
+  .mobile-flex-wrap {
+    flex-wrap: wrap;
+  }
+
+  .mobile-items-start {
+    align-items: flex-start;
+  }
+
+  .mobile-items-center {
+    align-items: center;
+  }
+
+  .mobile-justify-center {
+    justify-content: center;
+  }
+
+  .mobile-w-full {
+    width: 100%;
+  }
+
+  .mobile-text-center {
+    text-align: center;
+  }
+
+  /* Grid */
+
+  .grid-cols-2,
+  .grid-cols-3,
+  .grid-cols-4,
+  .grid-cols-5,
+  .grid-cols-6 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mobile-grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Cards */
+
+  .card {
+    border-radius: var(--radius-lg);
+  }
+
+  .card-header,
+  .card-body,
+  .card-footer {
+    padding: var(--spacing-4);
+  }
+
+  /* Buttons */
+
+  .btn {
+    min-height: var(--button-height-md);
+  }
+
+  .mobile-btn-full {
+    width: 100%;
+  }
+
+  /* Images */
+
+  .mobile-image-full {
+    width: 100%;
+    height: auto;
+  }
+
+  /* Forms */
+
+  .form-group {
+    width: 100%;
+  }
+
+  /* Navigation */
+
+  .desktop-only {
+    display: none !important;
+  }
+
+  .mobile-only {
+    display: block !important;
+  }
+
+  /* Tables */
+
+  .table-responsive {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Article content */
+
+  .article-content {
+    font-size: var(--font-size-base);
+    line-height: 1.75;
+  }
+
+  .article-content img {
+    width: 100%;
+  }
+
+  .article-content pre {
+    padding: var(--spacing-3);
+    font-size: var(--font-size-xs);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. SMALL TABLETS — 640px TO 767px
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 640px) and (max-width: 767px) {
+
+  .container,
+  .section-inner,
+  .app-content {
+    max-width: 640px;
+    padding-inline: var(--spacing-5);
+  }
+
+  .section {
+    padding-block: var(--spacing-12);
+  }
+
+  .grid-cols-3,
+  .grid-cols-4,
+  .grid-cols-5,
+  .grid-cols-6 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tablet-sm-grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tablet-sm-flex-row {
+    flex-direction: row;
+  }
+
+  .mobile-only {
+    display: block !important;
+  }
+
+  .desktop-only {
+    display: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. TABLETS — 768px TO 1023px
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+
+  .container,
+  .section-inner,
+  .app-content {
+    max-width: 768px;
+    padding-inline: var(--spacing-6);
+  }
+
+  .section {
+    padding-block: var(--spacing-16);
+  }
+
+  /* Typography */
+
+  h1 {
+    font-size: var(--font-size-5xl);
+  }
+
+  h2 {
+    font-size: var(--font-size-4xl);
+  }
+
+  /* Grid */
+
+  .grid-cols-4,
+  .grid-cols-5,
+  .grid-cols-6 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tablet-grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tablet-grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Navigation */
+
+  .desktop-only {
+    display: none !important;
+  }
+
+  .tablet-only {
+    display: block !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. LAPTOPS — 1024px TO 1279px
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+
+  .container,
+  .section-inner,
+  .app-content {
+    max-width: var(--container-lg);
+    padding-inline: var(--spacing-6);
+  }
+
+  .section {
+    padding-block: var(--spacing-16);
+  }
+
+  .grid-cols-5,
+  .grid-cols-6 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .laptop-grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mobile-only,
+  .tablet-only {
+    display: none !important;
+  }
+
+  .desktop-only {
+    display: block !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. DESKTOP — 1280px TO 1535px
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 1280px) and (max-width: 1535px) {
+
+  .container,
+  .section-inner,
+  .app-content {
+    max-width: var(--container-xl);
+    padding-inline: var(--spacing-8);
+  }
+
+  .section {
+    padding-block: var(--spacing-20);
+  }
+
+  .desktop-only {
+    display: block !important;
+  }
+
+  .mobile-only,
+  .tablet-only {
+    display: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. LARGE SCREENS — 1536px AND ABOVE
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 1536px) {
+
+  .container,
+  .section-inner,
+  .app-content {
+    max-width: var(--container-2xl);
+    padding-inline: var(--spacing-8);
+  }
+
+  .section {
+    padding-block: var(--spacing-24);
+  }
+
+  .large-screen-grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .large-screen-only {
+    display: block !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. HERO SECTION RESPONSIVENESS
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+
+  .hero {
+    min-height: auto;
+    padding-block: var(--spacing-16);
+  }
+
+  .hero-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-8);
+  }
+
+  .hero-title {
+    max-width: 100%;
+    font-size: clamp(2.5rem, 11vw, 4rem);
+    line-height: 1.05;
+  }
+
+  .hero-description {
+    max-width: 100%;
+    font-size: var(--font-size-base);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: var(--spacing-3);
+  }
+
+  .hero-image {
+    width: 100%;
+    max-width: 320px;
+    margin-inline: auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. PROJECTS RESPONSIVENESS
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-card {
+    width: 100%;
+  }
+
+  .project-card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .project-filters {
+    display: flex;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    gap: var(--spacing-2);
+    padding-bottom: var(--spacing-2);
+    scrollbar-width: none;
+  }
+
+  .project-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .project-filters > * {
+    flex-shrink: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. PROJECT SIMULATOR RESPONSIVENESS
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+
+  .project-simulator {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .simulator-sidebar {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .simulator-content {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .simulator-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .simulator-database {
+    overflow-x: auto;
+  }
+
+  .simulator-code-editor {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .simulator-response {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 639px) {
+
+  .simulator-toolbar {
+    flex-wrap: wrap;
+    gap: var(--spacing-2);
+  }
+
+  .simulator-toolbar button {
+    flex: 1;
+  }
+
+  .simulator-request {
+    flex-direction: column;
+  }
+
+  .simulator-request input {
+    width: 100%;
+  }
+
+  .simulator-code-editor {
+    font-size: var(--font-size-xs);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   12. BLOG AND ARTICLE RESPONSIVENESS
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+
+  .blog-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .article-layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .article-sidebar {
+    position: static;
+    width: 100%;
+  }
+
+  .article-cover {
+    aspect-ratio: 16 / 9;
+  }
+
+  .article-header {
+    margin-bottom: var(--spacing-6);
+  }
+
+  .article-meta {
+    flex-wrap: wrap;
+    gap: var(--spacing-2);
+  }
+
+  .article-content {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   13. HEADER AND NAVIGATION RESPONSIVENESS
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+
+  .header {
+    min-height: var(--header-height);
+  }
+
+  .header-inner {
+    gap: var(--spacing-3);
+    padding-inline: var(--spacing-4);
+  }
+
+  .desktop-navigation {
+    display: none !important;
+  }
+
+  .mobile-navigation {
+    display: flex;
+  }
+
+  .mobile-menu {
+    position: fixed;
+    inset: var(--header-height) 0 0;
+    z-index: var(--z-modal);
+    overflow-y: auto;
+    padding: var(--spacing-6);
+    background-color: var(--color-background);
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+@media (min-width: 768px) {
+
+  .mobile-navigation,
+  .mobile-menu {
+    display: none !important;
+  }
+
+  .desktop-navigation {
+    display: flex;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   14. FOOTER RESPONSIVENESS
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+
+  .footer {
+    padding-block: var(--spacing-10);
+  }
+
+  .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-8);
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-4);
+  }
+
+  .footer-socials {
+    flex-wrap: wrap;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   15. TOUCH DEVICES
+   -------------------------------------------------------------------------- */
+
+@media (hover: none) and (pointer: coarse) {
+
+  .hover-lift:hover,
+  .hover-scale:hover,
+  .hover-scale-sm:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn,
+  button,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   16. LANDSCAPE MOBILE
+   -------------------------------------------------------------------------- */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+  .hero {
+    min-height: auto;
+    padding-block: var(--spacing-8);
+  }
+
+  .mobile-menu {
+    overflow-y: auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   17. HIGH RESOLUTION SCREENS
+   -------------------------------------------------------------------------- */
+
+@media (min-resolution: 2dppx) {
+
+  img {
+    image-rendering: auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   18. ACCESSIBILITY — RESPONSIVE PREFERENCES
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero,
+  .project-card,
+  .article-card,
+  .mobile-menu {
+    scroll-behavior: auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   19. RESPONSIVE VISIBILITY UTILITIES
+   -------------------------------------------------------------------------- */
+
+.mobile-only {
+  display: none;
+}
+
+.tablet-only {
+  display: none;
+}
+
+.desktop-only {
+  display: block;
+}
+
+.large-screen-only {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .mobile-only {
+    display: block;
+  }
+
+  .desktop-only,
+  .tablet-only,
+  .large-screen-only {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .tablet-only {
+    display: block;
+  }
+
+  .mobile-only,
+  .desktop-only,
+  .large-screen-only {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .desktop-only {
+    display: block;
+  }
+
+  .mobile-only,
+  .tablet-only {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1536px) {
+  .large-screen-only {
+    display: block;
+  }
+}
