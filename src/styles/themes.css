@@ -1,0 +1,306 @@
+
+/* ==========================================================================
+   DevBlog — Theme System
+   Supports: Light, Dark and System themes
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. LIGHT THEME (DEFAULT)
+   -------------------------------------------------------------------------- */
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* Backgrounds */
+  --color-background: #ffffff;
+  --color-background-secondary: #f8fafc;
+  --color-background-tertiary: #f1f5f9;
+  --color-background-elevated: #ffffff;
+  --color-background-hover: #f1f5f9;
+  --color-background-active: #e2e8f0;
+
+  /* Text */
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-tertiary: #64748b;
+  --color-text-muted: #94a3b8;
+  --color-text-inverse: #ffffff;
+
+  /* Borders */
+  --color-border: #e2e8f0;
+  --color-border-light: #f1f5f9;
+  --color-border-strong: #cbd5e1;
+
+  /* Surfaces */
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f8fafc;
+  --color-surface-tertiary: #f1f5f9;
+
+  /* Cards */
+  --color-card: #ffffff;
+  --color-card-hover: #ffffff;
+  --color-card-border: #e2e8f0;
+
+  /* Inputs */
+  --color-input-background: #ffffff;
+  --color-input-border: #cbd5e1;
+  --color-input-placeholder: #94a3b8;
+  --color-input-focus: var(--color-primary);
+
+  /* Navigation */
+  --color-header-background: rgba(255, 255, 255, 0.88);
+  --color-sidebar-background: #ffffff;
+  --color-navigation-hover: #f1f5f9;
+
+  /* Overlays */
+  --color-overlay: rgba(15, 23, 42, 0.45);
+  --color-backdrop: rgba(15, 23, 42, 0.35);
+
+  /* Code blocks */
+  --color-code-background: #f8fafc;
+  --color-code-text: #334155;
+  --color-code-border: #e2e8f0;
+  --color-code-inline-background: #f1f5f9;
+
+  /* Scrollbar */
+  --color-scrollbar-track: #f1f5f9;
+  --color-scrollbar-thumb: #cbd5e1;
+  --color-scrollbar-thumb-hover: #94a3b8;
+
+  /* Selection */
+  --color-selection-background: rgba(37, 99, 235, 0.18);
+  --color-selection-text: #0f172a;
+
+  /* Shadows */
+  --shadow-theme-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-theme-md:
+    0 4px 6px -1px rgba(15, 23, 42, 0.06),
+    0 2px 4px -2px rgba(15, 23, 42, 0.04);
+  --shadow-theme-lg:
+    0 10px 15px -3px rgba(15, 23, 42, 0.07),
+    0 4px 6px -4px rgba(15, 23, 42, 0.04);
+
+  /* Theme transition */
+  --theme-transition-duration: 200ms;
+}
+
+/* --------------------------------------------------------------------------
+   2. DARK THEME
+   -------------------------------------------------------------------------- */
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Backgrounds */
+  --color-background: #0f172a;
+  --color-background-secondary: #111c30;
+  --color-background-tertiary: #1e293b;
+  --color-background-elevated: #172338;
+  --color-background-hover: #1e293b;
+  --color-background-active: #334155;
+
+  /* Text */
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: #cbd5e1;
+  --color-text-tertiary: #94a3b8;
+  --color-text-muted: #64748b;
+  --color-text-inverse: #0f172a;
+
+  /* Borders */
+  --color-border: #293548;
+  --color-border-light: #1e293b;
+  --color-border-strong: #475569;
+
+  /* Surfaces */
+  --color-surface: #172338;
+  --color-surface-secondary: #111c30;
+  --color-surface-tertiary: #1e293b;
+
+  /* Cards */
+  --color-card: #172338;
+  --color-card-hover: #1c2a40;
+  --color-card-border: #293548;
+
+  /* Inputs */
+  --color-input-background: #111c30;
+  --color-input-border: #334155;
+  --color-input-placeholder: #64748b;
+  --color-input-focus: #60a5fa;
+
+  /* Navigation */
+  --color-header-background: rgba(15, 23, 42, 0.88);
+  --color-sidebar-background: #111c30;
+  --color-navigation-hover: #1e293b;
+
+  /* Overlays */
+  --color-overlay: rgba(0, 0, 0, 0.65);
+  --color-backdrop: rgba(0, 0, 0, 0.55);
+
+  /* Code blocks */
+  --color-code-background: #111827;
+  --color-code-text: #e2e8f0;
+  --color-code-border: #293548;
+  --color-code-inline-background: #1e293b;
+
+  /* Scrollbar */
+  --color-scrollbar-track: #111c30;
+  --color-scrollbar-thumb: #334155;
+  --color-scrollbar-thumb-hover: #475569;
+
+  /* Selection */
+  --color-selection-background: rgba(96, 165, 250, 0.25);
+  --color-selection-text: #ffffff;
+
+  /* Shadows */
+  --shadow-theme-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-theme-md:
+    0 4px 6px -1px rgba(0, 0, 0, 0.25),
+    0 2px 4px -2px rgba(0, 0, 0, 0.2);
+  --shadow-theme-lg:
+    0 10px 15px -3px rgba(0, 0, 0, 0.3),
+    0 4px 6px -4px rgba(0, 0, 0, 0.2);
+}
+
+/* --------------------------------------------------------------------------
+   3. SYSTEM THEME
+   Follows the operating system preference.
+   -------------------------------------------------------------------------- */
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] {
+    color-scheme: dark;
+
+    --color-background: #0f172a;
+    --color-background-secondary: #111c30;
+    --color-background-tertiary: #1e293b;
+    --color-background-elevated: #172338;
+    --color-background-hover: #1e293b;
+    --color-background-active: #334155;
+
+    --color-text-primary: #f1f5f9;
+    --color-text-secondary: #cbd5e1;
+    --color-text-tertiary: #94a3b8;
+    --color-text-muted: #64748b;
+    --color-text-inverse: #0f172a;
+
+    --color-border: #293548;
+    --color-border-light: #1e293b;
+    --color-border-strong: #475569;
+
+    --color-surface: #172338;
+    --color-surface-secondary: #111c30;
+    --color-surface-tertiary: #1e293b;
+
+    --color-card: #172338;
+    --color-card-hover: #1c2a40;
+    --color-card-border: #293548;
+
+    --color-input-background: #111c30;
+    --color-input-border: #334155;
+    --color-input-placeholder: #64748b;
+    --color-input-focus: #60a5fa;
+
+    --color-header-background: rgba(15, 23, 42, 0.88);
+    --color-sidebar-background: #111c30;
+    --color-navigation-hover: #1e293b;
+
+    --color-overlay: rgba(0, 0, 0, 0.65);
+    --color-backdrop: rgba(0, 0, 0, 0.55);
+
+    --color-code-background: #111827;
+    --color-code-text: #e2e8f0;
+    --color-code-border: #293548;
+    --color-code-inline-background: #1e293b;
+
+    --color-scrollbar-track: #111c30;
+    --color-scrollbar-thumb: #334155;
+    --color-scrollbar-thumb-hover: #475569;
+
+    --color-selection-background: rgba(96, 165, 250, 0.25);
+    --color-selection-text: #ffffff;
+
+    --shadow-theme-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+    --shadow-theme-md:
+      0 4px 6px -1px rgba(0, 0, 0, 0.25),
+      0 2px 4px -2px rgba(0, 0, 0, 0.2);
+    --shadow-theme-lg:
+      0 10px 15px -3px rgba(0, 0, 0, 0.3),
+      0 4px 6px -4px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. GLOBAL THEME APPLICATION
+   -------------------------------------------------------------------------- */
+
+html {
+  color-scheme: light;
+  background-color: var(--color-background);
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+body {
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  transition:
+    background-color var(--theme-transition-duration) ease,
+    color var(--theme-transition-duration) ease;
+}
+
+/* --------------------------------------------------------------------------
+   5. COMMON THEMED ELEMENTS
+   -------------------------------------------------------------------------- */
+
+::selection {
+  color: var(--color-selection-text);
+  background-color: var(--color-selection-background);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+input,
+textarea,
+select {
+  color: var(--color-text-primary);
+  background-color: var(--color-input-background);
+  border-color: var(--color-input-border);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-input-placeholder);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--color-input-focus);
+}
+
+code {
+  color: var(--color-code-text);
+  background-color: var(--color-code-inline-background);
+}
+
+pre {
+  color: var(--color-code-text);
+  background-color: var(--color-code-background);
+  border: 1px solid var(--color-code-border);
+}
+
+/* --------------------------------------------------------------------------
+   6. REDUCED MOTION
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+}

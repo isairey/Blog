@@ -3,7 +3,8 @@
  * DevBlog - Project Types
  *
  * Defines the data structures used for portfolio projects,
- * technical documentation, architecture and interactive demos.
+ * technical documentation, architecture diagrams,
+ * simulated databases, API playgrounds and case studies.
  *
  * @module types/project
  * @author Isai Reyes
@@ -73,6 +74,21 @@ export type ProjectDemoType =
   (typeof ProjectDemoType)[keyof typeof ProjectDemoType];
 
 /* ============================================
+   HTTP METHODS
+============================================ */
+
+export const HttpMethod = {
+  GET: 'GET',
+  POST: 'POST',
+  PUT: 'PUT',
+  PATCH: 'PATCH',
+  DELETE: 'DELETE',
+} as const;
+
+export type HttpMethod =
+  (typeof HttpMethod)[keyof typeof HttpMethod];
+
+/* ============================================
    PROJECT TECHNOLOGY
 ============================================ */
 
@@ -106,7 +122,6 @@ export interface ProjectImage {
   src: string;
   alt: string;
   caption?: string;
-
   width?: number;
   height?: number;
 }
@@ -119,9 +134,7 @@ export interface ProjectFeature {
   id: string;
   title: string;
   description: string;
-
   icon?: string;
-
   implemented: boolean;
   featured?: boolean;
 }
@@ -141,26 +154,172 @@ export interface ProjectObjective {
    PROJECT ARCHITECTURE
 ============================================ */
 
+/**
+ * Architecture component types.
+ */
+export const ArchitectureComponentType = {
+  FRONTEND: 'frontend',
+  BACKEND: 'backend',
+  API: 'api',
+  DATABASE: 'database',
+  CACHE: 'cache',
+  SERVICE: 'service',
+  EXTERNAL_SERVICE: 'external_service',
+  AI_MODEL: 'ai_model',
+  STORAGE: 'storage',
+  AUTHENTICATION: 'authentication',
+  OTHER: 'other',
+} as const;
+
+export type ArchitectureComponentType =
+  (typeof ArchitectureComponentType)[keyof typeof ArchitectureComponentType];
+
+/**
+ * Individual architecture layer.
+ */
 export interface ArchitectureLayer {
   id: string;
   name: string;
   description: string;
-
   technologies: string[];
-
   responsibilities?: string[];
 }
 
+/**
+ * Individual component displayed in the live diagram.
+ */
+export interface ArchitectureNode {
+  id: string;
+  name: string;
+  type: ArchitectureComponentType;
+  description: string;
+  technologies?: string[];
+
+  /**
+   * Optional visual position in the diagram.
+   */
+  position?: {
+    x: number;
+    y: number;
+  };
+
+  /**
+   * Additional information shown when selecting a node.
+   */
+  details?: string[];
+}
+
+/**
+ * Connection between architecture components.
+ */
+export interface ArchitectureConnection {
+  id: string;
+  source: string;
+  target: string;
+  label?: string;
+  description?: string;
+  animated?: boolean;
+}
+
+/**
+ * Complete project architecture.
+ */
 export interface ProjectArchitecture {
   description?: string;
-
   pattern?: string;
 
   layers: ArchitectureLayer[];
 
-  diagram?: string;
+  /**
+   * Components used by the live architecture diagram.
+   */
+  nodes?: ArchitectureNode[];
 
+  /**
+   * Connections between architecture components.
+   */
+  connections?: ArchitectureConnection[];
+
+  diagram?: string;
   diagramImage?: string;
+}
+
+/* ============================================
+   PROJECT DATABASE SIMULATION
+============================================ */
+
+/**
+ * Database column definition.
+ */
+export interface ProjectDatabaseColumn {
+  name: string;
+  type: string;
+
+  primaryKey?: boolean;
+  foreignKey?: boolean;
+  nullable?: boolean;
+  unique?: boolean;
+  defaultValue?: unknown;
+
+  description?: string;
+
+  /**
+   * Referenced table and column for foreign keys.
+   */
+  references?: {
+    table: string;
+    column: string;
+  };
+}
+
+/**
+ * Database relationship.
+ */
+export interface ProjectDatabaseRelationship {
+  id: string;
+
+  sourceTable: string;
+  sourceColumn: string;
+
+  targetTable: string;
+  targetColumn: string;
+
+  type: 'one-to-one' | 'one-to-many' | 'many-to-many';
+
+  label?: string;
+}
+
+/**
+ * Simulated database table.
+ */
+export interface ProjectDatabaseTable {
+  name: string;
+  description: string;
+
+  columns: ProjectDatabaseColumn[];
+
+  /**
+   * Fictional records used by the database simulator.
+   */
+  sampleData: Record<string, unknown>[];
+}
+
+/**
+ * Simulated database configuration.
+ *
+ * This structure only represents database information.
+ * It does not establish a real database connection.
+ */
+export interface ProjectDatabase {
+  engine: string;
+
+  description: string;
+
+  simulated: boolean;
+
+  tables: ProjectDatabaseTable[];
+
+  relationships?: ProjectDatabaseRelationship[];
 }
 
 /* ============================================
@@ -179,20 +338,12 @@ export interface ProjectChallenge {
 }
 
 /* ============================================
-   PROJECT API ENDPOINT
+   PROJECT API SIMULATOR
 ============================================ */
 
-export const HttpMethod = {
-  GET: 'GET',
-  POST: 'POST',
-  PUT: 'PUT',
-  PATCH: 'PATCH',
-  DELETE: 'DELETE',
-} as const;
-
-export type HttpMethod =
-  (typeof HttpMethod)[keyof typeof HttpMethod];
-
+/**
+ * API request parameter.
+ */
 export interface ProjectApiParameter {
   name: string;
   type: string;
@@ -201,6 +352,24 @@ export interface ProjectApiParameter {
   example?: unknown;
 }
 
+/**
+ * API endpoint response example.
+ */
+export interface ProjectApiResponse {
+  status: number;
+
+  description?: string;
+
+  headers?: Record<string, string>;
+
+  data?: unknown;
+
+  message?: string;
+}
+
+/**
+ * Simulated API endpoint.
+ */
 export interface ProjectApiEndpoint {
   id: string;
 
@@ -208,6 +377,7 @@ export interface ProjectApiEndpoint {
   description: string;
 
   method: HttpMethod;
+
   path: string;
 
   headers?: Record<string, string>;
@@ -217,17 +387,22 @@ export interface ProjectApiEndpoint {
   requestBody?: unknown;
 
   successResponse?: unknown;
-  errorResponses?: unknown[];
+
+  errorResponses?: ProjectApiResponse[];
 
   requiresAuthentication?: boolean;
 
   tags?: string[];
+
+  /**
+   * Optional response delay for realistic simulation.
+   */
+  simulatedDelay?: number;
 }
 
-/* ============================================
-   PROJECT API CONFIGURATION
-============================================ */
-
+/**
+ * Simulated API configuration.
+ */
 export interface ProjectApiConfiguration {
   baseUrl: string;
 
@@ -237,7 +412,101 @@ export interface ProjectApiConfiguration {
 
   enabled: boolean;
 
+  /**
+   * Must remain true for the portfolio's simulated API.
+   */
   simulated: boolean;
+}
+
+/**
+ * API request entered by the visitor.
+ */
+export interface ProjectApiRequest {
+  method: HttpMethod;
+
+  url: string;
+
+  headers: Record<string, string>;
+
+  queryParams: Record<string, string>;
+
+  body?: unknown;
+}
+
+/**
+ * API execution result.
+ */
+export interface ProjectApiExecutionResult {
+  success: boolean;
+
+  status: number;
+
+  statusText: string;
+
+  data: unknown;
+
+  headers: Record<string, string>;
+
+  duration: number;
+
+  timestamp: string;
+}
+
+/**
+ * Console message types.
+ */
+export const SimulatorLogLevel = {
+  INFO: 'info',
+  SUCCESS: 'success',
+  WARNING: 'warning',
+  ERROR: 'error',
+} as const;
+
+export type SimulatorLogLevel =
+  (typeof SimulatorLogLevel)[keyof typeof SimulatorLogLevel];
+
+/**
+ * API simulator console entry.
+ */
+export interface ProjectSimulatorLog {
+  id: string;
+
+  level: SimulatorLogLevel;
+
+  message: string;
+
+  timestamp: string;
+}
+
+/* ============================================
+   PROJECT CASE STUDY
+============================================ */
+
+/**
+ * Technical case study for each project.
+ */
+export interface ProjectCaseStudy {
+  introduction?: string;
+
+  problem: string;
+
+  solution: string;
+
+  objectives: string[];
+
+  requirements?: string[];
+
+  technicalDecisions: string[];
+
+  implementation?: string[];
+
+  challenges: string[];
+
+  results: string[];
+
+  lessonsLearned?: string[];
+
+  futureImprovements: string[];
 }
 
 /* ============================================
@@ -333,7 +602,15 @@ export interface Project {
 
   objectives?: ProjectObjective[];
 
+  /**
+   * Architecture displayed in the live diagram.
+   */
   architecture?: ProjectArchitecture;
+
+  /**
+   * Fictional database structure and records.
+   */
+  database?: ProjectDatabase;
 
   challenges?: ProjectChallenge[];
 
@@ -341,7 +618,15 @@ export interface Project {
 
   demo: ProjectDemo;
 
+  /**
+   * Simulated API endpoints and configuration.
+   */
   api?: ProjectApiConfiguration;
+
+  /**
+   * Technical case study.
+   */
+  caseStudy?: ProjectCaseStudy;
 
   documentation?: ProjectDocumentation;
 

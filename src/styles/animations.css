@@ -1,0 +1,767 @@
+
+/* ==========================================================================
+   DevBlog — Animation System
+   Entrance animations, transitions, hover effects and loading states
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. ANIMATION VARIABLES
+   -------------------------------------------------------------------------- */
+
+:root {
+  --animation-duration-fast: 150ms;
+  --animation-duration-normal: 300ms;
+  --animation-duration-slow: 500ms;
+  --animation-duration-slower: 800ms;
+
+  --animation-easing: cubic-bezier(0.16, 1, 0.3, 1);
+  --animation-easing-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --animation-easing-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* --------------------------------------------------------------------------
+   2. KEYFRAMES — FADE
+   -------------------------------------------------------------------------- */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. KEYFRAMES — SLIDE
+   -------------------------------------------------------------------------- */
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-right {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. KEYFRAMES — SCALE
+   -------------------------------------------------------------------------- */
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes scale-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. KEYFRAMES — ROTATION
+   -------------------------------------------------------------------------- */
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes rotate-in {
+  from {
+    opacity: 0;
+    transform: rotate(-8deg) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. KEYFRAMES — LOADING AND SKELETON
+   -------------------------------------------------------------------------- */
+
+@keyframes skeleton-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes dots-loading {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes progress-loading {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. KEYFRAMES — FLOAT AND BOUNCE
+   -------------------------------------------------------------------------- */
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. KEYFRAMES — GLOW AND SHIMMER
+   -------------------------------------------------------------------------- */
+
+@keyframes subtle-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(37, 99, 235, 0);
+  }
+
+  50% {
+    box-shadow: 0 0 18px rgba(37, 99, 235, 0.12);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+
+  to {
+    background-position: 200% 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. KEYFRAMES — TEXT
+   -------------------------------------------------------------------------- */
+
+@keyframes blink-caret {
+  50% {
+    border-color: transparent;
+  }
+}
+
+@keyframes typing-reveal {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes underline-reveal {
+  from {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  to {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. KEYFRAMES — BACKGROUND
+   -------------------------------------------------------------------------- */
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes background-pan {
+  from {
+    background-position: 0% center;
+  }
+
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. ANIMATION UTILITY CLASSES
+   -------------------------------------------------------------------------- */
+
+.animate-none {
+  animation: none !important;
+}
+
+.animate-fade-in {
+  animation: fade-in var(--animation-duration-normal) var(--animation-easing) both;
+}
+
+.animate-fade-out {
+  animation: fade-out var(--animation-duration-normal) var(--animation-easing) both;
+}
+
+.animate-slide-up {
+  animation: slide-up var(--animation-duration-slow) var(--animation-easing) both;
+}
+
+.animate-slide-down {
+  animation: slide-down var(--animation-duration-slow) var(--animation-easing) both;
+}
+
+.animate-slide-left {
+  animation: slide-left var(--animation-duration-slow) var(--animation-easing) both;
+}
+
+.animate-slide-right {
+  animation: slide-right var(--animation-duration-slow) var(--animation-easing) both;
+}
+
+.animate-scale-in {
+  animation: scale-in var(--animation-duration-normal) var(--animation-easing) both;
+}
+
+.animate-scale-out {
+  animation: scale-out var(--animation-duration-normal) var(--animation-easing) both;
+}
+
+.animate-pop-in {
+  animation: pop-in var(--animation-duration-slow) var(--animation-easing-bounce) both;
+}
+
+.animate-rotate-in {
+  animation: rotate-in var(--animation-duration-slow) var(--animation-easing) both;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+.animate-spin-slow {
+  animation: spin 2s linear infinite;
+}
+
+.animate-spin-reverse {
+  animation: spin-reverse 1.5s linear infinite;
+}
+
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-bounce {
+  animation: bounce 1.5s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: subtle-glow 2.5s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+/* --------------------------------------------------------------------------
+   12. ANIMATION SPEEDS
+   -------------------------------------------------------------------------- */
+
+.duration-150 {
+  animation-duration: 150ms;
+}
+
+.duration-200 {
+  animation-duration: 200ms;
+}
+
+.duration-300 {
+  animation-duration: 300ms;
+}
+
+.duration-500 {
+  animation-duration: 500ms;
+}
+
+.duration-700 {
+  animation-duration: 700ms;
+}
+
+.duration-1000 {
+  animation-duration: 1000ms;
+}
+
+/* --------------------------------------------------------------------------
+   13. ANIMATION DELAYS
+   -------------------------------------------------------------------------- */
+
+.delay-0 {
+  animation-delay: 0ms;
+}
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-400 {
+  animation-delay: 400ms;
+}
+
+.delay-500 {
+  animation-delay: 500ms;
+}
+
+.delay-700 {
+  animation-delay: 700ms;
+}
+
+.delay-1000 {
+  animation-delay: 1000ms;
+}
+
+/* --------------------------------------------------------------------------
+   14. ANIMATION CONTROL
+   -------------------------------------------------------------------------- */
+
+.animation-paused {
+  animation-play-state: paused;
+}
+
+.animation-running {
+  animation-play-state: running;
+}
+
+.animation-infinite {
+  animation-iteration-count: infinite;
+}
+
+.animation-once {
+  animation-iteration-count: 1;
+}
+
+.animation-fill-forwards {
+  animation-fill-mode: forwards;
+}
+
+.animation-fill-both {
+  animation-fill-mode: both;
+}
+
+/* --------------------------------------------------------------------------
+   15. HOVER ANIMATIONS
+   -------------------------------------------------------------------------- */
+
+.hover-lift {
+  transition:
+    transform var(--animation-duration-normal) var(--animation-easing),
+    box-shadow var(--animation-duration-normal) var(--animation-easing);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-theme-lg);
+}
+
+.hover-scale {
+  transition: transform var(--animation-duration-normal) var(--animation-easing);
+}
+
+.hover-scale:hover {
+  transform: scale(1.03);
+}
+
+.hover-scale-sm {
+  transition: transform var(--animation-duration-normal) var(--animation-easing);
+}
+
+.hover-scale-sm:hover {
+  transform: scale(1.01);
+}
+
+.hover-opacity {
+  transition: opacity var(--animation-duration-normal) var(--animation-easing);
+}
+
+.hover-opacity:hover {
+  opacity: 0.75;
+}
+
+.hover-underline {
+  position: relative;
+  text-decoration: none;
+}
+
+.hover-underline::after {
+  position: absolute;
+  right: 0;
+  bottom: -3px;
+  left: 0;
+  height: 1px;
+  background-color: currentColor;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--animation-duration-normal) var(--animation-easing);
+}
+
+.hover-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* --------------------------------------------------------------------------
+   16. STAGGER ANIMATIONS
+   -------------------------------------------------------------------------- */
+
+.stagger-children > * {
+  animation: slide-up var(--animation-duration-slow) var(--animation-easing) both;
+}
+
+.stagger-children > *:nth-child(1) {
+  animation-delay: 0ms;
+}
+
+.stagger-children > *:nth-child(2) {
+  animation-delay: 100ms;
+}
+
+.stagger-children > *:nth-child(3) {
+  animation-delay: 200ms;
+}
+
+.stagger-children > *:nth-child(4) {
+  animation-delay: 300ms;
+}
+
+.stagger-children > *:nth-child(5) {
+  animation-delay: 400ms;
+}
+
+.stagger-children > *:nth-child(6) {
+  animation-delay: 500ms;
+}
+
+.stagger-children > *:nth-child(n + 7) {
+  animation-delay: 600ms;
+}
+
+/* --------------------------------------------------------------------------
+   17. LOADING COMPONENTS
+   -------------------------------------------------------------------------- */
+
+.loading-spinner {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.loading-spinner-sm {
+  width: 16px;
+  height: 16px;
+}
+
+.loading-spinner-lg {
+  width: 36px;
+  height: 36px;
+}
+
+.loading-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.loading-dots span {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-primary);
+  border-radius: 50%;
+  animation: dots-loading 1.2s ease-in-out infinite;
+}
+
+.loading-dots span:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.loading-dots span:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+.loading-bar {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 3px;
+  background-color: var(--color-background-tertiary);
+  border-radius: var(--radius-full);
+}
+
+.loading-bar::after {
+  position: absolute;
+  inset: 0;
+  width: 35%;
+  background-color: var(--color-primary);
+  border-radius: inherit;
+  content: "";
+  animation: progress-loading 1.5s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   18. SKELETON COMPONENTS
+   -------------------------------------------------------------------------- */
+
+.skeleton-animated {
+  background: linear-gradient(
+    90deg,
+    var(--color-background-tertiary) 25%,
+    var(--color-background-hover) 50%,
+    var(--color-background-tertiary) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+.skeleton-text {
+  width: 100%;
+  height: 1em;
+  border-radius: var(--radius-sm);
+}
+
+.skeleton-title {
+  width: 60%;
+  height: 1.5em;
+  border-radius: var(--radius-sm);
+}
+
+.skeleton-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+}
+
+.skeleton-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+}
+
+/* --------------------------------------------------------------------------
+   19. INTERACTIVE STATES
+   -------------------------------------------------------------------------- */
+
+.interactive {
+  transition:
+    transform var(--animation-duration-fast) var(--animation-easing),
+    background-color var(--animation-duration-fast) var(--animation-easing),
+    border-color var(--animation-duration-fast) var(--animation-easing),
+    box-shadow var(--animation-duration-fast) var(--animation-easing);
+}
+
+.interactive:active {
+  transform: scale(0.98);
+}
+
+.interactive:disabled,
+.interactive[aria-disabled="true"] {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* --------------------------------------------------------------------------
+   20. PAGE TRANSITIONS
+   -------------------------------------------------------------------------- */
+
+.page-enter {
+  animation: fade-in var(--animation-duration-normal) var(--animation-easing) both;
+}
+
+.page-enter-up {
+  animation: slide-up var(--animation-duration-slow) var(--animation-easing) both;
+}
+
+.page-enter-scale {
+  animation: scale-in var(--animation-duration-normal) var(--animation-easing) both;
+}
+
+/* --------------------------------------------------------------------------
+   21. ACCESSIBILITY — REDUCED MOTION
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hover-lift:hover,
+  .hover-scale:hover,
+  .hover-scale-sm:hover,
+  .interactive:active {
+    transform: none;
+  }
+}
