@@ -21,16 +21,22 @@ function ProfileIntroduction({
       className={`profile-introduction ${className}`.trim()}
       aria-labelledby="profile-title"
     >
-      <div className="profile-introduction__eyebrow">
-        {showIcon && (
-          <Sparkles
-            size={16}
-            strokeWidth={1.8}
-            aria-hidden="true"
-          />
-        )}
+      <div className="profile-introduction__top">
+        <div className="profile-introduction__eyebrow">
+          {showIcon && (
+            <Sparkles
+              size={17}
+              strokeWidth={2.3}
+              aria-hidden="true"
+            />
+          )}
 
-        <span>{eyebrow}</span>
+          <span>{eyebrow}</span>
+        </div>
+
+        <span className="profile-introduction__index">
+          PROFILE / 001
+        </span>
       </div>
 
       <div className="profile-introduction__heading">
@@ -39,19 +45,26 @@ function ProfileIntroduction({
           className="profile-introduction__title"
         >
           {title}
+          <span className="profile-introduction__title-dot">.</span>
         </h2>
 
-        <ArrowDownRight
-          className="profile-introduction__icon"
-          size={30}
-          strokeWidth={1.5}
-          aria-hidden="true"
-        />
+        <div className="profile-introduction__icon-wrapper">
+          <ArrowDownRight
+            className="profile-introduction__icon"
+            size={38}
+            strokeWidth={2.2}
+            aria-hidden="true"
+          />
+        </div>
       </div>
 
-      <p className="profile-introduction__description">
-        {description}
-      </p>
+      <div className="profile-introduction__bottom">
+        <span className="profile-introduction__accent" />
+
+        <p className="profile-introduction__description">
+          {description}
+        </p>
+      </div>
     </header>
   );
 }

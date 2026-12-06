@@ -1,0 +1,906 @@
+
+/* ================================================
+   EXPERIENCE TIMELINE — NEO BRUTALIST EDITORIAL
+================================================ */
+
+.experience-timeline {
+  width: 100%;
+  position: relative;
+}
+
+.experience-timeline__title {
+  margin: 0 0 30px;
+  font-size: 23px;
+  font-weight: 950;
+}
+
+.experience-timeline__list {
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+}
+
+.experience-timeline__item {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 20px;
+  position: relative;
+  align-items: stretch;
+}
+
+/* ================================================
+   TIMELINE RAIL
+================================================ */
+
+.experience-timeline__rail {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.experience-timeline__rail-number {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: var(--accent-yellow, #F2C75C);
+  border: 2px solid var(--black, #111111);
+  box-shadow: 3px 3px 0 var(--black, #111111);
+  font-size: 12px;
+  font-weight: 950;
+  z-index: 2;
+}
+
+.experience-timeline__rail-line {
+  position: absolute;
+  top: 48px;
+  bottom: -40px;
+  width: 2px;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--black, #111111) 0,
+    var(--black, #111111) 5px,
+    transparent 5px,
+    transparent 10px
+  );
+}
+
+.experience-timeline__rail-dot {
+  position: absolute;
+  top: 65px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--black, #111111);
+  border-radius: 50%;
+  background: var(--primary, #B2E85A);
+  z-index: 2;
+}
+
+.experience-timeline__item:last-child
+.experience-timeline__rail-line {
+  display: none;
+}
+
+/* ================================================
+   MAIN CARD
+================================================ */
+
+.experience-timeline__card {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--white, #FFFFFF);
+  border: 2px solid var(--black, #111111);
+  box-shadow: 7px 7px 0 var(--black, #111111);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.experience-timeline__card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 10px 10px 0 var(--black, #111111);
+}
+
+/* ================================================
+   TOP STRIP
+================================================ */
+
+.experience-timeline__top-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 10px 26px;
+  background: var(--black, #111111);
+  color: var(--primary, #B2E85A);
+  font-size: 9px;
+  font-weight: 950;
+  letter-spacing: 1.7px;
+}
+
+/* ================================================
+   HEADER
+================================================ */
+
+.experience-timeline__header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  min-height: 175px;
+  padding: 30px;
+  overflow: hidden;
+  background: var(--primary, #B2E85A);
+  border-bottom: 2px solid var(--black, #111111);
+}
+
+.experience-timeline__header::after {
+  content: 'M';
+  position: absolute;
+  right: 80px;
+  top: -75px;
+  font-size: 280px;
+  line-height: 1;
+  font-weight: 950;
+  color: rgba(17, 17, 17, 0.055);
+  pointer-events: none;
+}
+
+.experience-timeline__header-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+
+.experience-timeline__company-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 76px;
+  height: 76px;
+  background: var(--white, #FFFFFF);
+  border: 2px solid var(--black, #111111);
+  box-shadow: 5px 5px 0 var(--black, #111111);
+}
+
+.experience-timeline__company-mark-index {
+  position: absolute;
+  right: -9px;
+  bottom: -9px;
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  background: var(--accent-yellow, #F2C75C);
+  border: 2px solid var(--black, #111111);
+  font-size: 9px;
+  font-weight: 950;
+}
+
+.experience-timeline__identity {
+  min-width: 0;
+}
+
+.experience-timeline__type {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.experience-timeline__company {
+  margin: 0;
+  font-size: clamp(29px, 4vw, 43px);
+  font-weight: 950;
+  letter-spacing: -2px;
+  line-height: 1;
+}
+
+.experience-timeline__position {
+  margin: 10px 0 0;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.experience-timeline__header-aside {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.experience-timeline__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  background: var(--white, #FFFFFF);
+  border: 2px solid var(--black, #111111);
+  font-size: 9px;
+  font-weight: 950;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.experience-timeline__status-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--primary-dark, #9AD94A);
+  border: 1px solid var(--black, #111111);
+  border-radius: 50%;
+}
+
+.experience-timeline__header-symbol {
+  font-size: 48px;
+  line-height: 1;
+  font-weight: 400;
+}
+
+/* ================================================
+   METADATA
+================================================ */
+
+.experience-timeline__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding: 15px 30px;
+  background: var(--card, #ECECEC);
+  border-bottom: 1px solid #D8D8D8;
+}
+
+.experience-timeline__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gray, #6A6A6A);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.experience-timeline__meta svg {
+  color: var(--black, #111111);
+}
+
+/* ================================================
+   INTRODUCTION
+================================================ */
+
+.experience-timeline__intro {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 20px;
+  padding: 30px;
+  border-bottom: 1px solid #E8E8E8;
+}
+
+.experience-timeline__intro-label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: var(--gray, #6A6A6A);
+  font-size: 9px;
+  font-weight: 950;
+  letter-spacing: 1.5px;
+}
+
+.experience-timeline__intro-label span:first-child {
+  color: var(--black, #111111);
+  font-size: 24px;
+  letter-spacing: -1px;
+}
+
+.experience-timeline__intro p {
+  max-width: 700px;
+  margin: 0;
+  color: var(--gray, #6A6A6A);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* ================================================
+   IMPACT METRICS
+================================================ */
+
+.experience-timeline__impact {
+  padding: 29px 30px;
+  background: #FAFAF8;
+  border-bottom: 1px solid #E8E8E8;
+}
+
+.experience-timeline__section-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 19px;
+  color: var(--gray, #6A6A6A);
+  font-size: 9px;
+  font-weight: 950;
+  letter-spacing: 1.6px;
+}
+
+.experience-timeline__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.experience-timeline__metric {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 125px;
+  padding: 18px;
+  overflow: hidden;
+  background: var(--primary, #B2E85A);
+  border: 2px solid var(--black, #111111);
+}
+
+.experience-timeline__metric--2 {
+  background: var(--accent-purple, #A788F6);
+}
+
+.experience-timeline__metric--3 {
+  background: var(--accent-yellow, #F2C75C);
+}
+
+.experience-timeline__metric-index {
+  position: absolute;
+  top: 12px;
+  right: 13px;
+  font-size: 9px;
+  font-weight: 900;
+  opacity: 0.65;
+}
+
+.experience-timeline__metric strong {
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 950;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.experience-timeline__metric > span:last-child {
+  margin-top: 10px;
+  font-size: 10px;
+  font-weight: 850;
+  line-height: 1.5;
+}
+
+/* ================================================
+   CONTENT GRID
+================================================ */
+
+.experience-timeline__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(220px, 0.8fr);
+  gap: 35px;
+  padding: 34px 30px;
+}
+
+.experience-timeline__section-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 23px;
+}
+
+.experience-timeline__section-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 39px;
+  height: 39px;
+  background: var(--primary, #B2E85A);
+  border: 1.5px solid var(--black, #111111);
+  box-shadow: 3px 3px 0 var(--black, #111111);
+}
+
+.experience-timeline__section-icon--purple {
+  background: var(--accent-purple, #A788F6);
+}
+
+.experience-timeline__section-heading > div:last-child {
+  min-width: 0;
+}
+
+.experience-timeline__section-heading span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--gray, #6A6A6A);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+}
+
+.experience-timeline__section-heading h5 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 950;
+  letter-spacing: -0.3px;
+}
+
+/* ================================================
+   RESPONSIBILITIES
+================================================ */
+
+.experience-timeline__responsibilities ul {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.experience-timeline__responsibilities li {
+  display: grid;
+  grid-template-columns: 27px minmax(0, 1fr);
+  gap: 12px;
+  color: var(--gray, #6A6A6A);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.experience-timeline__task-number {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  background: var(--surface, #F4F3EF);
+  border: 1px solid var(--black, #111111);
+  color: var(--black, #111111);
+  font-size: 9px;
+  font-weight: 950;
+}
+
+/* ================================================
+   TECHNOLOGY STACK
+================================================ */
+
+.experience-timeline__stack {
+  min-width: 0;
+  padding-left: 27px;
+  border-left: 1px solid #E5E5E5;
+}
+
+.experience-timeline__stack-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.experience-timeline__stack-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px;
+  background: var(--surface, #F4F3EF);
+  border: 1px solid var(--black, #111111);
+  font-size: 11px;
+  font-weight: 850;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.experience-timeline__stack-item:hover {
+  transform: translateX(4px);
+  background: var(--accent-purple, #A788F6);
+}
+
+.experience-timeline__stack-item svg:last-child {
+  margin-left: auto;
+  opacity: 0.5;
+}
+
+.experience-timeline__stack-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 17px;
+  padding: 12px;
+  background: var(--primary, #B2E85A);
+  border: 1px solid var(--black, #111111);
+  font-size: 9px;
+  font-weight: 900;
+  line-height: 1.6;
+}
+
+.experience-timeline__stack-note svg {
+  flex-shrink: 0;
+}
+
+/* ================================================
+   ARCHITECTURE PANEL
+================================================ */
+
+.experience-timeline__architecture {
+  margin: 0 30px 30px;
+  padding: 23px;
+  background: var(--black, #111111);
+  color: var(--white, #FFFFFF);
+  border: 2px solid var(--black, #111111);
+}
+
+.experience-timeline__architecture-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.experience-timeline__architecture-header span {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--primary, #B2E85A);
+  font-size: 9px;
+  font-weight: 950;
+  letter-spacing: 1.7px;
+}
+
+.experience-timeline__architecture-header h5 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.experience-timeline__architecture-header > svg {
+  color: var(--primary, #B2E85A);
+}
+
+.experience-timeline__architecture-flow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.experience-timeline__architecture-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  text-align: center;
+}
+
+.experience-timeline__architecture-node-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--primary, #B2E85A);
+  color: var(--black, #111111);
+  border: 1px solid var(--white, #FFFFFF);
+}
+
+.experience-timeline__architecture-node > span {
+  color: #AAAAAA;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.experience-timeline__architecture-node strong {
+  font-size: 10px;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.experience-timeline__architecture-connector {
+  flex: 1;
+  min-width: 10px;
+  height: 1px;
+  background: var(--primary, #B2E85A);
+  opacity: 0.65;
+}
+
+.experience-timeline__architecture-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 23px;
+  padding-top: 15px;
+  border-top: 1px solid #393939;
+  color: #BDBDBD;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.experience-timeline__architecture-footer svg {
+  flex-shrink: 0;
+  color: var(--primary, #B2E85A);
+}
+
+.experience-timeline__architecture-footer svg:last-child {
+  margin-left: auto;
+}
+
+/* ================================================
+   FOOTER
+================================================ */
+
+.experience-timeline__footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 27px;
+  background: var(--card, #ECECEC);
+  border-top: 2px solid var(--black, #111111);
+}
+
+.experience-timeline__footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 11px;
+  font-weight: 950;
+}
+
+.experience-timeline__footer-symbol {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  background: var(--primary, #B2E85A);
+  border: 1px solid var(--black, #111111);
+}
+
+.experience-timeline__footer-caption {
+  margin-left: auto;
+  color: var(--gray, #6A6A6A);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.experience-timeline__footer > svg {
+  flex-shrink: 0;
+}
+
+/* ================================================
+   EMPTY STATE
+================================================ */
+
+.experience-timeline--empty {
+  padding: 40px;
+  border: 2px dashed var(--black, #111111);
+  background: var(--white, #FFFFFF);
+  text-align: center;
+}
+
+.experience-timeline--empty p {
+  margin: 0;
+  color: var(--gray, #6A6A6A);
+}
+
+/* ================================================
+   TABLET
+================================================ */
+
+@media (max-width: 900px) {
+  .experience-timeline__content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .experience-timeline__stack {
+    padding: 25px 0 0;
+    border-left: 0;
+    border-top: 1px solid #E5E5E5;
+  }
+
+  .experience-timeline__stack-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ================================================
+   MOBILE
+================================================ */
+
+@media (max-width: 600px) {
+  .experience-timeline__item {
+    grid-template-columns: 25px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .experience-timeline__rail-number {
+    width: 27px;
+    height: 27px;
+    font-size: 10px;
+  }
+
+  .experience-timeline__rail-line {
+    top: 36px;
+  }
+
+  .experience-timeline__rail-dot {
+    top: 52px;
+    width: 9px;
+    height: 9px;
+  }
+
+  .experience-timeline__card {
+    box-shadow: 4px 4px 0 var(--black, #111111);
+  }
+
+  .experience-timeline__top-strip {
+    padding: 9px 13px;
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .experience-timeline__header {
+    min-height: auto;
+    align-items: flex-start;
+    padding: 23px 17px;
+  }
+
+  .experience-timeline__header-main {
+    gap: 14px;
+  }
+
+  .experience-timeline__company-mark {
+    width: 49px;
+    height: 49px;
+  }
+
+  .experience-timeline__company-mark svg {
+    width: 21px;
+  }
+
+  .experience-timeline__company-mark-index {
+    width: 19px;
+    height: 19px;
+    font-size: 8px;
+  }
+
+  .experience-timeline__company {
+    font-size: 27px;
+  }
+
+  .experience-timeline__position {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .experience-timeline__type {
+    font-size: 8px;
+  }
+
+  .experience-timeline__header-aside {
+    gap: 0;
+  }
+
+  .experience-timeline__status {
+    padding: 7px;
+    font-size: 7px;
+  }
+
+  .experience-timeline__header-symbol {
+    display: none;
+  }
+
+  .experience-timeline__meta {
+    gap: 12px;
+    padding: 14px 17px;
+  }
+
+  .experience-timeline__meta span {
+    font-size: 10px;
+  }
+
+  .experience-timeline__intro {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 22px 17px;
+  }
+
+  .experience-timeline__intro-label {
+    flex-direction: row;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .experience-timeline__intro-label span:first-child {
+    font-size: 16px;
+  }
+
+  .experience-timeline__intro p {
+    font-size: 12px;
+  }
+
+  .experience-timeline__impact {
+    padding: 22px 17px;
+  }
+
+  .experience-timeline__section-label {
+    font-size: 8px;
+  }
+
+  .experience-timeline__metrics {
+    gap: 7px;
+  }
+
+  .experience-timeline__metric {
+    min-height: 100px;
+    padding: 11px 8px;
+  }
+
+  .experience-timeline__metric strong {
+    font-size: 25px;
+  }
+
+  .experience-timeline__metric > span:last-child {
+    font-size: 8px;
+  }
+
+  .experience-timeline__content {
+    padding: 25px 17px;
+  }
+
+  .experience-timeline__stack-list {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-timeline__architecture {
+    margin: 0 17px 20px;
+    padding: 18px 12px;
+  }
+
+  .experience-timeline__architecture-flow {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .experience-timeline__architecture-node {
+    flex: 1 1 35%;
+  }
+
+  .experience-timeline__architecture-connector {
+    display: none;
+  }
+
+  .experience-timeline__architecture-node-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .experience-timeline__footer {
+    padding: 14px 15px;
+  }
+
+  .experience-timeline__footer-caption {
+    display: none;
+  }
+
+  .experience-timeline__footer > svg {
+    margin-left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-timeline__card,
+  .experience-timeline__stack-item {
+    transition: none;
+  }
+}

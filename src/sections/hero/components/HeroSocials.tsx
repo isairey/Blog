@@ -47,15 +47,19 @@ function HeroSocials({
     {
       id: 'email',
       label: 'Email',
-      href: email ? `mailto:${email}` : '',
+      href: email.trim() ? `mailto:${email.trim()}` : '',
       icon: Mail,
       external: false,
     },
   ];
 
   const visibleLinks = socialLinks.filter(
-    (social) => social.href.trim().length > 0,
+    ({ href }) => href.trim().length > 0,
   );
+
+  if (visibleLinks.length === 0) {
+    return null;
+  }
 
   return (
     <nav

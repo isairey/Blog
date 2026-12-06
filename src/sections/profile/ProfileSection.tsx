@@ -1,6 +1,7 @@
 
 import './ProfileSection.css';
 
+import ScrollLinkedRotation from './components/ScrollLinkedRotation';
 import ProfileIntroduction from './components/ProfileIntroduction';
 import ProfileBiography from './components/ProfileBiography';
 import ProfileHighlights from './components/ProfileHighlights';
@@ -15,6 +16,9 @@ function ProfileSection() {
       aria-labelledby="profile-title"
     >
       <div className="profile-section__container">
+
+        {/* Scroll-linked technologies and expertise */}
+        <ScrollLinkedRotation />
 
         {/* Section introduction */}
         <ProfileIntroduction />

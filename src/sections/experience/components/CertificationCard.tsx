@@ -6,7 +6,13 @@ import {
   ExternalLink,
   GraduationCap,
   Clock,
+  Sparkles,
+  Award,
+  ArrowUpRight,
+  ShieldCheck,
 } from 'lucide-react';
+
+import './CertificationCard.css';
 
 export type CertificationStatus =
   | 'completed'
@@ -40,6 +46,14 @@ const statusLabels: Record<CertificationStatus, string> = {
   'in-progress': 'En curso',
   planned: 'Planeado',
 };
+
+const statusIcons = {
+  completed: BadgeCheck,
+  'in-progress': Clock,
+  planned: BookOpen,
+};
+
+const cardColors = ['green', 'purple', 'yellow', 'cyan', 'pink'];
 
 const defaultCertifications: Certification[] = [
   {
@@ -92,139 +106,176 @@ function CertificationCard({
   className = '',
 }: CertificationCardProps) {
   return (
-    <div
+    <section
       className={`certification-card-list ${className}`.trim()}
       aria-label="Certificaciones y aprendizaje"
     >
+      <div className="certification-card-list__heading">
+        <div>
+          <span className="certification-card-list__eyebrow">
+            <Sparkles size={15} />
+            APRENDIZAJE CONTINUO
+          </span>
+
+          <h3>Certificaciones y formación</h3>
+
+          <p>
+            Conocimiento que evoluciona a través de la práctica y el
+            aprendizaje constante.
+          </p>
+        </div>
+
+        <div className="certification-card-list__counter">
+          <strong>{String(certifications.length).padStart(2, '0')}</strong>
+          <span>FORMACIONES</span>
+        </div>
+      </div>
+
       {certifications.length > 0 ? (
-        certifications.map((certification) => {
-          const status = certification.status ?? 'completed';
+        <div className="certification-card-list__grid">
+          {certifications.map((certification, index) => {
+            const status = certification.status ?? 'completed';
+            const StatusIcon = statusIcons[status];
+            const color = cardColors[index % cardColors.length];
 
-          return (
-            <article
-              key={certification.id}
-              className="certification-card"
-            >
-              <div className="certification-card__icon">
-                {status === 'completed' ? (
-                  <BadgeCheck
-                    size={24}
-                    strokeWidth={1.8}
-                    aria-hidden="true"
-                  />
-                ) : status === 'in-progress' ? (
-                  <Clock
-                    size={24}
-                    strokeWidth={1.8}
-                    aria-hidden="true"
-                  />
-                ) : (
-                  <BookOpen
-                    size={24}
-                    strokeWidth={1.8}
-                    aria-hidden="true"
-                  />
-                )}
-              </div>
-
-              <div className="certification-card__content">
-                <div className="certification-card__header">
-                  <div>
-                    {certification.category && (
-                      <span className="certification-card__category">
-                        {certification.category}
-                      </span>
-                    )}
-
-                    <h4 className="certification-card__title">
-                      {certification.name}
-                    </h4>
-
-                    <p className="certification-card__issuer">
-                      <GraduationCap
-                        size={15}
-                        aria-hidden="true"
-                      />
-                      {certification.issuer}
-                    </p>
+            return (
+              <article
+                key={certification.id}
+                className={`certification-card certification-card--${color}`}
+              >
+                <div className="certification-card__top">
+                  <div className="certification-card__top-label">
+                    <span>FORMACIÓN / {String(index + 1).padStart(2, '0')}</span>
+                    <Award size={21} />
                   </div>
 
-                  <span
-                    className={`certification-card__status certification-card__status--${status}`}
-                  >
-                    {statusLabels[status]}
-                  </span>
+                  <div className="certification-card__watermark">
+                    {String(index + 1).padStart(2, '0')}
+                  </div>
+
+                  <div className="certification-card__icon">
+                    <GraduationCap size={29} strokeWidth={2.1} />
+                  </div>
+
+                  {certification.category && (
+                    <span className="certification-card__category">
+                      {certification.category}
+                    </span>
+                  )}
                 </div>
 
-                {showDescription && certification.description && (
-                  <p className="certification-card__description">
-                    {certification.description}
-                  </p>
-                )}
+                <div className="certification-card__content">
+                  <div className="certification-card__header">
+                    <div className="certification-card__title-group">
+                      <h4 className="certification-card__title">
+                        {certification.name}
+                      </h4>
 
-                {(certification.issueDate ||
-                  certification.expirationDate) && (
-                  <div className="certification-card__dates">
-                    <CalendarDays
-                      size={15}
-                      aria-hidden="true"
-                    />
+                      <p className="certification-card__issuer">
+                        <ShieldCheck size={16} />
+                        {certification.issuer}
+                      </p>
+                    </div>
 
-                    {certification.issueDate && (
-                      <span>
-                        Emisión: {certification.issueDate}
-                      </span>
-                    )}
-
-                    {certification.expirationDate && (
-                      <span>
-                        Vigencia: {certification.expirationDate}
-                      </span>
-                    )}
+                    <span
+                      className={`certification-card__status certification-card__status--${status}`}
+                    >
+                      <StatusIcon size={14} />
+                      {statusLabels[status]}
+                    </span>
                   </div>
-                )}
 
-                {showCredentialId && certification.credentialId && (
-                  <p className="certification-card__credential">
-                    ID de credencial: {certification.credentialId}
-                  </p>
-                )}
+                  {showDescription && certification.description && (
+                    <p className="certification-card__description">
+                      {certification.description}
+                    </p>
+                  )}
 
-                {showSkills &&
-                  certification.skills &&
-                  certification.skills.length > 0 && (
-                    <div className="certification-card__skills">
-                      {certification.skills.map((skill) => (
-                        <span key={skill}>{skill}</span>
-                      ))}
+                  {(certification.issueDate ||
+                    certification.expirationDate) && (
+                    <div className="certification-card__dates">
+                      <CalendarDays size={16} />
+
+                      {certification.issueDate && (
+                        <span>
+                          Emisión: <strong>{certification.issueDate}</strong>
+                        </span>
+                      )}
+
+                      {certification.expirationDate && (
+                        <span>
+                          Vigencia: <strong>{certification.expirationDate}</strong>
+                        </span>
+                      )}
                     </div>
                   )}
 
-                {certification.credentialUrl && (
-                  <a
-                    href={certification.credentialUrl}
-                    className="certification-card__link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Ver credencial
-                    <ExternalLink
-                      size={15}
-                      aria-hidden="true"
-                    />
-                  </a>
-                )}
-              </div>
-            </article>
-          );
-        })
+                  {showCredentialId && certification.credentialId && (
+                    <div className="certification-card__credential">
+                      <span>ID DE CREDENCIAL</span>
+                      <strong>{certification.credentialId}</strong>
+                    </div>
+                  )}
+
+                  {showSkills &&
+                    certification.skills &&
+                    certification.skills.length > 0 && (
+                      <div className="certification-card__skills">
+                        <span className="certification-card__skills-label">
+                          CONOCIMIENTOS
+                        </span>
+
+                        <div className="certification-card__skills-list">
+                          {certification.skills.map((skill) => (
+                            <span key={skill}>{skill}</span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                  <div className="certification-card__footer">
+                    {certification.credentialUrl ? (
+                      <a
+                        href={certification.credentialUrl}
+                        className="certification-card__link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Ver credencial
+                        <ArrowUpRight size={17} />
+                      </a>
+                    ) : (
+                      <span className="certification-card__no-link">
+                        <BadgeCheck size={16} />
+                        Formación registrada
+                      </span>
+                    )}
+
+                    <span className="certification-card__footer-symbol">
+                      ✳
+                    </span>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
       ) : (
-        <p className="certification-card-list__empty">
-          Las certificaciones se mostrarán próximamente.
-        </p>
+        <div className="certification-card-list__empty">
+          <div className="certification-card-list__empty-icon">
+            <BookOpen size={30} />
+          </div>
+
+          <strong>Próximamente</strong>
+
+          <p>
+            Las certificaciones y formaciones se mostrarán aquí.
+          </p>
+        </div>
       )}
-    </div>
+    </section>
   );
 }
 
 export default CertificationCard;
+
