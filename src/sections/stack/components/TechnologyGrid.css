@@ -1,0 +1,398 @@
+
+/* =========================================
+   TECHNOLOGY GROUP
+========================================= */
+
+.technology-group {
+  --group-color: #B2E85A;
+
+  position: relative;
+  isolation: isolate;
+
+  margin-bottom: 65px;
+  padding: 27px;
+
+  overflow: hidden;
+
+  background-color: #F4F3EF;
+  background-image:
+    radial-gradient(#111111 0.8px, transparent 0.8px);
+
+  background-size: 17px 17px;
+
+  border: 2px solid #111111;
+  border-radius: 12px;
+
+  box-shadow: 6px 6px 0 #111111;
+}
+
+/* Figuras decorativas */
+
+.technology-group::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+
+  top: -70px;
+  right: -45px;
+
+  width: 210px;
+  height: 210px;
+
+  background: var(--group-color);
+
+  border: 2px solid #111111;
+  border-radius: 50%;
+
+  opacity: 0.55;
+}
+
+.technology-group::after {
+  content: '✳';
+  position: absolute;
+  z-index: -1;
+
+  top: 25px;
+  right: 145px;
+
+  color: var(--group-color);
+  font-size: 75px;
+  font-weight: 900;
+
+  opacity: 0.85;
+  transform: rotate(15deg);
+}
+
+/* Header */
+
+.technology-group__header {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+
+  min-height: 130px;
+  margin-bottom: 28px;
+  padding: 22px;
+
+  overflow: hidden;
+
+  background: #FFFFFF;
+
+  border: 2px solid #111111;
+  border-radius: 8px;
+
+  box-shadow: 4px 4px 0 #111111;
+}
+
+/* Decoración del header */
+
+.technology-group__header::before {
+  content: '';
+  position: absolute;
+
+  top: -35px;
+  right: 120px;
+
+  width: 110px;
+  height: 110px;
+
+  border: 2px dashed #111111;
+  border-radius: 50%;
+
+  opacity: 0.2;
+}
+
+.technology-group__header::after {
+  content: '✦  +  ✧';
+  position: absolute;
+
+  right: 24px;
+  bottom: 13px;
+
+  color: #111111;
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 8px;
+
+  opacity: 0.4;
+}
+
+.technology-group__identity {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.technology-group__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+
+  background: var(--group-color);
+
+  border: 2px solid #111111;
+  border-radius: 9px;
+
+  box-shadow: 4px 4px 0 #111111;
+}
+
+.technology-group__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.technology-group__eyebrow {
+  color: #777777;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.13em;
+}
+
+.technology-group__title {
+  margin: 0;
+
+  color: #111111;
+  font-size: clamp(23px, 3vw, 34px);
+  font-weight: 950;
+  letter-spacing: -1.5px;
+}
+
+.technology-group__description {
+  max-width: 500px;
+  margin: 0;
+
+  color: #666666;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Contador */
+
+.technology-group__counter {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 78px;
+  min-height: 78px;
+
+  background: var(--group-color);
+
+  border: 2px solid #111111;
+  border-radius: 8px;
+
+  box-shadow: 3px 3px 0 #111111;
+}
+
+.technology-group__counter-number {
+  color: #111111;
+  font-size: 27px;
+  font-weight: 950;
+  line-height: 1;
+}
+
+.technology-group__counter-label {
+  margin-top: 5px;
+
+  color: #111111;
+  font-size: 8px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+/* Símbolo decorativo */
+
+.technology-group__symbol {
+  position: absolute;
+  right: 155px;
+  top: 15px;
+
+  color: var(--group-color);
+  font-size: 65px;
+  font-weight: 950;
+
+  opacity: 0.5;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+/* Grid */
+
+.technology-grid {
+  position: relative;
+
+  display: grid;
+  gap: 22px;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.technology-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.technology-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.technology-grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.technology-grid--5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* Estado vacío */
+
+.technology-grid__empty {
+  grid-column: 1 / -1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 180px;
+  padding: 25px;
+
+  background: #FFFFFF;
+
+  border: 2px dashed #111111;
+  border-radius: 9px;
+
+  color: #666666;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Variaciones por categoría */
+
+.technology-group--frontend {
+  --group-color: #B2E85A;
+}
+
+.technology-group--backend {
+  --group-color: #A788F6;
+}
+
+.technology-group--database {
+  --group-color: #69DDF3;
+}
+
+.technology-group--devops {
+  --group-color: #F2C75C;
+}
+
+.technology-group--ai {
+  --group-color: #F77F98;
+}
+
+.technology-group--other {
+  --group-color: #ECECEC;
+}
+
+/* Responsive */
+
+@media (max-width: 1200px) {
+  .technology-grid--5,
+  .technology-grid--4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .technology-grid--5,
+  .technology-grid--4,
+  .technology-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .technology-group {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 580px) {
+  .technology-group {
+    margin-bottom: 45px;
+    padding: 13px;
+
+    box-shadow: 4px 4px 0 #111111;
+  }
+
+  .technology-group__header {
+    align-items: flex-start;
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .technology-group__identity {
+    gap: 11px;
+  }
+
+  .technology-group__icon {
+    width: 43px;
+    height: 43px;
+  }
+
+  .technology-group__title {
+    font-size: 22px;
+  }
+
+  .technology-group__description {
+    font-size: 10px;
+  }
+
+  .technology-group__counter {
+    min-width: 55px;
+    min-height: 58px;
+  }
+
+  .technology-group__counter-number {
+    font-size: 21px;
+  }
+
+  .technology-group__counter-label {
+    font-size: 7px;
+  }
+
+  .technology-grid,
+  .technology-grid--2,
+  .technology-grid--3,
+  .technology-grid--4,
+  .technology-grid--5 {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .technology-group__symbol {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .technology-group,
+  .technology-group::before,
+  .technology-group::after {
+    transition: none;
+  }
+}

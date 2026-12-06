@@ -1,9 +1,20 @@
 
+import {
+  Code2,
+  Database,
+  BrainCircuit,
+  Container,
+  Sparkles,
+  Layers3,
+} from 'lucide-react';
+
 import TechnologyCard, {
   type Technology,
 } from './TechnologyCard';
 
 import type { StackCategoryType } from './StackCategory';
+
+import './TechnologyGrid.css';
 
 interface TechnologyGridProps {
   category: StackCategoryType;
@@ -200,6 +211,67 @@ const defaultTechnologies: Technology[] = [
   },
 ];
 
+const categoryConfig: Record<
+  StackCategoryType,
+  {
+    label: string;
+    eyebrow: string;
+    description: string;
+    icon: typeof Code2;
+    symbol: string;
+    color: string;
+  }
+> = {
+  frontend: {
+    label: 'Frontend',
+    eyebrow: 'INTERFACES & EXPERIENCIA',
+    description: 'Tecnologías para construir experiencias digitales modernas.',
+    icon: Code2,
+    symbol: '✳',
+    color: '#B2E85A',
+  },
+  backend: {
+    label: 'Backend',
+    eyebrow: 'LÓGICA & SERVICIOS',
+    description: 'Herramientas para desarrollar servicios y aplicaciones robustas.',
+    icon: Layers3,
+    symbol: '{ }',
+    color: '#A788F6',
+  },
+  database: {
+    label: 'Bases de datos',
+    eyebrow: 'DATOS & PERSISTENCIA',
+    description: 'Sistemas para almacenar, consultar y gestionar información.',
+    icon: Database,
+    symbol: '◉',
+    color: '#69DDF3',
+  },
+  devops: {
+    label: 'DevOps y herramientas',
+    eyebrow: 'FLUJO & DESPLIEGUE',
+    description: 'Herramientas para automatizar y administrar proyectos.',
+    icon: Container,
+    symbol: '⌘',
+    color: '#F2C75C',
+  },
+  ai: {
+    label: 'Inteligencia artificial',
+    eyebrow: 'MODELOS & APRENDIZAJE',
+    description: 'Tecnologías enfocadas en modelos inteligentes y visión artificial.',
+    icon: BrainCircuit,
+    symbol: '✧',
+    color: '#F77F98',
+  },
+  other: {
+    label: 'Otros',
+    eyebrow: 'TECNOLOGÍAS ADICIONALES',
+    description: 'Otras herramientas y tecnologías de mi entorno de desarrollo.',
+    icon: Sparkles,
+    symbol: '✦',
+    color: '#ECECEC',
+  },
+};
+
 function TechnologyGrid({
   category,
   technologies = defaultTechnologies,
@@ -214,36 +286,88 @@ function TechnologyGrid({
     (technology) => technology.category === category,
   );
 
+  const config = categoryConfig[category];
+  const CategoryIcon = config.icon;
+
   return (
-    <div
+    <section
       className={[
-        'stack-section__grid',
-        'technology-grid',
-        `technology-grid--${columns}`,
+        'technology-group',
+        `technology-group--${category}`,
         className,
       ]
         .filter(Boolean)
         .join(' ')}
-      aria-label={`Tecnologías de ${category}`}
+      style={{ '--group-color': config.color } as React.CSSProperties}
+      aria-labelledby={`technology-group-${category}`}
     >
-      {filteredTechnologies.length > 0 ? (
-        filteredTechnologies.map((technology) => (
-          <TechnologyCard
-            key={technology.id}
-            technology={technology}
-            showDescription={showDescriptions}
-            showLevel={showLevels}
-            showCategory={showCategories}
-            showWebsiteLink={showWebsiteLinks}
-          />
-        ))
-      ) : (
-        <p className="technology-grid__empty">
-          No hay tecnologías registradas en esta categoría.
-        </p>
-      )}
-    </div>
+      <header className="technology-group__header">
+        <div className="technology-group__identity">
+          <div className="technology-group__icon">
+            <CategoryIcon size={25} strokeWidth={2.2} />
+          </div>
+
+          <div className="technology-group__titles">
+            <span className="technology-group__eyebrow">
+              {config.eyebrow}
+            </span>
+
+            <h3
+              id={`technology-group-${category}`}
+              className="technology-group__title"
+            >
+              {config.label}
+            </h3>
+
+            <p className="technology-group__description">
+              {config.description}
+            </p>
+          </div>
+        </div>
+
+        <div className="technology-group__counter">
+          <span className="technology-group__counter-number">
+            {String(filteredTechnologies.length).padStart(2, '0')}
+          </span>
+          <span className="technology-group__counter-label">
+            Tecnologías
+          </span>
+        </div>
+
+        <span className="technology-group__symbol" aria-hidden="true">
+          {config.symbol}
+        </span>
+      </header>
+
+      <div
+        className={[
+          'stack-section__grid',
+          'technology-grid',
+          `technology-grid--${columns}`,
+        ].join(' ')}
+        aria-label={`Tecnologías de ${config.label}`}
+      >
+        {filteredTechnologies.length > 0 ? (
+          filteredTechnologies.map((technology) => (
+            <TechnologyCard
+              key={technology.id}
+              technology={technology}
+              showDescription={showDescriptions}
+              showLevel={showLevels}
+              showCategory={showCategories}
+              showWebsiteLink={showWebsiteLinks}
+            />
+          ))
+        ) : (
+          <div className="technology-grid__empty">
+            <Sparkles size={28} />
+            <p>No hay tecnologías registradas en esta categoría.</p>
+          </div>
+        )}
+      </div>
+    </section>
   );
 }
 
 export default TechnologyGrid;
+

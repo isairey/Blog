@@ -1,0 +1,430 @@
+
+.technology-card {
+  --technology-color: #B2E85A;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 290px;
+
+  overflow: hidden;
+
+  background-color: #FFFFFF;
+  background-image:
+    radial-gradient(#111111 0.85px, transparent 0.85px);
+  background-size: 15px 15px;
+  background-position: 7px 7px;
+
+  border: 2px solid #111111;
+  border-radius: 9px;
+
+  box-shadow: 5px 5px 0 #111111;
+
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.technology-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 #111111;
+}
+
+/* Capa decorativa */
+
+.technology-card::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 55px;
+  right: -48px;
+
+  width: 145px;
+  height: 145px;
+
+  border: 2px solid var(--technology-color);
+  border-radius: 50%;
+
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.technology-card::after {
+  content: '✳';
+  position: absolute;
+  z-index: -1;
+  top: 75px;
+  right: 17px;
+
+  color: var(--technology-color);
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1;
+
+  opacity: 0.8;
+  transform: rotate(-12deg);
+  pointer-events: none;
+
+  transition: transform 300ms ease;
+}
+
+.technology-card:hover::after {
+  transform: rotate(35deg) scale(1.15);
+}
+
+/* Franja superior */
+
+.technology-card__accent {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  flex-shrink: 0;
+
+  background: var(--technology-color);
+  border-bottom: 2px solid #111111;
+}
+
+/* Pequeñas estrellas en la franja */
+
+.technology-card__accent::after {
+  content: '✦  ✧  ✦';
+  position: absolute;
+  top: -3px;
+  right: 13px;
+
+  color: #111111;
+  font-size: 13px;
+  letter-spacing: 4px;
+}
+
+/* Cabecera */
+
+.technology-card__top {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 22px 20px 12px;
+}
+
+.technology-card__icon {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.technology-card__icon .technology-icon {
+  border: 2px solid #111111;
+  box-shadow: 4px 4px 0 #111111;
+  border-radius: 9px;
+}
+
+/* Indicadores */
+
+.technology-card__indicators {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.technology-card__featured {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 6px 9px;
+
+  background: #F2C75C;
+  border: 1.5px solid #111111;
+  border-radius: 5px;
+
+  color: #111111;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.technology-card__verified {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 29px;
+  height: 29px;
+
+  color: #268B52;
+  background: #E7F7EB;
+
+  border: 1.5px solid #111111;
+  border-radius: 50%;
+}
+
+/* Contenido */
+
+.technology-card__content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+
+  padding: 5px 20px 19px;
+}
+
+.technology-card__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.technology-card__name {
+  margin: 0;
+
+  color: #111111;
+  font-size: 22px;
+  font-weight: 950;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+
+  text-shadow: 1px 1px 0 #FFFFFF;
+}
+
+.technology-card__category {
+  display: inline-flex;
+  width: fit-content;
+
+  padding: 5px 9px;
+
+  background: color-mix(in srgb, var(--technology-color) 45%, white);
+  border: 1.5px solid #111111;
+  border-radius: 4px;
+
+  color: #111111;
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.technology-card__description {
+  max-width: 90%;
+  margin: 12px 0 0;
+
+  color: #555555;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+/* Nivel de dominio */
+
+.technology-card__level {
+  margin-top: 18px;
+}
+
+.technology-card__level-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 8px;
+
+  color: #555555;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.technology-card__level-value {
+  color: #111111;
+  font-size: 11px;
+  font-weight: 950;
+}
+
+.technology-card__level-track {
+  width: 100%;
+  height: 9px;
+
+  overflow: hidden;
+
+  background: #FFFFFF;
+  border: 1.5px solid #111111;
+  border-radius: 3px;
+}
+
+.technology-card__level-fill {
+  display: block;
+  height: 100%;
+
+  background: var(--technology-color);
+  border-right: 1.5px solid #111111;
+
+  transition: width 400ms ease;
+}
+
+/* Pie */
+
+.technology-card__footer {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  min-height: 49px;
+  padding: 10px 20px;
+
+  border-top: 1.5px solid #111111;
+  background: #FFFFFF;
+}
+
+.technology-card__footer-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #555555;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.technology-card__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  color: #111111;
+  font-size: 12px;
+  font-weight: 950;
+  text-decoration: none;
+
+  transition: gap 180ms ease;
+}
+
+.technology-card__link:hover {
+  gap: 10px;
+}
+
+.technology-card__footer-decoration {
+  display: flex;
+  color: #111111;
+}
+
+/* Colores por categoría */
+
+.technology-card--frontend {
+  --technology-color: #B2E85A;
+}
+
+.technology-card--backend {
+  --technology-color: #A788F6;
+}
+
+.technology-card--database {
+  --technology-color: #69DDF3;
+}
+
+.technology-card--devops {
+  --technology-color: #F2C75C;
+}
+
+.technology-card--ai {
+  --technology-color: #F77F98;
+}
+
+.technology-card--other {
+  --technology-color: #ECECEC;
+}
+
+/* Destacadas */
+
+.technology-card--featured {
+  border-width: 2.5px;
+}
+
+.technology-card--featured .technology-card__accent {
+  height: 15px;
+}
+
+/* Variaciones decorativas */
+
+.technology-card:nth-child(3n + 1)::before {
+  width: 120px;
+  height: 120px;
+  border-radius: 12px;
+  transform: rotate(25deg);
+}
+
+.technology-card:nth-child(3n + 2)::after {
+  content: '✦';
+  top: 90px;
+  right: 24px;
+  font-size: 58px;
+}
+
+.technology-card:nth-child(3n)::before {
+  width: 100px;
+  height: 100px;
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+
+.technology-card:nth-child(4n)::after {
+  content: '✳';
+  font-size: 52px;
+  transform: rotate(20deg);
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .technology-card {
+    min-height: 260px;
+    box-shadow: 4px 4px 0 #111111;
+  }
+
+  .technology-card__top {
+    padding: 18px 16px 10px;
+  }
+
+  .technology-card__content {
+    padding: 5px 16px 16px;
+  }
+
+  .technology-card__name {
+    font-size: 19px;
+  }
+
+  .technology-card__footer {
+    padding: 10px 16px;
+  }
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+  .technology-card,
+  .technology-card::after,
+  .technology-card__link,
+  .technology-card__level-fill {
+    transition: none;
+  }
+
+  .technology-card:hover {
+    transform: none;
+  }
+}

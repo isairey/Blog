@@ -3,11 +3,17 @@ import {
   ArrowUpRight,
   CheckCircle2,
   Code2,
-
+  Sparkles,
+  Star,
 } from 'lucide-react';
 
-import type { ReactNode } from 'react';
+import type { CSSProperties } from 'react';
 import type { StackCategoryType } from './StackCategory';
+
+import TechnologyIcon from './TechnologyIcon';
+//import type { Technology } from './TechnologyCard.types';
+
+import './TechnologyCard.css';
 
 export type TechnologyLevel =
   | 'beginner'
@@ -21,7 +27,7 @@ export interface Technology {
   category: StackCategoryType;
   description?: string;
   level?: TechnologyLevel;
-  icon?: ReactNode;
+  icon?: React.ReactNode;
   iconUrl?: string;
   websiteUrl?: string;
   featured?: boolean;
@@ -44,6 +50,13 @@ const levelLabels: Record<TechnologyLevel, string> = {
   expert: 'Experto',
 };
 
+const levelPercentages: Record<TechnologyLevel, number> = {
+  beginner: 25,
+  intermediate: 50,
+  advanced: 75,
+  expert: 100,
+};
+
 const categoryLabels: Record<StackCategoryType, string> = {
   frontend: 'Frontend',
   backend: 'Backend',
@@ -53,15 +66,25 @@ const categoryLabels: Record<StackCategoryType, string> = {
   other: 'Otros',
 };
 
+const categoryColors: Record<StackCategoryType, string> = {
+  frontend: '#B2E85A',
+  backend: '#A788F6',
+  database: '#69DDF3',
+  devops: '#F2C75C',
+  ai: '#F77F98',
+  other: '#ECECEC',
+};
+
 function TechnologyCard({
   technology,
   showDescription = true,
   showLevel = false,
-  showCategory = false,
+  showCategory = true,
   showWebsiteLink = true,
   className = '',
 }: TechnologyCardProps) {
   const {
+    id,
     name,
     category,
     description,
@@ -73,33 +96,35 @@ function TechnologyCard({
     verified = false,
   } = technology;
 
+  const categoryColor = categoryColors[category];
+
+  const cardStyle = {
+    '--technology-color': categoryColor,
+  } as CSSProperties;
+
   return (
     <article
       className={[
         'technology-card',
-        featured ? 'technology-card--featured' : '',
         `technology-card--${category}`,
+        featured ? 'technology-card--featured' : '',
         className,
       ]
         .filter(Boolean)
         .join(' ')}
-      aria-labelledby={`technology-${technology.id}`}
+      style={cardStyle}
+      aria-labelledby={`technology-${id}`}
     >
-      <div className="technology-card__header">
+      <div className="technology-card__accent" />
+
+      <div className="technology-card__top">
         <div className="technology-card__icon">
-          {iconUrl ? (
-            <img
-              src={iconUrl}
-              alt=""
-              loading="lazy"
-              width={36}
-              height={36}
-            />
-          ) : icon ? (
-            icon
-          ) : (
-            <Code2 size={30} strokeWidth={1.7} aria-hidden="true" />
-          )}
+          <TechnologyIcon
+            name={name}
+            icon={icon}
+            iconUrl={iconUrl}
+            size="large"
+          />
         </div>
 
         <div className="technology-card__indicators">
@@ -108,33 +133,37 @@ function TechnologyCard({
               className="technology-card__featured"
               title="Tecnología destacada"
             >
+              <Star size={13} fill="currentColor" />
               Destacada
             </span>
           )}
 
           {verified && (
-            <CheckCircle2
+            <span
               className="technology-card__verified"
-              size={17}
-              aria-label="Tecnología verificada"
-            />
+              title="Tecnología verificada"
+            >
+              <CheckCircle2 size={17} />
+            </span>
           )}
         </div>
       </div>
 
       <div className="technology-card__content">
-        <h4
-          id={`technology-${technology.id}`}
-          className="technology-card__name"
-        >
-          {name}
-        </h4>
+        <div className="technology-card__heading">
+          <h4
+            id={`technology-${id}`}
+            className="technology-card__name"
+          >
+            {name}
+          </h4>
 
-        {showCategory && (
-          <span className="technology-card__category">
-            {categoryLabels[category]}
-          </span>
-        )}
+          {showCategory && (
+            <span className="technology-card__category">
+              {categoryLabels[category]}
+            </span>
+          )}
+        </div>
 
         {showDescription && description && (
           <p className="technology-card__description">
@@ -144,31 +173,58 @@ function TechnologyCard({
 
         {showLevel && level && (
           <div className="technology-card__level">
-            <span className="technology-card__level-label">
-              Nivel:
-            </span>
+            <div className="technology-card__level-header">
+              <span>Dominio</span>
 
-            <span
-              className={`technology-card__level-value technology-card__level-value--${level}`}
+              <strong
+                className={`technology-card__level-value technology-card__level-value--${level}`}
+              >
+                {levelLabels[level]}
+              </strong>
+            </div>
+
+            <div
+              className="technology-card__level-track"
+              role="progressbar"
+              aria-label={`Nivel de dominio de ${name}`}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={levelPercentages[level]}
             >
-              {levelLabels[level]}
-            </span>
+              <span
+                className="technology-card__level-fill"
+                style={{
+                  width: `${levelPercentages[level]}%`,
+                }}
+              />
+            </div>
           </div>
         )}
       </div>
 
-      {showWebsiteLink && websiteUrl && (
-        <a
-          href={websiteUrl}
-          className="technology-card__link"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Visitar sitio oficial de ${name}`}
-        >
-          <span>Web oficial</span>
-          <ArrowUpRight size={16} aria-hidden="true" />
-        </a>
-      )}
+      <div className="technology-card__footer">
+        <span className="technology-card__footer-label">
+          <Code2 size={14} />
+          Tecnología
+        </span>
+
+        {showWebsiteLink && websiteUrl ? (
+          <a
+            href={websiteUrl}
+            className="technology-card__link"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Visitar sitio oficial de ${name}`}
+          >
+            <span>Explorar</span>
+            <ArrowUpRight size={17} />
+          </a>
+        ) : (
+          <span className="technology-card__footer-decoration">
+            <Sparkles size={16} />
+          </span>
+        )}
+      </div>
     </article>
   );
 }
