@@ -1,0 +1,320 @@
+
+/* =========================================
+   STACK FILTERS
+   Neo-Brutalism / DevBlog
+========================================= */
+
+.stack-filters {
+  position: relative;
+  width: 100%;
+  padding: 22px;
+  overflow: hidden;
+
+  background-color: var(--white, #ffffff);
+  background-image: radial-gradient(
+    rgba(17, 17, 17, 0.11) 1px,
+    transparent 1px
+  );
+  background-size: 17px 17px;
+
+  border: 2px solid var(--black, #111111);
+  border-radius: 10px;
+  box-shadow: 5px 5px 0 var(--black, #111111);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.stack-filters__heading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.stack-filters__heading-icon {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+
+  color: var(--black, #111111);
+  background: var(--accent-yellow, #F2C75C);
+
+  border: 2px solid var(--black, #111111);
+  border-radius: 7px;
+  box-shadow: 3px 3px 0 var(--black, #111111);
+
+  transform: rotate(-5deg);
+}
+
+.stack-filters__eyebrow {
+  display: block;
+  margin-bottom: 3px;
+
+  color: var(--black, #111111);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.stack-filters__description {
+  margin: 0;
+
+  color: var(--gray, #6A6A6A);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.stack-filters__heading-decoration {
+  position: absolute;
+  top: -12px;
+  right: 2px;
+
+  color: var(--accent-purple, #A788F6);
+  font-size: 30px;
+  font-weight: 900;
+
+  transform: rotate(15deg);
+  pointer-events: none;
+}
+
+/* =========================================
+   FILTER LIST
+========================================= */
+
+.stack-filters__list {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+}
+
+/* =========================================
+   FILTER BUTTON
+========================================= */
+
+.stack-filters__button {
+  --filter-color: #B2E85A;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 45px;
+  padding: 9px 14px;
+
+  color: var(--black, #111111);
+  background: var(--white, #ffffff);
+
+  border: 2px solid var(--black, #111111);
+  border-radius: 7px;
+  box-shadow: 3px 3px 0 var(--black, #111111);
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+
+  cursor: pointer;
+  overflow: hidden;
+
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+.stack-filters__button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+
+  background-image: radial-gradient(
+    rgba(17, 17, 17, 0.13) 1px,
+    transparent 1px
+  );
+  background-size: 9px 9px;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.stack-filters__button:hover {
+  background: var(--filter-color);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--black, #111111);
+}
+
+.stack-filters__button:hover::before {
+  opacity: 1;
+}
+
+.stack-filters__button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--black, #111111);
+}
+
+.stack-filters__button:focus-visible {
+  outline: 3px solid var(--accent-purple, #A788F6);
+  outline-offset: 4px;
+}
+
+.stack-filters__button--active {
+  background: var(--filter-color);
+  box-shadow: 4px 4px 0 var(--black, #111111);
+  transform: translate(-1px, -1px);
+}
+
+.stack-filters__button--active::before {
+  opacity: 1;
+}
+
+/* =========================================
+   BUTTON CONTENT
+========================================= */
+
+.stack-filters__button-icon {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  place-items: center;
+
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+
+  background: rgba(255, 255, 255, 0.7);
+  border: 1.5px solid var(--black, #111111);
+  border-radius: 5px;
+}
+
+.stack-filters__label {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+.stack-filters__count {
+  position: relative;
+  z-index: 1;
+
+  display: grid;
+  place-items: center;
+
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+
+  color: var(--white, #ffffff);
+  background: var(--black, #111111);
+
+  border-radius: 4px;
+
+  font-size: 10px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.stack-filters__short-label {
+  display: none;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.stack-filters__footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 20px;
+  padding-top: 13px;
+
+  color: var(--gray, #6A6A6A);
+  border-top: 1px dashed rgba(17, 17, 17, 0.3);
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.stack-filters__footer-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+
+  background: var(--primary, #B2E85A);
+  border: 1.5px solid var(--black, #111111);
+  border-radius: 50%;
+}
+
+.stack-filters__footer-symbol {
+  margin-left: auto;
+
+  color: var(--accent-purple, #A788F6);
+  font-size: 20px;
+  font-weight: 900;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 640px) {
+  .stack-filters {
+    padding: 16px;
+  }
+
+  .stack-filters__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stack-filters__button {
+    width: 100%;
+    min-width: 0;
+    justify-content: flex-start;
+    padding: 8px 10px;
+    gap: 7px;
+  }
+
+  .stack-filters__label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 11px;
+  }
+
+  .stack-filters__button-icon {
+    width: 23px;
+    height: 23px;
+  }
+
+  .stack-filters__count {
+    margin-left: auto;
+  }
+
+  .stack-filters__footer {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .stack-filters__list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-filters__button,
+  .stack-filters__button::before {
+    transition: none;
+  }
+}
