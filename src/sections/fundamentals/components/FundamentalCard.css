@@ -1,0 +1,377 @@
+
+/* =========================================================
+   FUNDAMENTAL CARD
+   Neo-Brutalism / DevBlog
+========================================================= */
+
+.fundamental-card {
+  --fundamental-accent: #B2E85A;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 245px;
+  padding: 22px;
+  overflow: hidden;
+  isolation: isolate;
+
+  background: #FFFFFF;
+  border: 2px solid #111111;
+  box-shadow: 5px 5px 0 #111111;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.fundamental-card:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 #111111;
+}
+
+/* =========================================================
+   COLOR VARIANTS
+========================================================= */
+
+.fundamental-card--green {
+  --fundamental-accent: #B2E85A;
+}
+
+.fundamental-card--purple {
+  --fundamental-accent: #A788F6;
+}
+
+.fundamental-card--cyan {
+  --fundamental-accent: #69DDF3;
+}
+
+.fundamental-card--yellow {
+  --fundamental-accent: #F2C75C;
+}
+
+.fundamental-card--pink {
+  --fundamental-accent: #F77F98;
+}
+
+/* =========================================================
+   ACCENT STRIP
+========================================================= */
+
+.fundamental-card__accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: var(--fundamental-accent);
+  border-bottom: 2px solid #111111;
+}
+
+/* =========================================================
+   DECORATION
+========================================================= */
+
+.fundamental-card__decoration {
+  position: absolute;
+  top: 75px;
+  right: 12px;
+  z-index: -1;
+
+  color: var(--fundamental-accent);
+  opacity: 0.19;
+  font-size: 105px;
+  font-weight: 900;
+  line-height: 1;
+
+  transform: rotate(15deg);
+  pointer-events: none;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.fundamental-card__header {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  min-height: 58px;
+  margin-top: 4px;
+}
+
+.fundamental-card__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 49px;
+  height: 49px;
+
+  background: var(--fundamental-accent);
+  border: 2px solid #111111;
+  box-shadow: 3px 3px 0 #111111;
+
+  transition: transform 0.25s ease;
+}
+
+.fundamental-card:hover .fundamental-card__icon {
+  transform: rotate(-7deg);
+}
+
+.fundamental-card__header-meta {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  padding-top: 3px;
+}
+
+.fundamental-card__category {
+  display: inline-block;
+  max-width: 100%;
+  padding: 5px 8px;
+  overflow: hidden;
+
+  background: #F4F3EF;
+  border: 1px solid #111111;
+
+  color: #111111;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.fundamental-card__featured {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  color: #111111;
+  font-size: 8px;
+  font-weight: 950;
+  letter-spacing: 0.7px;
+}
+
+.fundamental-card__number {
+  margin-left: auto;
+  color: #A0A0A0;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.fundamental-card__content {
+  position: relative;
+  z-index: 1;
+  margin-top: 22px;
+}
+
+.fundamental-card__title {
+  max-width: 95%;
+  margin: 0;
+
+  color: #111111;
+  font-size: 20px;
+  font-weight: 950;
+  line-height: 1.2;
+  letter-spacing: -0.7px;
+}
+
+.fundamental-card__description {
+  margin: 11px 0 0;
+
+  color: #6A6A6A;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.75;
+}
+
+/* =========================================================
+   TAGS
+========================================================= */
+
+.fundamental-card__tags {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+
+  margin: 20px 0 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.fundamental-card__tag {
+  padding: 6px 9px;
+
+  background: #F4F3EF;
+  border: 1px solid rgba(17, 17, 17, 0.35);
+
+  color: #333333;
+  font-size: 9px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+/* =========================================================
+   LEVEL
+========================================================= */
+
+.fundamental-card__level {
+  margin-top: 19px;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(17, 17, 17, 0.25);
+}
+
+.fundamental-card__level-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+
+.fundamental-card__level-label {
+  color: #6A6A6A;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.fundamental-card__level-value {
+  color: #111111;
+  font-size: 9px;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.fundamental-card__level-track {
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+
+  background: #ECECEC;
+  border: 1px solid #111111;
+}
+
+.fundamental-card__level-progress {
+  display: block;
+  height: 100%;
+  border-right: 1px solid #111111;
+  background: var(--fundamental-accent);
+}
+
+.fundamental-card__level-progress--beginner {
+  background: #F2C75C;
+}
+
+.fundamental-card__level-progress--intermediate {
+  background: #69DDF3;
+}
+
+.fundamental-card__level-progress--advanced {
+  background: #A788F6;
+}
+
+.fundamental-card__level-progress--expert {
+  background: #B2E85A;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.fundamental-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: auto;
+  padding-top: 18px;
+  padding-bottom: 2px;
+
+  color: #999999;
+  font-size: 8px;
+  font-weight: 950;
+  letter-spacing: 1.2px;
+}
+
+.fundamental-card__footer-icon {
+  display: grid;
+  place-items: center;
+
+  width: 27px;
+  height: 27px;
+
+  background: var(--fundamental-accent);
+  border: 1.5px solid #111111;
+
+  color: #111111;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.fundamental-card:hover .fundamental-card__footer-icon {
+  transform: rotate(45deg);
+}
+
+/* =========================================================
+   FEATURED CARD
+========================================================= */
+
+.fundamental-card--featured {
+  border-width: 2px;
+  box-shadow: 7px 7px 0 #111111;
+}
+
+.fundamental-card--featured .fundamental-card__accent {
+  height: 11px;
+}
+
+.fundamental-card--featured .fundamental-card__title {
+  font-size: 22px;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 600px) {
+  .fundamental-card {
+    min-height: 220px;
+    padding: 19px;
+  }
+
+  .fundamental-card__title {
+    font-size: 18px;
+  }
+
+  .fundamental-card__description {
+    font-size: 11px;
+  }
+
+  .fundamental-card__decoration {
+    font-size: 85px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fundamental-card,
+  .fundamental-card * {
+    transition-duration: 0.01ms !important;
+  }
+}

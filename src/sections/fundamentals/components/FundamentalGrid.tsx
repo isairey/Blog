@@ -1,7 +1,16 @@
 
+import {
+  ArrowUpRight,
+  BookOpen,
+  Braces,
+  Layers3,
+} from 'lucide-react';
+
 import FundamentalCard, {
   type Fundamental,
 } from './FundamentalCard';
+
+import './FundamentalGrid.css';
 
 export type FundamentalCategory =
   | 'programming'
@@ -17,6 +26,45 @@ interface FundamentalGridProps {
   columns?: 2 | 3 | 4;
   className?: string;
 }
+
+interface CategoryConfig {
+  label: string;
+  subtitle: string;
+  number: string;
+  icon: typeof BookOpen;
+  color: string;
+  symbol: string;
+}
+
+const categoryConfig: Record<
+  FundamentalCategory,
+  CategoryConfig
+> = {
+  programming: {
+    label: 'Programación',
+    subtitle: 'Lógica, paradigmas y resolución de problemas',
+    number: '01',
+    icon: Braces,
+    color: 'green',
+    symbol: '{ }',
+  },
+  engineering: {
+    label: 'Ingeniería',
+    subtitle: 'Procesos, calidad y buenas prácticas',
+    number: '02',
+    icon: BookOpen,
+    color: 'purple',
+    symbol: '</>',
+  },
+  architecture: {
+    label: 'Arquitectura',
+    subtitle: 'Diseño, estructura y organización de sistemas',
+    number: '03',
+    icon: Layers3,
+    color: 'cyan',
+    symbol: '⌘',
+  },
+};
 
 const fundamentalsByCategory: Record<
   FundamentalCategory,
@@ -206,6 +254,8 @@ export default function FundamentalGrid({
   className = '',
 }: FundamentalGridProps) {
   const items = fundamentals ?? fundamentalsByCategory[category];
+  const config = categoryConfig[category];
+  const Icon = config.icon;
 
   const gridClasses = [
     'fundamental-grid',
@@ -219,22 +269,83 @@ export default function FundamentalGrid({
   if (items.length === 0) {
     return (
       <div className="fundamental-grid__empty" role="status">
-        No hay fundamentos disponibles en esta categoría.
+        <BookOpen size={25} />
+        <span>No hay fundamentos disponibles en esta categoría.</span>
       </div>
     );
   }
 
   return (
-    <div className={gridClasses}>
-      {items.map((fundamental) => (
-        <FundamentalCard
-          key={fundamental.id}
-          fundamental={fundamental}
-          showDescription={showDescriptions}
-          showLevel={showLevels}
-          showTags={showTags}
-        />
-      ))}
+    <div className={`fundamental-grid-wrapper fundamental-grid-wrapper--${config.color}`}>
+      {/* Grid header */}
+      <header className="fundamental-grid__header">
+        <div className="fundamental-grid__header-main">
+          <div className="fundamental-grid__icon">
+            <Icon size={22} strokeWidth={2.2} />
+          </div>
+
+          <div className="fundamental-grid__header-text">
+            <span className="fundamental-grid__eyebrow">
+              CATEGORÍA {config.number}
+            </span>
+
+            <h4 className="fundamental-grid__title">
+              {config.label}
+            </h4>
+
+            <p className="fundamental-grid__subtitle">
+              {config.subtitle}
+            </p>
+          </div>
+        </div>
+
+        <div className="fundamental-grid__header-meta">
+          <span className="fundamental-grid__count">
+            {String(items.length).padStart(2, '0')}
+          </span>
+
+          <span className="fundamental-grid__count-label">
+            CONCEPTOS
+          </span>
+        </div>
+
+        <span
+          className="fundamental-grid__header-symbol"
+          aria-hidden="true"
+        >
+          {config.symbol}
+        </span>
+      </header>
+
+      {/* Cards */}
+      <div className={gridClasses}>
+        {items.map((fundamental, index) => (
+          <div
+            className="fundamental-grid__item"
+            key={fundamental.id}
+            style={{ '--card-index': index } as React.CSSProperties}
+          >
+            <FundamentalCard
+              fundamental={fundamental}
+              showDescription={showDescriptions}
+              showLevel={showLevels}
+              showTags={showTags}
+            />
+          </div>
+        ))}
+      </div>
+
+      {/* Grid footer */}
+      <footer className="fundamental-grid__footer">
+        <span>
+          MOSTRANDO {items.length} CONCEPTOS
+        </span>
+
+        <span className="fundamental-grid__footer-label">
+          EXPLORAR CONOCIMIENTOS
+          <ArrowUpRight size={14} />
+        </span>
+      </footer>
     </div>
   );
 }

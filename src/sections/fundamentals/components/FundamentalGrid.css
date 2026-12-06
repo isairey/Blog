@@ -1,0 +1,317 @@
+
+/* =========================================================
+   FUNDAMENTAL GRID
+   Neo-Brutalism / DevBlog
+========================================================= */
+
+.fundamental-grid-wrapper {
+  --grid-accent: #B2E85A;
+
+  position: relative;
+  width: 100%;
+  padding: 20px;
+  background: #F4F3EF;
+  border: 1px solid rgba(17, 17, 17, 0.15);
+}
+
+/* Category variants */
+
+.fundamental-grid-wrapper--green {
+  --grid-accent: #B2E85A;
+}
+
+.fundamental-grid-wrapper--purple {
+  --grid-accent: #A788F6;
+}
+
+.fundamental-grid-wrapper--cyan {
+  --grid-accent: #69DDF3;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.fundamental-grid__header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+
+  min-height: 105px;
+  margin-bottom: 22px;
+  padding: 17px 20px;
+  overflow: hidden;
+
+  background: var(--grid-accent);
+  border: 2px solid #111111;
+  box-shadow: 4px 4px 0 #111111;
+}
+
+.fundamental-grid__header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.22;
+
+  background-image: radial-gradient(
+    #111111 1px,
+    transparent 1px
+  );
+  background-size: 14px 14px;
+}
+
+.fundamental-grid__header-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+}
+
+.fundamental-grid__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 48px;
+  height: 48px;
+
+  background: #FFFFFF;
+  border: 2px solid #111111;
+  box-shadow: 3px 3px 0 #111111;
+}
+
+.fundamental-grid__header-text {
+  min-width: 0;
+}
+
+.fundamental-grid__eyebrow {
+  display: block;
+  margin-bottom: 5px;
+
+  color: rgba(17, 17, 17, 0.7);
+  font-size: 8px;
+  font-weight: 950;
+  letter-spacing: 1.4px;
+}
+
+.fundamental-grid__title {
+  margin: 0;
+  color: #111111;
+  font-size: 21px;
+  font-weight: 950;
+  letter-spacing: -0.6px;
+}
+
+.fundamental-grid__subtitle {
+  margin: 5px 0 0;
+  color: rgba(17, 17, 17, 0.75);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.fundamental-grid__header-meta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  min-width: 55px;
+}
+
+.fundamental-grid__count {
+  font-size: 32px;
+  font-weight: 950;
+  line-height: 1;
+}
+
+.fundamental-grid__count-label {
+  margin-top: 5px;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+}
+
+.fundamental-grid__header-symbol {
+  position: absolute;
+  right: 95px;
+  bottom: -28px;
+
+  color: rgba(17, 17, 17, 0.08);
+  font-size: 100px;
+  font-weight: 950;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* =========================================================
+   GRID LAYOUT
+========================================================= */
+
+.fundamental-grid {
+  display: grid;
+  width: 100%;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.fundamental-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fundamental-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.fundamental-grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.fundamental-grid__item {
+  display: flex;
+  min-width: 0;
+  animation: fundamental-grid-appear 0.45s ease both;
+  animation-delay: calc(var(--card-index, 0) * 60ms);
+}
+
+.fundamental-grid__item > * {
+  width: 100%;
+}
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.fundamental-grid__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 150px;
+  padding: 25px;
+
+  background: #FFFFFF;
+  border: 2px dashed #111111;
+
+  color: #6A6A6A;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.fundamental-grid__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(17, 17, 17, 0.18);
+
+  color: #777777;
+  font-size: 8px;
+  font-weight: 950;
+  letter-spacing: 1px;
+}
+
+.fundamental-grid__footer-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #111111;
+}
+
+/* =========================================================
+   ANIMATION
+========================================================= */
+
+@keyframes fundamental-grid-appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1000px) {
+  .fundamental-grid--4,
+  .fundamental-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .fundamental-grid-wrapper {
+    padding: 12px;
+  }
+
+  .fundamental-grid__header {
+    align-items: flex-start;
+    gap: 10px;
+    padding: 15px 12px;
+  }
+
+  .fundamental-grid__header-main {
+    gap: 10px;
+  }
+
+  .fundamental-grid__icon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .fundamental-grid__title {
+    font-size: 17px;
+  }
+
+  .fundamental-grid__subtitle {
+    font-size: 10px;
+  }
+
+  .fundamental-grid__count {
+    font-size: 25px;
+  }
+
+  .fundamental-grid__count-label {
+    font-size: 7px;
+  }
+
+  .fundamental-grid--2,
+  .fundamental-grid--3,
+  .fundamental-grid--4 {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .fundamental-grid__footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fundamental-grid__item {
+    animation: none;
+  }
+}
