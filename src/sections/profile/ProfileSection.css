@@ -1,74 +1,1102 @@
 
-/* ============================================
-   DEVBLOG — PROFILE SECTION
-   Main section layout
-============================================ */
+/* =========================================================
+   PROFILE SECTION — NEO BRUTALISM
+   Central stylesheet for all Profile components
+   ========================================================= */
+
+/* =========================================================
+   01. DESIGN TOKENS
+   ========================================================= */
 
 .profile-section {
+  --profile-ink: #171717;
+  --profile-paper: #fffdf5;
+  --profile-white: #ffffff;
+  --profile-muted: #686868;
+
+  --profile-yellow: #ffe45c;
+  --profile-blue: #b8d9ff;
+  --profile-green: #c5f1b5;
+  --profile-pink: #ffc5d5;
+  --profile-orange: #ffb77a;
+
+  --profile-border: 2px solid var(--profile-ink);
+  --profile-border-thick: 3px solid var(--profile-ink);
+
+  --profile-shadow-sm: 4px 4px 0 var(--profile-ink);
+  --profile-shadow: 6px 6px 0 var(--profile-ink);
+  --profile-shadow-lg: 9px 9px 0 var(--profile-ink);
+
+  --profile-radius: 3px;
+  --profile-transition: 180ms ease;
+
   position: relative;
   isolation: isolate;
-
-  width: 100%;
-  padding: 6rem 0;
-
   overflow: hidden;
+  width: 100%;
+  padding: clamp(70px, 9vw, 120px) 24px;
+  background: var(--profile-paper);
+  color: var(--profile-ink);
+  font-family: inherit;
 }
 
-/* ============================================
-   PROFILE CONTAINER
-============================================ */
+/* Decorative background pattern */
+
+.profile-section::before {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: 240px;
+  height: 240px;
+  background-image: radial-gradient(
+    var(--profile-ink) 1.2px,
+    transparent 1.2px
+  );
+  background-size: 15px 15px;
+  opacity: 0.12;
+  content: '';
+  pointer-events: none;
+}
+
+.profile-section::after {
+  position: absolute;
+  z-index: -1;
+  bottom: 5%;
+  left: -100px;
+  width: 230px;
+  height: 230px;
+  border: 2px solid var(--profile-ink);
+  border-radius: 50%;
+  opacity: 0.07;
+  content: '';
+  pointer-events: none;
+}
+
+/* Main container */
 
 .profile-section__container {
   display: flex;
   flex-direction: column;
-
-  width: min(100% - 3rem, 1200px);
-  margin-inline: auto;
-
-  gap: 3.5rem;
-}
-
-/* ============================================
-   PROFILE CONTENT BLOCKS
-============================================ */
-
-.profile-section__container > * {
-  min-width: 0;
+  gap: clamp(65px, 9vw, 115px);
   width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
 }
 
-/* ============================================
-   RESPONSIVE — TABLETS
-============================================ */
+/* =========================================================
+   02. SHARED TYPOGRAPHY
+   ========================================================= */
+
+.profile-section h2,
+.profile-section h3,
+.profile-section h4,
+.profile-section p {
+  margin-top: 0;
+}
+
+.profile-section h2,
+.profile-section h3,
+.profile-section h4 {
+  color: var(--profile-ink);
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+
+.profile-section p {
+  color: var(--profile-muted);
+  line-height: 1.8;
+}
+
+.profile-section svg {
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   03. PROFILE INTRODUCTION
+   ========================================================= */
+
+.profile-introduction {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: clamp(26px, 5vw, 48px);
+  border: var(--profile-border-thick);
+  border-radius: var(--profile-radius);
+  background: var(--profile-yellow);
+  box-shadow: var(--profile-shadow-lg);
+}
+
+.profile-introduction__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.profile-introduction__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  padding: 8px 12px;
+  border: var(--profile-border);
+  background: var(--profile-white);
+  box-shadow: var(--profile-shadow-sm);
+  color: var(--profile-ink);
+  font-size: 0.75rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.profile-introduction__eyebrow svg {
+  color: var(--profile-ink);
+}
+
+.profile-introduction__index {
+  color: var(--profile-ink);
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.profile-introduction__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.profile-introduction__title {
+  margin-bottom: 0;
+  font-size: clamp(3.2rem, 9vw, 6.5rem);
+  font-weight: 950;
+  letter-spacing: -0.085em;
+  line-height: 0.95;
+}
+
+.profile-introduction__title-dot {
+  color: var(--profile-white);
+}
+
+.profile-introduction__icon-wrapper {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: var(--profile-border-thick);
+  background: var(--profile-white);
+  box-shadow: var(--profile-shadow-sm);
+  transition: transform var(--profile-transition);
+}
+
+.profile-introduction:hover .profile-introduction__icon-wrapper {
+  transform: rotate(-12deg);
+}
+
+.profile-introduction__bottom {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  max-width: 720px;
+}
+
+.profile-introduction__accent {
+  flex-shrink: 0;
+  width: 7px;
+  min-height: 65px;
+  background: var(--profile-ink);
+}
+
+.profile-introduction__description {
+  margin-bottom: 0;
+  color: var(--profile-ink) !important;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 650;
+  line-height: 1.75;
+}
+
+/* Compatibility with the original Introduction markup */
+
+.profile-introduction:not(:has(.profile-introduction__top)) {
+  gap: 20px;
+}
+
+.profile-introduction:not(:has(.profile-introduction__top))
+  .profile-introduction__eyebrow {
+  width: fit-content;
+}
+
+/* =========================================================
+   04. PROFILE BIOGRAPHY
+   ========================================================= */
+
+.profile-biography {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+.profile-biography__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.profile-biography__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 15px;
+  color: var(--profile-ink);
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.profile-biography__title {
+  max-width: 650px;
+  margin-bottom: 0;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 950;
+  letter-spacing: -0.07em;
+}
+
+.profile-biography__content {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 35px;
+  align-items: start;
+}
+
+.profile-biography__text {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.profile-biography__text p {
+  margin-bottom: 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.profile-biography__paragraph--featured {
+  padding: 24px;
+  border: var(--profile-border);
+  background: var(--profile-white);
+  box-shadow: var(--profile-shadow);
+  color: var(--profile-ink) !important;
+  font-size: 1.05rem !important;
+  font-weight: 650 !important;
+}
+
+.profile-biography__highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.profile-biography__highlight {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-height: 180px;
+  padding: 19px;
+  border: var(--profile-border);
+  background: var(--profile-white);
+  box-shadow: var(--profile-shadow-sm);
+  transition:
+    transform var(--profile-transition),
+    box-shadow var(--profile-transition);
+}
+
+.profile-biography__highlight:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--profile-shadow);
+}
+
+.profile-biography__highlight--yellow {
+  background: var(--profile-yellow);
+}
+
+.profile-biography__highlight--blue {
+  background: var(--profile-blue);
+}
+
+.profile-biography__highlight--green {
+  background: var(--profile-green);
+}
+
+.profile-biography__highlight--pink {
+  background: var(--profile-pink);
+}
+
+.profile-biography__highlight-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.profile-biography__highlight-number {
+  font-size: 0.7rem;
+  font-weight: 900;
+  opacity: 0.65;
+}
+
+.profile-biography__highlight-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: var(--profile-border);
+  background: var(--profile-white);
+}
+
+.profile-biography__highlight-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.profile-biography__highlight-content h4 {
+  margin-bottom: 0;
+  font-size: 1rem;
+}
+
+.profile-biography__highlight-content p {
+  margin-bottom: 0;
+  color: var(--profile-ink);
+  font-size: 0.82rem;
+  font-weight: 550;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   05. PROFILE HIGHLIGHTS
+   ========================================================= */
+
+.profile-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.profile-highlights__heading-content {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.profile-highlights__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--profile-ink);
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.profile-highlights__title {
+  margin-bottom: 0;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 950;
+}
+
+.profile-highlights__title-dot {
+  color: #f0b900;
+}
+
+.profile-highlights__description {
+  max-width: 660px;
+  margin-bottom: 0;
+  font-size: 1rem;
+}
+
+.profile-highlights__counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  padding: 12px 16px;
+  border: var(--profile-border);
+  background: var(--profile-yellow);
+  box-shadow: var(--profile-shadow-sm);
+  font-size: 1.4rem;
+  font-weight: 950;
+}
+
+.profile-highlights__counter small {
+  font-size: 0.65rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.profile-highlights__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.profile-highlights__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 230px;
+  padding: 23px;
+  border: var(--profile-border-thick);
+  background: var(--profile-white);
+  box-shadow: var(--profile-shadow);
+  transition:
+    transform var(--profile-transition),
+    box-shadow var(--profile-transition);
+}
+
+.profile-highlights__card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 10px 10px 0 var(--profile-ink);
+}
+
+.profile-highlights__card--0 {
+  background: var(--profile-yellow);
+}
+
+.profile-highlights__card--1 {
+  background: var(--profile-blue);
+}
+
+.profile-highlights__card--2 {
+  background: var(--profile-green);
+}
+
+.profile-highlights__card--3 {
+  background: var(--profile-pink);
+}
+
+.profile-highlights__card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.profile-highlights__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: var(--profile-border);
+  background: var(--profile-white);
+  box-shadow: 3px 3px 0 var(--profile-ink);
+}
+
+.profile-highlights__category {
+  padding: 6px 10px;
+  border: 1.5px solid var(--profile-ink);
+  background: var(--profile-white);
+  color: var(--profile-ink);
+  font-size: 0.68rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.profile-highlights__number {
+  font-size: 0.75rem;
+  font-weight: 900;
+  opacity: 0.6;
+}
+
+.profile-highlights__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.profile-highlights__content h4 {
+  margin-bottom: 0;
+  font-size: 1.25rem;
+}
+
+.profile-highlights__content p {
+  margin-bottom: 0;
+  color: var(--profile-ink);
+  font-size: 0.88rem;
+  font-weight: 550;
+  line-height: 1.65;
+}
+
+.profile-highlights__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1.5px solid rgb(23 23 23 / 35%);
+}
+
+.profile-highlights__footer span {
+  font-size: 0.76rem;
+  font-weight: 850;
+}
+
+.profile-highlights__footer svg {
+  transition: transform var(--profile-transition);
+}
+
+.profile-highlights__card:hover .profile-highlights__footer svg {
+  transform: translate(3px, -3px);
+}
+
+/* =========================================================
+   06. PROFILE STATS
+   ========================================================= */
+
+.profile-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: clamp(25px, 5vw, 42px);
+  border: var(--profile-border-thick);
+  background: var(--profile-white);
+  box-shadow: var(--profile-shadow-lg);
+}
+
+.profile-stats__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.profile-stats__heading-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profile-stats__eyebrow {
+  color: var(--profile-muted);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+
+.profile-stats__title {
+  margin-bottom: 0;
+  font-size: clamp(2rem, 4.5vw, 3.3rem);
+}
+
+.profile-stats__title-dot {
+  color: #e9ba00;
+}
+
+.profile-stats__description {
+  max-width: 600px;
+  margin-bottom: 0;
+  font-size: 0.95rem;
+}
+
+.profile-stats__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+  padding: 9px 12px;
+  border: var(--profile-border);
+  background: var(--profile-green);
+  color: var(--profile-ink);
+  font-size: 0.67rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.profile-stats__badge::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #248b37;
+  content: '';
+}
+
+.profile-stats__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.profile-stats__item {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  min-width: 0;
+  padding: 18px;
+  border: var(--profile-border);
+  background: var(--profile-yellow);
+  transition:
+    transform var(--profile-transition),
+    box-shadow var(--profile-transition);
+}
+
+.profile-stats__item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--profile-shadow-sm);
+}
+
+.profile-stats__item--0 {
+  background: var(--profile-yellow);
+}
+
+.profile-stats__item--1 {
+  background: var(--profile-blue);
+}
+
+.profile-stats__item--2 {
+  background: var(--profile-green);
+}
+
+.profile-stats__item--3 {
+  background: var(--profile-pink);
+}
+
+.profile-stats__item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.profile-stats__icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: var(--profile-border);
+  background: var(--profile-white);
+}
+
+.profile-stats__index {
+  font-size: 0.7rem;
+  font-weight: 900;
+  opacity: 0.6;
+}
+
+.profile-stats__content {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.profile-stats__value {
+  overflow-wrap: anywhere;
+  margin-bottom: 0;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 950;
+  letter-spacing: -0.07em;
+  line-height: 1;
+}
+
+.profile-stats__label {
+  margin-bottom: 0;
+  color: var(--profile-ink) !important;
+  font-size: 0.88rem;
+  font-weight: 900;
+}
+
+.profile-stats__detail {
+  margin-bottom: 0;
+  color: var(--profile-muted) !important;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.profile-stats__arrow {
+  align-self: flex-end;
+  transition: transform var(--profile-transition);
+}
+
+.profile-stats__item:hover .profile-stats__arrow {
+  transform: translate(3px, -3px);
+}
+
+/* =========================================================
+   07. PROFILE INTERESTS
+   ========================================================= */
+
+.profile-interests {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.profile-interests__header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.profile-interests__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--profile-ink);
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.profile-interests__index {
+  margin-left: auto;
+  font-size: 0.7rem;
+  opacity: 0.65;
+}
+
+.profile-interests__title {
+  margin-bottom: 0;
+  font-size: clamp(2.3rem, 5vw, 3.8rem);
+  font-weight: 950;
+}
+
+.profile-interests__title-dot {
+  color: #e9ba00;
+}
+
+.profile-interests__description {
+  max-width: 680px;
+  margin-bottom: 0;
+  font-size: 1rem;
+}
+
+.profile-interests__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.profile-interests__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  min-width: 0;
+  min-height: 230px;
+  padding: 22px;
+  padding-bottom: 48px;
+  border: var(--profile-border-thick);
+  background: var(--profile-white);
+  box-shadow: var(--profile-shadow);
+  transition:
+    transform var(--profile-transition),
+    box-shadow var(--profile-transition);
+}
+
+.profile-interests__card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: var(--profile-shadow-lg);
+}
+
+.profile-interests__card--0 {
+  background: var(--profile-yellow);
+}
+
+.profile-interests__card--1 {
+  background: var(--profile-blue);
+}
+
+.profile-interests__card--2 {
+  background: var(--profile-green);
+}
+
+.profile-interests__card--3 {
+  background: var(--profile-pink);
+}
+
+.profile-interests__card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.profile-interests__icon {
+  display: grid;
+  place-items: center;
+  width: 47px;
+  height: 47px;
+  border: var(--profile-border);
+  background: var(--profile-white);
+  box-shadow: 3px 3px 0 var(--profile-ink);
+  transition: transform var(--profile-transition);
+}
+
+.profile-interests__card:hover .profile-interests__icon {
+  transform: rotate(-7deg);
+}
+
+.profile-interests__number {
+  font-size: 0.75rem;
+  font-weight: 900;
+  opacity: 0.6;
+}
+
+.profile-interests__content {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.profile-interests__content h4 {
+  margin-bottom: 0;
+  font-size: 1.2rem;
+  font-weight: 950;
+}
+
+.profile-interests__content p {
+  margin-bottom: 0;
+  color: var(--profile-ink);
+  font-size: 0.87rem;
+  font-weight: 550;
+  line-height: 1.65;
+}
+
+.profile-interests__technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-interests__technologies li {
+  padding: 6px 9px;
+  border: 1.5px solid var(--profile-ink);
+  background: var(--profile-white);
+  color: var(--profile-ink);
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.profile-interests__arrow {
+  position: absolute;
+  right: 18px;
+  bottom: 17px;
+  transition: transform var(--profile-transition);
+}
+
+.profile-interests__card:hover .profile-interests__arrow {
+  transform: translate(4px, -4px);
+}
+
+/* =========================================================
+   08. SHARED HOVER AND INTERACTION
+   ========================================================= */
+
+.profile-section a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.profile-section button {
+  font: inherit;
+}
+
+.profile-section :focus-visible {
+  outline: 3px dashed var(--profile-ink);
+  outline-offset: 5px;
+}
+
+/* =========================================================
+   09. RESPONSIVE — TABLET
+   ========================================================= */
 
 @media (max-width: 900px) {
   .profile-section {
-    padding: 5rem 0;
+    padding-inline: 22px;
   }
 
   .profile-section__container {
-    gap: 3rem;
+    gap: 75px;
+  }
+
+  .profile-biography__content {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-biography__highlights {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .profile-biography__highlight {
+    min-height: 170px;
+    padding: 14px;
+  }
+
+  .profile-stats__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .profile-stats__header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .profile-stats__badge {
+    align-self: flex-start;
   }
 }
 
-/* ============================================
-   RESPONSIVE — MOBILE
-============================================ */
+/* =========================================================
+   10. RESPONSIVE — MOBILE
+   ========================================================= */
 
 @media (max-width: 600px) {
   .profile-section {
-    padding: 3.5rem 0;
+    padding: 65px 17px;
   }
 
   .profile-section__container {
-    width: calc(100% - 2rem);
-    gap: 2.5rem;
+    gap: 65px;
+  }
+
+  .profile-introduction {
+    gap: 22px;
+    padding: 24px 19px;
+    box-shadow: 6px 6px 0 var(--profile-ink);
+  }
+
+  .profile-introduction__top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .profile-introduction__index {
+    font-size: 0.65rem;
+  }
+
+  .profile-introduction__title {
+    font-size: clamp(3rem, 15vw, 4.5rem);
+  }
+
+  .profile-introduction__icon-wrapper {
+    width: 48px;
+    height: 48px;
+  }
+
+  .profile-introduction__icon-wrapper svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .profile-introduction__description {
+    font-size: 0.95rem;
+  }
+
+  .profile-biography__header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .profile-biography__content {
+    gap: 25px;
+  }
+
+  .profile-biography__highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .profile-biography__highlight {
+    min-height: 155px;
+  }
+
+  .profile-highlights__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-highlights__card {
+    min-height: 200px;
+  }
+
+  .profile-stats {
+    padding: 22px 17px;
+    box-shadow: 6px 6px 0 var(--profile-ink);
+  }
+
+  .profile-stats__grid {
+    gap: 11px;
+  }
+
+  .profile-stats__item {
+    gap: 13px;
+    padding: 14px;
+  }
+
+  .profile-stats__value {
+    font-size: clamp(1.8rem, 9vw, 2.5rem);
+  }
+
+  .profile-stats__label {
+    font-size: 0.78rem;
+  }
+
+  .profile-stats__detail {
+    font-size: 0.7rem;
+  }
+
+  .profile-interests__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-interests__card {
+    min-height: 210px;
   }
 }
 
-/* ============================================
-   ACCESSIBILITY
-============================================ */
+/* =========================================================
+   11. RESPONSIVE — SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 380px) {
+  .profile-section {
+    padding-inline: 13px;
+  }
+
+  .profile-biography__highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-stats__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-stats__item {
+    min-height: 150px;
+  }
+
+  .profile-interests__card {
+    padding: 17px;
+    padding-bottom: 45px;
+  }
+
+  .profile-interests__content h4 {
+    font-size: 1.1rem;
+  }
+}
+
+/* =========================================================
+   12. REDUCED MOTION — ACCESSIBILITY
+   ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .profile-section *,
@@ -78,5 +1106,2307 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   13. NEO BRUTALISM — BOLD COLOR EDITION
+   ========================================================= */
+
+/* Stronger color palette */
+
+.profile-section {
+  --profile-paper: #fff9e9;
+  --profile-ink: #111111;
+  --profile-muted: #383838;
+
+  --profile-yellow: #ffdf00;
+  --profile-blue: #65aaff;
+  --profile-green: #8bea55;
+  --profile-pink: #ff8fb5;
+  --profile-orange: #ff984d;
+
+  --profile-shadow-sm: 5px 5px 0 #111;
+  --profile-shadow: 8px 8px 0 #111;
+  --profile-shadow-lg: 11px 11px 0 #111;
+
+  background-color: var(--profile-paper);
+
+  background-image:
+    radial-gradient(#111111 1.2px, transparent 1.2px),
+    linear-gradient(135deg, transparent 96%, rgb(255 223 0 / 16%) 96%);
+  background-size: 22px 22px, 100% 100%;
+}
+
+/* =========================================================
+   14. DECORATIVE BACKGROUND GEOMETRY
+   ========================================================= */
+
+.profile-section::before {
+  top: 3%;
+  right: 3%;
+  width: 190px;
+  height: 190px;
+  border: 3px solid var(--profile-ink);
+  border-radius: 0;
+  opacity: 0.2;
+
+  background-image:
+    linear-gradient(45deg, transparent 45%, #111 46%, #111 54%, transparent 55%),
+    linear-gradient(-45deg, transparent 45%, #111 46%, #111 54%, transparent 55%);
+
+  background-size: 24px 24px;
+  transform: rotate(12deg);
+}
+
+.profile-section::after {
+  bottom: 8%;
+  left: -85px;
+  width: 180px;
+  height: 180px;
+  border: 4px dashed var(--profile-ink);
+  border-radius: 50%;
+  opacity: 0.18;
+}
+
+/* Decorative cube-like geometry */
+
+.profile-section__container {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================================
+   15. INTRODUCTION — STRONGER PERSONALITY
+   ========================================================= */
+
+.profile-introduction {
+  background: var(--profile-yellow);
+  box-shadow: 12px 12px 0 var(--profile-ink);
+  transform: rotate(-0.7deg);
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease;
+}
+
+.profile-introduction:hover {
+  transform: rotate(0deg) translate(-3px, -3px);
+  box-shadow: 15px 15px 0 var(--profile-ink);
+}
+
+.profile-introduction::after {
+  position: absolute;
+  top: -24px;
+  right: 35px;
+  content: '✳';
+  color: var(--profile-ink);
+  font-size: 65px;
+  font-weight: 900;
+  line-height: 1;
+  transform: rotate(15deg);
+  pointer-events: none;
+}
+
+.profile-introduction__eyebrow {
+  background: #fff;
+  box-shadow: 4px 4px 0 var(--profile-ink);
+}
+
+.profile-introduction__icon-wrapper {
+  box-shadow: 5px 5px 0 var(--profile-ink);
+  transform: rotate(5deg);
+}
+
+/* =========================================================
+   16. BIOGRAPHY — COLORFUL BLOCKS
+   ========================================================= */
+
+.profile-biography__highlight {
+  border-width: 3px;
+  box-shadow: 6px 6px 0 var(--profile-ink);
+  transform: rotate(-1deg);
+}
+
+.profile-biography__highlight:nth-child(2) {
+  transform: rotate(1.5deg);
+}
+
+.profile-biography__highlight:nth-child(3) {
+  transform: rotate(1deg);
+}
+
+.profile-biography__highlight:nth-child(4) {
+  transform: rotate(-1.5deg);
+}
+
+.profile-biography__highlight:hover {
+  z-index: 2;
+  transform: rotate(0deg) translate(-4px, -5px);
+  box-shadow: 10px 10px 0 var(--profile-ink);
+}
+
+.profile-biography__highlight--yellow {
+  background: #ffdf00;
+}
+
+.profile-biography__highlight--blue {
+  background: #65aaff;
+}
+
+.profile-biography__highlight--green {
+  background: #8bea55;
+}
+
+.profile-biography__highlight--pink {
+  background: #ff8fb5;
+}
+
+.profile-biography__paragraph--featured {
+  border-width: 3px;
+  background: #fff;
+  box-shadow: 8px 8px 0 var(--profile-ink);
+}
+
+/* =========================================================
+   17. HIGHLIGHTS — TILTED CARDS
+   ========================================================= */
+
+.profile-highlights__card {
+  border-width: 3px;
+  box-shadow: 8px 8px 0 var(--profile-ink);
+  transform: rotate(-0.8deg);
+}
+
+.profile-highlights__card:nth-child(even) {
+  transform: rotate(0.9deg);
+}
+
+.profile-highlights__card:hover {
+  z-index: 2;
+  transform: rotate(0deg) translate(-5px, -5px);
+  box-shadow: 13px 13px 0 var(--profile-ink);
+}
+
+.profile-highlights__card--0 {
+  background: #ffdf00;
+}
+
+.profile-highlights__card--1 {
+  background: #65aaff;
+}
+
+.profile-highlights__card--2 {
+  background: #8bea55;
+}
+
+.profile-highlights__card--3 {
+  background: #ff8fb5;
+}
+
+/* Decorative plus symbol */
+
+.profile-highlights__card::after {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  content: '+';
+  font-size: 25px;
+  font-weight: 950;
+  line-height: 1;
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+/* =========================================================
+   18. STATS — BIG NUMBERS
+   ========================================================= */
+
+.profile-stats {
+  border-width: 3px;
+  background: #fff;
+  box-shadow: 12px 12px 0 var(--profile-ink);
+  transform: rotate(0.4deg);
+}
+
+.profile-stats__item {
+  position: relative;
+  border-width: 3px;
+  box-shadow: 5px 5px 0 var(--profile-ink);
+}
+
+.profile-stats__item--0 {
+  background: #ffdf00;
+  transform: rotate(-1deg);
+}
+
+.profile-stats__item--1 {
+  background: #65aaff;
+  transform: rotate(1deg);
+}
+
+.profile-stats__item--2 {
+  background: #8bea55;
+  transform: rotate(-0.7deg);
+}
+
+.profile-stats__item--3 {
+  background: #ff8fb5;
+  transform: rotate(1deg);
+}
+
+.profile-stats__item:hover {
+  z-index: 2;
+  transform: rotate(0deg) translateY(-7px);
+  box-shadow: 9px 9px 0 var(--profile-ink);
+}
+
+.profile-stats__value {
+  font-size: clamp(2.3rem, 4vw, 3.4rem);
+  text-shadow: 2px 2px 0 rgb(255 255 255 / 45%);
+}
+
+/* =========================================================
+   19. INTERESTS — CREATIVE CARDS
+   ========================================================= */
+
+.profile-interests__card {
+  border-width: 3px;
+  box-shadow: 8px 8px 0 var(--profile-ink);
+  transform: rotate(-0.8deg);
+  overflow: hidden;
+}
+
+.profile-interests__card:nth-child(even) {
+  transform: rotate(0.9deg);
+}
+
+.profile-interests__card--0 {
+  background: #ffdf00;
+}
+
+.profile-interests__card--1 {
+  background: #65aaff;
+}
+
+.profile-interests__card--2 {
+  background: #8bea55;
+}
+
+.profile-interests__card--3 {
+  background: #ff8fb5;
+}
+
+.profile-interests__card:hover {
+  z-index: 2;
+  transform: rotate(0deg) translate(-5px, -5px);
+  box-shadow: 13px 13px 0 var(--profile-ink);
+}
+
+/* Floating decorative stars */
+
+.profile-interests__card::before {
+  position: absolute;
+  top: 14px;
+  right: 48px;
+  content: '✳';
+  font-size: 23px;
+  font-weight: 900;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.profile-interests__card:nth-child(3n)::before {
+  content: '✦';
+}
+
+.profile-interests__card:nth-child(4n)::before {
+  content: '✳';
+}
+
+.profile-interests__icon {
+  border-width: 2.5px;
+  box-shadow: 4px 4px 0 var(--profile-ink);
+}
+
+.profile-interests__technologies li {
+  border-width: 2px;
+  box-shadow: 2px 2px 0 var(--profile-ink);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.profile-interests__technologies li:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--profile-ink);
+}
+
+/* =========================================================
+   20. MEMPHIS SYMBOLS
+   ========================================================= */
+
+/* Plus symbol on section headings */
+
+.profile-biography__eyebrow::before,
+.profile-highlights__eyebrow::before,
+.profile-interests__eyebrow::before {
+  content: '+';
+  font-size: 23px;
+  font-weight: 950;
+}
+
+/* Minus symbol on descriptions */
+
+.profile-highlights__description::before,
+.profile-interests__description::before {
+  content: '— ';
+  color: var(--profile-ink);
+  font-weight: 950;
+}
+
+/* Decorative stars */
+
+.profile-biography__header::after {
+  content: '✦';
+  align-self: flex-start;
+  color: #ffb000;
+  font-size: 55px;
+  font-weight: 950;
+  transform: rotate(15deg);
+}
+
+/* =========================================================
+   21. RUBIK-STYLE CUBE DECORATION
+   ========================================================= */
+
+/* CSS cube made from a 3D transformed square */
+
+.profile-stats__header {
+  position: relative;
+}
+
+.profile-stats__header::after {
+  content: '';
+  position: absolute;
+  top: -23px;
+  right: 12px;
+  width: 42px;
+  height: 42px;
+  border: 3px solid var(--profile-ink);
+
+  background:
+    linear-gradient(90deg, transparent 46%, #111 47%, #111 53%, transparent 54%),
+    linear-gradient(transparent 46%, #111 47%, #111 53%, transparent 54%),
+    linear-gradient(135deg, #ffdf00 0 50%, #65aaff 50% 100%);
+
+  box-shadow: 5px 5px 0 var(--profile-ink);
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+
+/* Additional geometric cube */
+
+.profile-highlights__heading-content::after {
+  content: '◈';
+  align-self: flex-end;
+  margin-top: -12px;
+  color: #ff8a00;
+  font-size: 42px;
+  line-height: 1;
+  transform: rotate(18deg);
+}
+
+/* =========================================================
+   22. DECORATIVE MATHEMATICAL SYMBOLS
+   ========================================================= */
+
+.profile-stats__item::after {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  content: '+';
+  font-size: 25px;
+  font-weight: 950;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.profile-stats__item:nth-child(even)::after {
+  content: '×';
+}
+
+.profile-highlights__counter::after {
+  content: '✦';
+  margin-left: 5px;
+  font-size: 18px;
+}
+
+/* =========================================================
+   23. MOBILE ADJUSTMENTS
+   ========================================================= */
+
+@media (max-width: 600px) {
+  .profile-introduction {
+    transform: rotate(0deg);
+  }
+
+  .profile-introduction::after {
+    top: -16px;
+    right: 12px;
+    font-size: 42px;
+  }
+
+  .profile-biography__header::after {
+    display: none;
+  }
+
+  .profile-biography__highlight,
+  .profile-biography__highlight:nth-child(n),
+  .profile-highlights__card,
+  .profile-highlights__card:nth-child(n),
+  .profile-stats__item,
+  .profile-interests__card,
+  .profile-interests__card:nth-child(n) {
+    transform: none;
+  }
+
+  .profile-highlights__card:hover,
+  .profile-interests__card:hover {
+    transform: translateY(-3px);
+  }
+
+  .profile-stats__header::after {
+    top: -12px;
+    right: 0;
+    width: 30px;
+    height: 30px;
+  }
+
+  .profile-stats {
+    transform: none;
+  }
+}
+
+/* =========================================================
+   24. ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-section *,
+  .profile-section *::before,
+  .profile-section *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+
+
+
+
+
+
+/* =========================================================
+   25. RESTORE ORIGINAL COLOR PALETTE
+   ========================================================= */
+
+.profile-section {
+  --profile-ink: #171717;
+  --profile-paper: #fffdf5;
+  --profile-white: #ffffff;
+  --profile-muted: #686868;
+
+  --profile-yellow: #ffe45c;
+  --profile-blue: #b8d9ff;
+  --profile-green: #c5f1b5;
+  --profile-pink: #ffc5d5;
+  --profile-orange: #ffb77a;
+
+  --profile-shadow-sm: 4px 4px 0 var(--profile-ink);
+  --profile-shadow: 6px 6px 0 var(--profile-ink);
+  --profile-shadow-lg: 9px 9px 0 var(--profile-ink);
+
+  background-color: var(--profile-paper);
+}
+
+/* Introduction */
+
+.profile-introduction {
+  background: var(--profile-yellow);
+}
+
+/* Biography */
+
+.profile-biography__highlight--yellow {
+  background: var(--profile-yellow);
+}
+
+.profile-biography__highlight--blue {
+  background: var(--profile-blue);
+}
+
+.profile-biography__highlight--green {
+  background: var(--profile-green);
+}
+
+.profile-biography__highlight--pink {
+  background: var(--profile-pink);
+}
+
+/* Highlights */
+
+.profile-highlights__card--0 {
+  background: var(--profile-yellow);
+}
+
+.profile-highlights__card--1 {
+  background: var(--profile-blue);
+}
+
+.profile-highlights__card--2 {
+  background: var(--profile-green);
+}
+
+.profile-highlights__card--3 {
+  background: var(--profile-pink);
+}
+
+/* Statistics */
+
+.profile-stats__item--0 {
+  background: var(--profile-yellow);
+}
+
+.profile-stats__item--1 {
+  background: var(--profile-blue);
+}
+
+.profile-stats__item--2 {
+  background: var(--profile-green);
+}
+
+.profile-stats__item--3 {
+  background: var(--profile-pink);
+}
+
+/* Interests */
+
+.profile-interests__card--0 {
+  background: var(--profile-yellow);
+}
+
+.profile-interests__card--1 {
+  background: var(--profile-blue);
+}
+
+.profile-interests__card--2 {
+  background: var(--profile-green);
+}
+
+.profile-interests__card--3 {
+  background: var(--profile-pink);
+}
+
+/* Restore original decorative symbol colors */
+
+.profile-biography__header::after {
+  color: var(--profile-yellow);
+}
+
+.profile-highlights__title-dot,
+.profile-interests__title-dot,
+.profile-stats__title-dot {
+  color: #e9ba00;
+}
+
+
+
+
+
+
+/* =========================================================
+   26. MEMPHIS BACKGROUND — GEOMETRIC WORLD
+   ========================================================= */
+
+.profile-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background-color: var(--profile-paper);
+  background-image:
+    radial-gradient(#171717 1px, transparent 1px);
+  background-size: 25px 25px;
+}
+
+/* Decorative elements layer */
+
+.profile-section::before {
+  z-index: -1;
+  top: 3%;
+  right: 2%;
+  width: 130px;
+  height: 130px;
+
+  background:
+    linear-gradient(45deg, transparent 46%, #171717 47%, #171717 53%, transparent 54%),
+    linear-gradient(-45deg, transparent 46%, #171717 47%, #171717 53%, transparent 54%);
+
+  background-size: 25px 25px;
+  border: 2px solid var(--profile-ink);
+  opacity: 0.15;
+  transform: rotate(12deg);
+}
+
+.profile-section::after {
+  z-index: -1;
+  bottom: 5%;
+  left: -80px;
+  width: 190px;
+  height: 190px;
+
+  border: 3px dashed var(--profile-ink);
+  border-radius: 50%;
+  opacity: 0.14;
+}
+
+/* =========================================================
+   27. FLOATING BACKGROUND DECORATIONS
+   ========================================================= */
+
+.profile-section__container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Plus symbols */
+
+.profile-section__container::before {
+  content: '+     ×     −';
+  position: absolute;
+  z-index: -1;
+  top: 7%;
+  right: -35px;
+
+  color: var(--profile-ink);
+  font-size: 35px;
+  font-weight: 950;
+  letter-spacing: 18px;
+  opacity: 0.24;
+
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+
+/* Mathematical symbols */
+
+.profile-section__container::after {
+  content: '−     +     ÷';
+  position: absolute;
+  z-index: -1;
+  bottom: 7%;
+  left: -45px;
+
+  color: var(--profile-ink);
+  font-size: 31px;
+  font-weight: 950;
+  letter-spacing: 17px;
+  opacity: 0.22;
+
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+/* =========================================================
+   28. EXTRA DECORATIONS ON SECTIONS
+   ========================================================= */
+
+/* Biography stars */
+
+.profile-biography {
+  position: relative;
+}
+
+.profile-biography::before {
+  content: '✳';
+  position: absolute;
+  top: -36px;
+  right: 8%;
+
+  color: var(--profile-yellow);
+  -webkit-text-stroke: 1.5px var(--profile-ink);
+  font-size: 65px;
+  font-weight: 900;
+
+  transform: rotate(15deg);
+  pointer-events: none;
+}
+
+/* Highlights decorative circles */
+
+.profile-highlights {
+  position: relative;
+}
+
+.profile-highlights::before {
+  content: '';
+  position: absolute;
+  top: -35px;
+  left: 5%;
+
+  width: 35px;
+  height: 35px;
+
+  border: 3px solid var(--profile-ink);
+  border-radius: 50%;
+  background: var(--profile-pink);
+
+  box-shadow: 5px 5px 0 var(--profile-ink);
+  pointer-events: none;
+}
+
+/* Stats decoration */
+
+.profile-stats {
+  position: relative;
+}
+
+.profile-stats::before {
+  content: '✦';
+  position: absolute;
+  top: -32px;
+  left: 45%;
+
+  color: var(--profile-blue);
+  -webkit-text-stroke: 1.5px var(--profile-ink);
+  font-size: 50px;
+
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+/* Interests decoration */
+
+.profile-interests {
+  position: relative;
+}
+
+.profile-interests::before {
+  content: '✳  +  ✦';
+  position: absolute;
+  top: -35px;
+  right: 4%;
+
+  color: var(--profile-ink);
+  font-size: 29px;
+  font-weight: 950;
+  letter-spacing: 8px;
+  opacity: 0.5;
+
+  transform: rotate(8deg);
+  pointer-events: none;
+}
+
+/* =========================================================
+   29. 3D RUBIK CUBE — CSS ONLY
+   ========================================================= */
+
+.profile-section__cube {
+  position: absolute;
+  z-index: 0;
+
+  width: 76px;
+  height: 76px;
+
+  perspective: 500px;
+  pointer-events: none;
+}
+
+.profile-section__cube-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  transform-style: preserve-3d;
+  transform: rotateX(-25deg) rotateY(35deg);
+
+  animation: profile-cube-float 7s ease-in-out infinite;
+}
+
+.profile-section__cube-face {
+  position: absolute;
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 3px;
+
+  width: 76px;
+  height: 76px;
+
+  padding: 4px;
+
+  border: 2px solid #171717;
+  border-radius: 3px;
+
+  background: #171717;
+  backface-visibility: visible;
+}
+
+.profile-section__cube-face span {
+  display: block;
+  border: 1px solid #171717;
+  border-radius: 2px;
+  background: var(--profile-yellow);
+}
+
+/* Front face */
+
+.profile-section__cube-face--front {
+  transform: translateZ(38px);
+}
+
+.profile-section__cube-face--front span:nth-child(3n + 1) {
+  background: var(--profile-blue);
+}
+
+/* Back face */
+
+.profile-section__cube-face--back {
+  transform: rotateY(180deg) translateZ(38px);
+  background: #171717;
+}
+
+/* Right face */
+
+.profile-section__cube-face--right {
+  transform: rotateY(90deg) translateZ(38px);
+}
+
+.profile-section__cube-face--right span {
+  background: var(--profile-pink);
+}
+
+/* Left face */
+
+.profile-section__cube-face--left {
+  transform: rotateY(-90deg) translateZ(38px);
+}
+
+/* Top face */
+
+.profile-section__cube-face--top {
+  transform: rotateX(90deg) translateZ(38px);
+}
+
+.profile-section__cube-face--top span {
+  background: var(--profile-green);
+}
+
+/* Bottom face */
+
+.profile-section__cube-face--bottom {
+  transform: rotateX(-90deg) translateZ(38px);
+}
+
+.profile-section__cube-face--bottom span {
+  background: var(--profile-orange);
+}
+
+@keyframes profile-cube-float {
+  0%, 100% {
+    transform: rotateX(-25deg) rotateY(35deg) translateY(0);
+  }
+
+  50% {
+    transform: rotateX(-25deg) rotateY(75deg) translateY(-12px);
+  }
+}
+
+/* =========================================================
+   30. GEOMETRIC DECORATION ELEMENTS
+   ========================================================= */
+
+.profile-section__shape {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.profile-section__shape--star {
+  color: var(--profile-yellow);
+  -webkit-text-stroke: 1.5px var(--profile-ink);
+  font-size: 50px;
+}
+
+.profile-section__shape--plus {
+  color: var(--profile-ink);
+  font-size: 45px;
+  font-weight: 950;
+}
+
+.profile-section__shape--circle {
+  width: 35px;
+  height: 35px;
+  border: 3px solid var(--profile-ink);
+  border-radius: 50%;
+  background: var(--profile-pink);
+  box-shadow: 4px 4px 0 var(--profile-ink);
+}
+
+.profile-section__shape--diamond {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--profile-ink);
+  background: var(--profile-blue);
+  box-shadow: 4px 4px 0 var(--profile-ink);
+  transform: rotate(45deg);
+}
+
+.profile-section__shape--checker {
+  width: 65px;
+  height: 65px;
+  border: 2px solid var(--profile-ink);
+
+  background-color: white;
+  background-image:
+    linear-gradient(45deg, var(--profile-ink) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--profile-ink) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--profile-ink) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--profile-ink) 75%);
+
+  background-size: 20px 20px;
+  box-shadow: 4px 4px 0 var(--profile-ink);
+}
+
+/* =========================================================
+   31. ANIMATION DETAILS
+   ========================================================= */
+
+@keyframes profile-decoration-float {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+
+  50% {
+    transform: translateY(-12px) rotate(5deg);
+  }
+}
+
+.profile-biography::before,
+.profile-stats::before {
+  animation: profile-decoration-float 5s ease-in-out infinite;
+}
+
+/* =========================================================
+   32. RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 600px) {
+  .profile-section__container::before {
+    right: 0;
+    font-size: 22px;
+    letter-spacing: 8px;
+  }
+
+  .profile-section__container::after {
+    left: 0;
+    font-size: 21px;
+    letter-spacing: 8px;
+  }
+
+  .profile-biography::before,
+  .profile-highlights::before,
+  .profile-stats::before,
+  .profile-interests::before {
+    opacity: 0.45;
+  }
+
+  .profile-section__cube {
+    transform: scale(0.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-section__cube-inner,
+  .profile-biography::before,
+  .profile-stats::before {
+    animation: none !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   33. NEW BRAND PALETTE — LIME NEO BRUTALISM
+   ========================================================= */
+
+.profile-section {
+  --profile-radius-sm: 4px;
+  --profile-radius: 6px;
+  --profile-radius-lg: 7px;
+  --profile-radius-xl: 9px;
+
+
+
+  --primary: #B2E85A;
+  --primary-dark: #9AD94A;
+
+  --accent-yellow: #F2C75C;
+  --accent-purple: #A788F6;
+  --accent-cyan: #69DDF3;
+  --accent-pink: #F77F98;
+
+  --black: #111111;
+  --surface: #F4F3EF;
+  --card: #ECECEC;
+  --gray: #6A6A6A;
+  --white: #FFFFFF;
+
+  /* Compatibility with existing selectors */
+
+  --profile-ink: var(--black);
+  --profile-paper: var(--surface);
+  --profile-white: var(--white);
+  --profile-muted: var(--gray);
+
+  --profile-yellow: var(--accent-yellow);
+  --profile-blue: var(--accent-cyan);
+  --profile-green: var(--primary);
+  --profile-pink: var(--accent-pink);
+  --profile-orange: var(--accent-purple);
+
+  --profile-border: 2px solid var(--black);
+  --profile-border-thick: 3px solid var(--black);
+
+  --profile-shadow-sm: 5px 5px 0 var(--black);
+  --profile-shadow: 7px 7px 0 var(--black);
+  --profile-shadow-lg: 10px 10px 0 var(--black);
+
+  background-color: var(--surface);
+  color: var(--black);
+
+  background-image:
+    radial-gradient(rgb(17 17 17 / 13%) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* =========================================================
+   34. INTRODUCTION
+   ========================================================= */
+
+.profile-introduction {
+  background: var(--primary);
+  border-color: var(--black);
+  box-shadow: 10px 10px 0 var(--black);
+}
+
+.profile-introduction__eyebrow {
+  background: var(--white);
+  color: var(--black);
+}
+
+.profile-introduction__title-dot {
+  color: var(--white);
+}
+
+.profile-introduction__icon-wrapper {
+  background: var(--accent-yellow);
+}
+
+/* =========================================================
+   35. BIOGRAPHY
+   ========================================================= */
+
+.profile-biography__highlight--yellow {
+  background: var(--accent-yellow);
+}
+
+.profile-biography__highlight--blue {
+  background: var(--accent-cyan);
+}
+
+.profile-biography__highlight--green {
+  background: var(--primary);
+}
+
+.profile-biography__highlight--pink {
+  background: var(--accent-pink);
+}
+
+.profile-biography__highlight-icon {
+  background: var(--white);
+}
+
+.profile-biography__paragraph--featured {
+  background: var(--card);
+}
+
+/* =========================================================
+   36. HIGHLIGHTS
+   ========================================================= */
+
+.profile-highlights__card--0 {
+  background: var(--primary);
+}
+
+.profile-highlights__card--1 {
+  background: var(--accent-purple);
+}
+
+.profile-highlights__card--2 {
+  background: var(--accent-yellow);
+}
+
+.profile-highlights__card--3 {
+  background: var(--accent-pink);
+}
+
+.profile-highlights__icon {
+  background: var(--white);
+}
+
+.profile-highlights__category {
+  background: var(--white);
+}
+
+.profile-highlights__counter {
+  background: var(--accent-yellow);
+}
+
+.profile-highlights__title-dot {
+  color: var(--accent-purple);
+}
+
+/* =========================================================
+   37. STATS
+   ========================================================= */
+
+.profile-stats {
+  background: var(--white);
+}
+
+.profile-stats__item--0 {
+  background: var(--primary);
+}
+
+.profile-stats__item--1 {
+  background: var(--accent-cyan);
+}
+
+.profile-stats__item--2 {
+  background: var(--accent-purple);
+}
+
+.profile-stats__item--3 {
+  background: var(--accent-pink);
+}
+
+.profile-stats__icon {
+  background: var(--white);
+}
+
+.profile-stats__badge {
+  background: var(--primary);
+}
+
+.profile-stats__title-dot {
+  color: var(--accent-purple);
+}
+
+/* =========================================================
+   38. INTERESTS
+   ========================================================= */
+
+.profile-interests__card--0 {
+  background: var(--primary);
+}
+
+.profile-interests__card--1 {
+  background: var(--accent-purple);
+}
+
+.profile-interests__card--2 {
+  background: var(--accent-cyan);
+}
+
+.profile-interests__card--3 {
+  background: var(--accent-pink);
+}
+
+.profile-interests__icon {
+  background: var(--white);
+}
+
+.profile-interests__technologies li {
+  background: var(--white);
+}
+
+.profile-interests__title-dot {
+  color: var(--accent-purple);
+}
+
+/* =========================================================
+   39. DECORATIVE SHAPES
+   ========================================================= */
+
+.profile-biography::before {
+  color: var(--accent-yellow);
+}
+
+.profile-highlights::before {
+  background: var(--accent-pink);
+}
+
+.profile-stats::before {
+  color: var(--accent-purple);
+}
+
+.profile-interests::before {
+  color: var(--accent-cyan);
+}
+
+/* =========================================================
+   40. RUBIK CUBE COLORS
+   ========================================================= */
+
+.profile-section__cube-face--front span {
+  background: var(--primary);
+}
+
+.profile-section__cube-face--front span:nth-child(3n + 1) {
+  background: var(--accent-cyan);
+}
+
+.profile-section__cube-face--right span {
+  background: var(--accent-pink);
+}
+
+.profile-section__cube-face--top span {
+  background: var(--accent-yellow);
+}
+
+.profile-section__cube-face--bottom span {
+  background: var(--accent-purple);
+}
+
+/* =========================================================
+   41. GEOMETRIC ELEMENTS
+   ========================================================= */
+
+.profile-section__shape--star {
+  color: var(--accent-yellow);
+}
+
+.profile-section__shape--circle {
+  background: var(--accent-pink);
+}
+
+.profile-section__shape--diamond {
+  background: var(--accent-purple);
+}
+
+/* =========================================================
+   42. CARD INTERACTION
+   ========================================================= */
+
+.profile-highlights__card,
+.profile-interests__card,
+.profile-biography__highlight,
+.profile-stats__item {
+  border-color: var(--black);
+}
+
+.profile-section__cube-face {
+  border-color: var(--black);
+}
+
+/* Strong, consistent contrast */
+
+.profile-section h2,
+.profile-section h3,
+.profile-section h4 {
+  color: var(--black);
+}
+
+.profile-section p {
+  color: var(--gray);
+}
+
+/* =========================================================
+   43. RESPONSIVE DECORATIONS
+   ========================================================= */
+
+@media (max-width: 600px) {
+  .profile-introduction {
+    background: var(--primary);
+  }
+
+  .profile-stats__item--2 {
+    background: var(--accent-purple);
+  }
+
+  .profile-section__cube {
+    opacity: 0.85;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   BIOGRAPHY HIGHLIGHTS — TARJETAS AMPLIADAS
+========================================= */
+
+.profile-biography__highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  width: 100%;
+  margin-top: 34px;
+}
+
+.profile-biography__highlight {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 190px;
+  padding: 25px 27px;
+  border: 2px solid var(--black);
+  border-radius: 7px;
+  box-shadow: 4px 4px 0 var(--black);
+  overflow: visible;
+}
+
+.profile-biography__highlight-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.profile-biography__highlight-number {
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.profile-biography__highlight-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border: 2px solid var(--black);
+  border-radius: 5px;
+  background: var(--white);
+  box-shadow: 3px 3px 0 var(--black);
+}
+
+.profile-biography__highlight-content {
+  min-width: 0;
+}
+
+.profile-biography__highlight-content h4 {
+  margin: 0 0 10px;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.35;
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.profile-biography__highlight-content p {
+  margin: 0;
+  max-width: 100%;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--gray);
+  overflow-wrap: anywhere;
+}
+
+/* Hover discreto */
+.profile-biography__highlight {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.profile-biography__highlight:hover {
+  transform: translateY(-4px);
+  box-shadow: 5px 7px 0 var(--black);
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .profile-biography__highlights {
+    gap: 17px;
+  }
+
+  .profile-biography__highlight {
+    min-height: 180px;
+    padding: 21px;
+  }
+}
+
+/* Móvil */
+@media (max-width: 560px) {
+  .profile-biography__highlights {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .profile-biography__highlight {
+    min-height: 155px;
+    padding: 22px;
+  }
+
+  .profile-biography__highlight-top {
+    margin-bottom: 17px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   BIOGRAPHY HIGHLIGHTS — REFINED CARDS
+========================================= */
+
+.profile-biography__highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  margin-top: 36px;
+}
+
+.profile-biography__highlight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 230px;
+  padding: 26px 28px;
+  border: 2px solid var(--black);
+  border-radius: 7px;
+  box-shadow: 4px 4px 0 var(--black);
+  overflow-wrap: anywhere;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+/* Número y flecha */
+.profile-biography__highlight-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 22px;
+}
+
+.profile-biography__highlight-number {
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+/* Icono */
+.profile-biography__highlight-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+  border: 2px solid var(--black);
+  border-radius: 5px;
+  background: var(--white);
+  box-shadow: 3px 3px 0 var(--black);
+}
+
+/* Contenido */
+.profile-biography__highlight-content {
+  width: 100%;
+  min-width: 0;
+}
+
+.profile-biography__highlight-content h3 {
+  margin: 0 0 10px;
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  font-weight: 850;
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.profile-biography__highlight-content p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--gray);
+  overflow-wrap: anywhere;
+}
+
+/* Interacción */
+.profile-biography__highlight:hover {
+  transform: translateY(-4px);
+  box-shadow: 5px 8px 0 var(--black);
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .profile-biography__highlights {
+    gap: 18px;
+  }
+
+  .profile-biography__highlight {
+    min-height: 220px;
+    padding: 22px;
+  }
+}
+
+/* Móvil */
+@media (max-width: 560px) {
+  .profile-biography__highlights {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .profile-biography__highlight {
+    min-height: 190px;
+    padding: 23px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   BIOGRAPHY HIGHLIGHTS — TEXT CONTRAST
+========================================= */
+
+/* Tarjetas con fondos de color */
+.profile-biography__highlight--yellow,
+.profile-biography__highlight--blue,
+.profile-biography__highlight--green,
+.profile-biography__highlight--pink {
+  color: var(--black);
+}
+
+/* Número */
+.profile-biography__highlight-number {
+  color: var(--black);
+  font-weight: 900;
+}
+
+/* Títulos */
+.profile-biography__highlight-content h3 {
+  color: var(--black);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  text-shadow: none;
+}
+
+/* Descripciones sobre fondos de color */
+.profile-biography__highlight--yellow
+.profile-biography__highlight-content p,
+.profile-biography__highlight--blue
+.profile-biography__highlight-content p,
+.profile-biography__highlight--green
+.profile-biography__highlight-content p,
+.profile-biography__highlight--pink
+.profile-biography__highlight-content p {
+  color: var(--black);
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+/* Tarjetas blancas: mantener gris */
+.profile-biography__paragraph,
+.profile-biography__paragraph:not(.profile-biography__paragraph--featured) {
+  color: var(--gray);
+}
+
+/* Iconos y flechas */
+.profile-biography__highlight > svg,
+.profile-biography__highlight-icon svg {
+  color: var(--black);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   BIOGRAPHY HIGHLIGHTS — COLOR HEADER
+========================================= */
+
+.profile-biography__highlight {
+  position: relative;
+  background: var(--white) !important;
+  color: var(--black);
+  padding-top: 42px;
+  overflow: hidden;
+}
+
+/* Franja superior */
+.profile-biography__highlight::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 35px;
+  background: var(--primary);
+}
+
+/* Colores originales por tarjeta */
+.profile-biography__highlight--yellow::before {
+  background: var(--accent-yellow);
+}
+
+.profile-biography__highlight--blue::before {
+  background: var(--accent-cyan);
+}
+
+.profile-biography__highlight--green::before {
+  background: var(--primary);
+}
+
+.profile-biography__highlight--pink::before {
+  background: var(--accent-pink);
+}
+
+/* Contenido siempre sobre fondo blanco */
+.profile-biography__highlight-top,
+.profile-biography__highlight-icon,
+.profile-biography__highlight-content {
+  position: relative;
+  z-index: 1;
+}
+
+.profile-biography__highlight-content h3 {
+  color: var(--black);
+  font-weight: 900;
+}
+
+.profile-biography__highlight-content p {
+  color: var(--gray);
+  font-weight: 500;
+  opacity: 1;
+}
+
+/* Icono */
+.profile-biography__highlight-icon {
+  background: var(--surface);
+  border-radius: 5px;
+}
+
+/* Hover */
+.profile-biography__highlight:hover {
+  background: var(--white) !important;
+  transform: translateY(-4px);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   HIGHLIGHTS — COLOR HEADER
+   Logros y experiencias
+========================================= */
+
+.profile-highlights__card {
+  position: relative;
+  background: var(--white) !important;
+  color: var(--black);
+  padding-top: 38px;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+/* Franja superior */
+.profile-highlights__card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 35px;
+  z-index: 0;
+  background: var(--primary);
+}
+
+/* Colores por tarjeta */
+.profile-highlights__card--0::before {
+  background: var(--primary);
+}
+
+.profile-highlights__card--1::before {
+  background: var(--accent-purple);
+}
+
+.profile-highlights__card--2::before {
+  background: var(--accent-yellow);
+}
+
+.profile-highlights__card--3::before {
+  background: var(--accent-pink);
+}
+
+/* Contenido */
+.profile-highlights__card-top,
+.profile-highlights__content,
+.profile-highlights__footer {
+  position: relative;
+  z-index: 1;
+}
+
+.profile-highlights__content h3,
+.profile-highlights__content h4 {
+  color: var(--black);
+  font-weight: 900;
+}
+
+.profile-highlights__content p {
+  color: var(--gray);
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+/* Categoría */
+.profile-highlights__category {
+  color: var(--black);
+  background: var(--surface);
+  font-weight: 800;
+}
+
+/* Icono */
+.profile-highlights__icon {
+  background: var(--surface);
+  color: var(--black);
+}
+
+/* Número y pie */
+.profile-highlights__number,
+.profile-highlights__footer {
+  color: var(--black);
+}
+
+/* Hover */
+.profile-highlights__card:hover {
+  background: var(--white) !important;
+  transform: translateY(-5px);
+  box-shadow: 5px 7px 0 var(--black);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   INTERESTS — COLOR HEADER
+   Áreas de interés
+========================================= */
+
+.profile-interests__card {
+  position: relative;
+  padding-top: 38px;
+  background: var(--white) !important;
+  color: var(--black);
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+/* Franja superior */
+.profile-interests__card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 35px;
+  z-index: 0;
+  background: var(--primary);
+}
+
+/* Colores más intensos para Áreas de interés */
+.profile-interests__card--0::before {
+  background: #A5E846; /* Verde más vivo */
+}
+
+.profile-interests__card--1::before {
+  background: #9670F5; /* Morado más intenso */
+}
+
+.profile-interests__card--2::before {
+  background: #48D4F2; /* Azul más vibrante */
+}
+
+.profile-interests__card--3::before {
+  background: #F45F83; /* Rosa más intenso */
+}
+
+/* Contenido */
+.profile-interests__card-top,
+.profile-interests__content,
+.profile-interests__technologies,
+.profile-interests__arrow {
+  position: relative;
+  z-index: 1;
+}
+
+/* Títulos */
+.profile-interests__content h4 {
+  color: var(--black);
+  font-weight: 900;
+}
+
+/* Descripciones */
+.profile-interests__content p {
+  color: var(--gray);
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+/* Iconos */
+.profile-interests__icon {
+  color: var(--black);
+  background: var(--surface);
+}
+
+/* Numeración */
+.profile-interests__number {
+  color: var(--black);
+  font-weight: 900;
+}
+
+/* Tecnologías */
+.profile-interests__technologies li {
+  color: var(--black);
+  background: var(--surface);
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+/* Hover */
+.profile-interests__card:hover {
+  background: var(--white) !important;
+  transform: translateY(-5px);
+  box-shadow: 5px 7px 0 var(--black);
+}
+
+
+
+
+
+
+
+/* Logos de lenguajes y tecnologías */
+
+.scroll-rotation__logo {
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+  color: var(--black);
+}
+
+.scroll-rotation__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.scroll-rotation__item {
+  gap: 13px;
+}
+
+.scroll-rotation__name {
+  font-size: 0.95rem;
+  font-weight: 900;
+}
+
+.scroll-rotation__type {
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+}
+
+
+
+
+
+/* ========================================
+   SCROLL LINKED ROTATION
+======================================== */
+
+.scroll-rotation {
+  position: relative;
+  width: 100%;
+  padding: 55px 0 65px;
+  overflow: hidden;
+}
+
+/* Header */
+
+.scroll-rotation__header {
+  margin-bottom: 30px;
+}
+
+.scroll-rotation__eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 7px 12px;
+  border: 2px solid var(--black);
+  background: var(--primary);
+  color: var(--black);
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  box-shadow: 3px 3px 0 var(--black);
+}
+
+.scroll-rotation__header h2 {
+  margin: 12px 0 0;
+  color: var(--black);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.055em;
+}
+
+.scroll-rotation__header h2 span {
+  color: var(--gray);
+}
+
+/* Horizontal track */
+
+.scroll-rotation__track {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 2px solid var(--black);
+  background: var(--white);
+  box-shadow: 6px 6px 0 var(--black);
+}
+
+.scroll-rotation__items {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: max-content;
+  padding: 22px 25px;
+}
+
+/* Individual technology */
+
+.scroll-rotation__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: max-content;
+  padding: 12px 16px;
+  border: 2px solid var(--black);
+  border-radius: 5px;
+  background: var(--surface);
+  box-shadow: 3px 3px 0 var(--black);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.scroll-rotation__item:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--black);
+}
+
+/* Decorative rotating symbol */
+
+.scroll-rotation__symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border: 2px solid var(--black);
+  border-radius: 5px;
+  background: var(--primary);
+  color: var(--black);
+  font-size: 27px;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 3px 3px 0 var(--black);
+  will-change: transform;
+}
+
+/* Technology logos */
+
+.scroll-rotation__logo {
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+  color: var(--black);
+}
+
+/* Name and category */
+
+.scroll-rotation__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.scroll-rotation__name {
+  color: var(--black);
+  font-size: 0.9rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.scroll-rotation__type {
+  padding: 3px 7px;
+  border: 1px solid var(--black);
+  border-radius: 3px;
+  background: var(--white);
+  color: var(--gray);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .scroll-rotation {
+    padding: 40px 0 50px;
+  }
+
+  .scroll-rotation__items {
+    gap: 20px;
+    padding: 18px;
+  }
+
+  .scroll-rotation__item {
+    padding: 10px 12px;
+  }
+
+  .scroll-rotation__logo {
+    width: 23px;
+    height: 23px;
+  }
+
+  .scroll-rotation__symbol {
+    width: 33px;
+    height: 33px;
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 480px) {
+  .scroll-rotation__header h2 {
+    font-size: 1.8rem;
+  }
+
+  .scroll-rotation__items {
+    gap: 15px;
+    padding: 15px;
+  }
+}
+
+
+
+
+.scroll-rotation__track {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.scroll-rotation__items {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: max-content;
+  padding: 22px 25px;
+  will-change: transform;
+}
+
+
+
+.scroll-rotation__items {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: max-content;
+  padding: 22px 25px;
+  will-change: transform;
+}
+
+.scroll-rotation__group {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: max-content;
+  flex-shrink: 0;
+  padding-right: 28px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .scroll-rotation__items {
+    padding: 18px;
+  }
+
+  .scroll-rotation__group {
+    gap: 20px;
+    padding-right: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .scroll-rotation__items {
+    padding: 15px;
+  }
+
+  .scroll-rotation__group {
+    gap: 15px;
+    padding-right: 15px;
   }
 }

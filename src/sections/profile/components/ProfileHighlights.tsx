@@ -5,6 +5,7 @@ import {
   Code2,
   GraduationCap,
   ArrowUpRight,
+  Star,
 } from 'lucide-react';
 
 interface ProfileHighlight {
@@ -101,8 +102,9 @@ function ProfileHighlights({
       aria-labelledby="profile-highlights-title"
     >
       <div className="profile-highlights__header">
-        <div>
+        <div className="profile-highlights__heading-content">
           <span className="profile-highlights__eyebrow">
+            <Star size={15} strokeWidth={2.5} aria-hidden="true" />
             Mi trayectoria
           </span>
 
@@ -111,34 +113,44 @@ function ProfileHighlights({
             className="profile-highlights__title"
           >
             {title}
+            <span className="profile-highlights__title-dot">.</span>
           </h3>
 
           <p className="profile-highlights__description">
             {description}
           </p>
         </div>
+
+        <span className="profile-highlights__counter">
+          {String(highlights.length).padStart(2, '0')}
+          <small> LOGROS</small>
+        </span>
       </div>
 
       <div className="profile-highlights__grid">
-        {highlights.map((highlight) => {
+        {highlights.map((highlight, index) => {
           const Icon = highlight.icon;
 
           return (
             <article
               key={highlight.id}
-              className="profile-highlights__card"
+              className={`profile-highlights__card profile-highlights__card--${index % 4}`}
             >
               <div className="profile-highlights__card-top">
                 <div className="profile-highlights__icon">
                   <Icon
-                    size={22}
-                    strokeWidth={1.8}
+                    size={25}
+                    strokeWidth={2.1}
                     aria-hidden="true"
                   />
                 </div>
 
                 <span className="profile-highlights__category">
                   {highlight.category}
+                </span>
+
+                <span className="profile-highlights__number">
+                  {String(index + 1).padStart(2, '0')}
                 </span>
               </div>
 
@@ -153,8 +165,8 @@ function ProfileHighlights({
                   <span>{highlight.value}</span>
 
                   <ArrowUpRight
-                    size={17}
-                    strokeWidth={1.8}
+                    size={20}
+                    strokeWidth={2.5}
                     aria-hidden="true"
                   />
                 </div>

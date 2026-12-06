@@ -4,6 +4,8 @@ import {
   Code2,
   Trophy,
   BriefcaseBusiness,
+  ArrowUpRight,
+  ChartNoAxesCombined,
 } from 'lucide-react';
 
 interface ProfileStat {
@@ -64,33 +66,52 @@ function ProfileStats({
       aria-labelledby="profile-stats-title"
     >
       <div className="profile-stats__header">
-        <h3
-          id="profile-stats-title"
-          className="profile-stats__title"
-        >
-          {title}
-        </h3>
+        <div className="profile-stats__heading">
+          <span className="profile-stats__eyebrow">
+            <ChartNoAxesCombined size={16} strokeWidth={2.5} />
+            DATA / OVERVIEW
+          </span>
 
-        <p className="profile-stats__description">
-          {description}
-        </p>
+          <h3
+            id="profile-stats-title"
+            className="profile-stats__title"
+          >
+            {title}
+            <span className="profile-stats__title-dot">.</span>
+          </h3>
+
+          <p className="profile-stats__description">
+            {description}
+          </p>
+        </div>
+
+        <div className="profile-stats__badge">
+          <span className="profile-stats__badge-dot" />
+          EN CONSTANTE CRECIMIENTO
+        </div>
       </div>
 
       <div className="profile-stats__grid">
-        {stats.map((stat) => {
+        {stats.map((stat, index) => {
           const Icon = stat.icon;
 
           return (
             <article
               key={stat.id}
-              className="profile-stats__item"
+              className={`profile-stats__item profile-stats__item--${index % 4}`}
             >
-              <div className="profile-stats__icon">
-                <Icon
-                  size={22}
-                  strokeWidth={1.8}
-                  aria-hidden="true"
-                />
+              <div className="profile-stats__item-top">
+                <div className="profile-stats__icon">
+                  <Icon
+                    size={24}
+                    strokeWidth={2.2}
+                    aria-hidden="true"
+                  />
+                </div>
+
+                <span className="profile-stats__index">
+                  0{index + 1}
+                </span>
               </div>
 
               <div className="profile-stats__content">
@@ -108,6 +129,13 @@ function ProfileStats({
                   </p>
                 )}
               </div>
+
+              <ArrowUpRight
+                className="profile-stats__arrow"
+                size={21}
+                strokeWidth={2.2}
+                aria-hidden="true"
+              />
             </article>
           );
         })}

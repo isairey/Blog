@@ -8,6 +8,8 @@ import {
   Layers3,
   Rocket,
   ShieldCheck,
+  ArrowUpRight,
+  Sparkles,
 } from 'lucide-react';
 
 interface ProfileInterest {
@@ -104,15 +106,14 @@ function ProfileInterests({
       aria-labelledby="profile-interests-title"
     >
       <div className="profile-interests__header">
-        <span className="profile-interests__eyebrow">
-          Exploración y aprendizaje
-        </span>
+        <div className="profile-interests__eyebrow">
+          <Sparkles size={16} strokeWidth={2.2} aria-hidden="true" />
+          <span>Exploración y aprendizaje</span>
+          <span className="profile-interests__index">05 / 05</span>
+        </div>
 
-        <h3
-          id="profile-interests-title"
-          className="profile-interests__title"
-        >
-          {title}
+        <h3 id="profile-interests-title" className="profile-interests__title">
+          {title}<span className="profile-interests__title-dot">.</span>
         </h3>
 
         <p className="profile-interests__description">
@@ -121,41 +122,46 @@ function ProfileInterests({
       </div>
 
       <div className="profile-interests__grid">
-        {interests.map((interest) => {
+        {interests.map((interest, index) => {
           const Icon = interest.icon;
 
           return (
             <article
               key={interest.id}
-              className="profile-interests__card"
+              className={`profile-interests__card profile-interests__card--${index % 4}`}
             >
-              <div className="profile-interests__icon">
-                <Icon
-                  size={23}
-                  strokeWidth={1.8}
-                  aria-hidden="true"
-                />
+              <div className="profile-interests__card-top">
+                <div className="profile-interests__icon">
+                  <Icon size={23} strokeWidth={2} aria-hidden="true" />
+                </div>
+
+                <span className="profile-interests__number">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
               </div>
 
               <div className="profile-interests__content">
                 <h4>{interest.title}</h4>
-
                 <p>{interest.description}</p>
               </div>
 
-              {interest.technologies &&
-                interest.technologies.length > 0 && (
-                  <ul
-                    className="profile-interests__technologies"
-                    aria-label={`Tecnologías relacionadas con ${interest.title}`}
-                  >
-                    {interest.technologies.map((technology) => (
-                      <li key={technology}>
-                        {technology}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+              {interest.technologies && interest.technologies.length > 0 && (
+                <ul
+                  className="profile-interests__technologies"
+                  aria-label={`Tecnologías relacionadas con ${interest.title}`}
+                >
+                  {interest.technologies.map((technology) => (
+                    <li key={technology}>{technology}</li>
+                  ))}
+                </ul>
+              )}
+
+              <ArrowUpRight
+                className="profile-interests__arrow"
+                size={20}
+                strokeWidth={2.2}
+                aria-hidden="true"
+              />
             </article>
           );
         })}

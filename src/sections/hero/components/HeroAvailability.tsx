@@ -1,6 +1,9 @@
 
-import { useState } from 'react';
-import { CheckCircle2, Clock3, CircleDot } from 'lucide-react';
+import {
+  CheckCircle2,
+  Clock3,
+  CircleDot,
+} from 'lucide-react';
 
 export type AvailabilityStatus =
   | 'available'
@@ -17,16 +20,19 @@ interface HeroAvailabilityProps {
 const availabilityConfig = {
   available: {
     label: 'Disponible para oportunidades',
+    shortLabel: 'AVAILABLE',
     icon: CheckCircle2,
     ariaLabel: 'Actualmente disponible',
   },
   busy: {
     label: 'Trabajando en nuevos proyectos',
+    shortLabel: 'IN PROGRESS',
     icon: Clock3,
     ariaLabel: 'Actualmente ocupado',
   },
   unavailable: {
     label: 'No disponible por el momento',
+    shortLabel: 'UNAVAILABLE',
     icon: CircleDot,
     ariaLabel: 'Actualmente no disponible',
   },
@@ -38,8 +44,7 @@ function HeroAvailability({
   showIcon = true,
   className = '',
 }: HeroAvailabilityProps) {
-  const [config] = useState(() => availabilityConfig[status]);
-
+  const config = availabilityConfig[status];
   const Icon = config.icon;
 
   return (
@@ -48,17 +53,23 @@ function HeroAvailability({
       role="status"
       aria-label={config.ariaLabel}
     >
-      <span
-        className="hero-availability__indicator"
-        aria-hidden="true"
-      >
-        <span className="hero-availability__indicator-dot" />
+      <span className="hero-availability__status">
+        <span className="hero-availability__indicator">
+          <span className="hero-availability__indicator-dot" />
+        </span>
+
+        <span className="hero-availability__status-label">
+          {config.shortLabel}
+        </span>
       </span>
+
+      <span className="hero-availability__divider" />
 
       {showIcon && (
         <Icon
           className="hero-availability__icon"
           size={16}
+          strokeWidth={2.8}
           aria-hidden="true"
         />
       )}
@@ -66,8 +77,13 @@ function HeroAvailability({
       <span className="hero-availability__message">
         {message || config.label}
       </span>
+
+      <span className="hero-availability__asterisk" aria-hidden="true">
+        +
+      </span>
     </div>
   );
 }
 
 export default HeroAvailability;
+
