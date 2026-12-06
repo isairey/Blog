@@ -1,15 +1,19 @@
 
 import {
+  ArrowUpRight,
   CheckCircle2,
   Code2,
   GitBranch,
   Layers3,
   Lightbulb,
   ShieldCheck,
+  Sparkles,
   Target,
   Workflow,
   type LucideIcon,
 } from 'lucide-react';
+
+import './MethodologyCard.css';
 
 export type MethodologyCategory =
   | 'methodology'
@@ -120,6 +124,20 @@ const categoryLabels: Record<MethodologyCategory, string> = {
   workflow: 'Flujo de trabajo',
 };
 
+const categoryColors: Record<MethodologyCategory, string> = {
+  methodology: 'yellow',
+  principle: 'green',
+  practice: 'cyan',
+  workflow: 'purple',
+};
+
+const categoryCodes: Record<MethodologyCategory, string> = {
+  methodology: 'METH',
+  principle: 'PRIN',
+  practice: 'PRAC',
+  workflow: 'FLOW',
+};
+
 export default function MethodologyCard({
   methodologies = defaultMethodologies,
   title = 'Metodologías y buenas prácticas',
@@ -129,6 +147,14 @@ export default function MethodologyCard({
   columns = 2,
   className = '',
 }: MethodologyCardProps) {
+  const featuredMethodology = methodologies.find(
+    (methodology) => methodology.featured,
+  );
+
+  const regularMethodologies = methodologies.filter(
+    (methodology) => !methodology.featured,
+  );
+
   const containerClasses = [
     'methodology-card',
     `methodology-card--${columns}`,
@@ -137,86 +163,199 @@ export default function MethodologyCard({
     .filter(Boolean)
     .join(' ');
 
+  const renderTags = (tags?: string[]) => {
+    if (!showTags || !tags?.length) return null;
+
+    return (
+      <ul className="methodology-card__tags">
+        {tags.map((tag) => (
+          <li key={tag} className="methodology-card__tag">
+            {tag}
+          </li>
+        ))}
+      </ul>
+    );
+  };
+
+  const renderMethodology = (
+    methodology: Methodology,
+    index: number,
+    featured = false,
+  ) => {
+    const Icon = methodology.icon ?? Layers3;
+    const accent = categoryColors[methodology.category];
+    const code = categoryCodes[methodology.category];
+
+    return (
+      <article
+        key={methodology.id}
+        className={[
+          'methodology-card__item',
+          `methodology-card__item--${accent}`,
+          featured ? 'methodology-card__item--featured' : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+        style={{ '--methodology-index': index } as React.CSSProperties}
+      >
+        <div className="methodology-card__item-top">
+          <span className="methodology-card__item-code">
+            {code}.{String(index + 1).padStart(2, '0')}
+          </span>
+
+          {showCategories && (
+            <span className="methodology-card__category">
+              {categoryLabels[methodology.category]}
+            </span>
+          )}
+        </div>
+
+        <div className="methodology-card__item-header">
+          <div className="methodology-card__icon">
+            <Icon size={featured ? 29 : 23} strokeWidth={1.8} />
+          </div>
+
+          {featured && (
+            <span className="methodology-card__featured-label">
+              <Sparkles size={13} />
+              PRINCIPIO DESTACADO
+            </span>
+          )}
+        </div>
+
+        <div className="methodology-card__content">
+          <h4 className="methodology-card__title">
+            {methodology.title}
+          </h4>
+
+          <p className="methodology-card__description">
+            {methodology.description}
+          </p>
+        </div>
+
+        {renderTags(methodology.tags)}
+
+        <div className="methodology-card__item-footer">
+          <span>ENGINEERING PRACTICE</span>
+          <ArrowUpRight size={18} />
+        </div>
+
+        <span className="methodology-card__watermark" aria-hidden="true">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+      </article>
+    );
+  };
+
   return (
     <section className={containerClasses}>
       <header className="methodology-card__header">
-        <div>
-          <span className="methodology-card__eyebrow">
-            Ingeniería de software
-          </span>
+        <div className="methodology-card__header-content">
+          <div className="methodology-card__eyebrow">
+            <span className="methodology-card__eyebrow-dot" />
+            <span>ENGINEERING PLAYBOOK</span>
+            <span className="methodology-card__eyebrow-divider">/</span>
+            <span>04. PRINCIPLES</span>
+          </div>
 
           <h3 className="methodology-card__section-title">
             {title}
+            <span>.</span>
           </h3>
 
           <p className="methodology-card__section-description">
             {description}
           </p>
         </div>
+
+        <div className="methodology-card__header-art" aria-hidden="true">
+          <div className="methodology-card__art-ring" />
+          <div className="methodology-card__art-center">
+            <Workflow size={35} strokeWidth={1.5} />
+          </div>
+          <span className="methodology-card__art-plus">+</span>
+          <span className="methodology-card__art-star">✳</span>
+          <span className="methodology-card__art-label">
+            THINK
+            <br />
+            BUILD
+            <br />
+            IMPROVE
+          </span>
+        </div>
+
+        <div className="methodology-card__header-meta">
+          <div>
+            <strong>{String(methodologies.length).padStart(2, '0')}</strong>
+            <span>PRINCIPIOS Y PRÁCTICAS</span>
+          </div>
+
+          <div className="methodology-card__header-line" />
+
+          <span className="methodology-card__header-status">
+            <span />
+            DEVELOPMENT MINDSET
+          </span>
+        </div>
       </header>
 
       {methodologies.length > 0 ? (
-        <div className="methodology-card__grid">
-          {methodologies.map((methodology) => {
-            const Icon = methodology.icon ?? Layers3;
+        <>
+          {featuredMethodology && (
+            <div className="methodology-card__featured-section">
+              <div className="methodology-card__section-label">
+                <Sparkles size={15} />
+                <span>FOUNDATION / CONCEPTO PRINCIPAL</span>
+              </div>
 
-            return (
-              <article
-                key={methodology.id}
-                className={[
-                  'methodology-card__item',
-                  methodology.featured
-                    ? 'methodology-card__item--featured'
-                    : '',
-                ]
-                  .filter(Boolean)
-                  .join(' ')}
-              >
-                <div className="methodology-card__item-header">
-                  <div className="methodology-card__icon">
-                    <Icon size={21} strokeWidth={1.8} />
-                  </div>
+              {renderMethodology(
+                featuredMethodology,
+                methodologies.indexOf(featuredMethodology),
+                true,
+              )}
+            </div>
+          )}
 
-                  {showCategories && (
-                    <span className="methodology-card__category">
-                      {categoryLabels[methodology.category]}
-                    </span>
-                  )}
-                </div>
+          <div className="methodology-card__collection-header">
+            <div>
+              <span>THE TOOLKIT</span>
+              <h4>Otras prácticas de ingeniería</h4>
+            </div>
 
-                <div className="methodology-card__content">
-                  <h4 className="methodology-card__title">
-                    {methodology.title}
-                  </h4>
+            <span className="methodology-card__collection-count">
+              {String(regularMethodologies.length).padStart(2, '0')} ITEMS
+            </span>
+          </div>
 
-                  <p className="methodology-card__description">
-                    {methodology.description}
-                  </p>
-                </div>
-
-                {showTags &&
-                  methodology.tags &&
-                  methodology.tags.length > 0 && (
-                    <ul className="methodology-card__tags">
-                      {methodology.tags.map((tag) => (
-                        <li
-                          key={tag}
-                          className="methodology-card__tag"
-                        >
-                          {tag}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-              </article>
-            );
-          })}
-        </div>
+          <div className="methodology-card__grid">
+            {regularMethodologies.map((methodology, index) =>
+              renderMethodology(methodology, index + 1),
+            )}
+          </div>
+        </>
       ) : (
         <p className="methodology-card__empty" role="status">
           No hay metodologías registradas.
         </p>
       )}
+
+      <footer className="methodology-card__footer">
+        <div className="methodology-card__footer-icon">
+          <Lightbulb size={19} />
+        </div>
+
+        <div className="methodology-card__footer-copy">
+          <strong>ENGINEERING MINDSET</strong>
+          <span>THINK CLEARLY. BUILD BETTER.</span>
+        </div>
+
+        <div className="methodology-card__footer-line" />
+
+        <span className="methodology-card__footer-symbol">
+          {'{ }'}
+        </span>
+      </footer>
     </section>
   );
 }
+

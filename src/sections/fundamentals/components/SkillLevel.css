@@ -1,0 +1,174 @@
+
+/* =========================================
+   SKILL LEVEL — NEO BRUTALISM
+========================================= */
+
+.skill-level {
+  --level-color: #B2E85A;
+  --level-text: #111111;
+
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  font-family: inherit;
+}
+
+/* =========================================
+   LEVEL VARIANTS
+========================================= */
+
+.skill-level--beginner {
+  --level-color: #F2C75C;
+}
+
+.skill-level--intermediate {
+  --level-color: #69DDF3;
+}
+
+.skill-level--advanced {
+  --level-color: #B2E85A;
+}
+
+.skill-level--expert {
+  --level-color: #A788F6;
+}
+
+/* =========================================
+   LABEL
+========================================= */
+
+.skill-level__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 25px;
+  padding: 4px 10px;
+
+  background: var(--level-color);
+  color: var(--level-text);
+
+  border: 1.5px solid #111111;
+  border-radius: 3px;
+
+  font-size: 0.68rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+
+  box-shadow: 2px 2px 0 #111111;
+
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.skill-level:hover .skill-level__label {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 #111111;
+}
+
+/* =========================================
+   PROGRESS WRAPPER
+========================================= */
+
+.skill-level__progress-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+  min-width: 110px;
+}
+
+.skill-level__progress-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.skill-level__progress-title {
+  color: #6A6A6A;
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.skill-level__percentage {
+  color: #111111;
+  font-size: 0.68rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   PROGRESS BAR
+========================================= */
+
+.skill-level__progress {
+  position: relative;
+  width: 100%;
+  height: 10px;
+  overflow: hidden;
+
+  background: #FFFFFF;
+  border: 1.5px solid #111111;
+  border-radius: 2px;
+
+  box-shadow: 2px 2px 0 #111111;
+}
+
+.skill-level__progress-fill {
+  display: block;
+  height: 100%;
+  max-width: 100%;
+
+  background: var(--level-color);
+  border-right: 1.5px solid #111111;
+
+  transition: width 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================
+   COMPACT MODE
+========================================= */
+
+.skill-level--compact {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.skill-level--compact .skill-level__progress-wrapper {
+  flex: 1;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 480px) {
+  .skill-level__label {
+    min-height: 23px;
+    padding: 4px 8px;
+    font-size: 0.62rem;
+  }
+
+  .skill-level__progress-wrapper {
+    min-width: 90px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-level__label,
+  .skill-level__progress-fill {
+    transition: none;
+  }
+}
