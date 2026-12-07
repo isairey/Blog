@@ -3,7 +3,12 @@ import {
   ChevronLeft,
   ChevronRight,
   MoreHorizontal,
+  ChevronsLeft,
+  ChevronsRight,
+  MoveRight,
 } from 'lucide-react';
+
+import './BlogPagination.css';
 
 interface BlogPaginationProps {
   currentPage: number;
@@ -83,20 +88,29 @@ export default function BlogPagination({
   showPageInfo = true,
   className = '',
 }: BlogPaginationProps) {
-  if (totalPages <= 1) {
+  const safeTotalPages = Number.isFinite(totalPages)
+    ? Math.max(1, Math.floor(totalPages))
+    : 1;
+
+  const safeCurrentPage = Number.isFinite(currentPage)
+    ? Math.min(
+        Math.max(1, Math.floor(currentPage)),
+        safeTotalPages,
+      )
+    : 1;
+
+  const safeSiblingCount = Number.isFinite(siblingCount)
+    ? Math.max(0, Math.floor(siblingCount))
+    : 1;
+
+  if (safeTotalPages <= 1) {
     return null;
   }
-
-  const safeTotalPages = Math.max(1, Math.floor(totalPages));
-  const safeCurrentPage = Math.min(
-    Math.max(1, Math.floor(currentPage)),
-    safeTotalPages,
-  );
 
   const items = getPaginationItems(
     safeCurrentPage,
     safeTotalPages,
-    Math.max(0, Math.floor(siblingCount)),
+    safeSiblingCount,
   );
 
   const handlePageChange = (page: number) => {
@@ -109,95 +123,159 @@ export default function BlogPagination({
     }
   };
 
+  const containerClassName = [
+    'blog-pagination',
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
     <nav
-      className={`blog-pagination ${className}`.trim()}
+      className={containerClassName}
       aria-label="Navegación de artículos"
     >
-      {showPageInfo && (
-        <span className="blog-pagination__info">
-          Página {safeCurrentPage} de {safeTotalPages}
-        </span>
-      )}
+      <div className="blog-pagination__inner">
+        {showPageInfo && (
+          <div className="blog-pagination__summary">
+            <span className="blog-pagination__summary-label">
+              EXPLORANDO
+            </span>
 
-      <div className="blog-pagination__controls">
-        {showFirstLast && (
-          <button
-            type="button"
-            className="blog-pagination__button"
-            onClick={() => handlePageChange(1)}
-            disabled={safeCurrentPage === 1}
-            aria-label="Ir a la primera página"
-          >
-            <span aria-hidden="true">«</span>
-          </button>
-        )}
-
-        <button
-          type="button"
-          className="blog-pagination__button blog-pagination__arrow"
-          onClick={() => handlePageChange(safeCurrentPage - 1)}
-          disabled={safeCurrentPage === 1}
-          aria-label="Página anterior"
-        >
-          <ChevronLeft size={18} aria-hidden="true" />
-        </button>
-
-        {items.map((item, index) => {
-          if (item === 'ellipsis') {
-            return (
-              <span
-                key={`ellipsis-${index}`}
-                className="blog-pagination__ellipsis"
-                aria-hidden="true"
-              >
-                <MoreHorizontal size={18} />
+            <div className="blog-pagination__summary-content">
+              <span className="blog-pagination__current">
+                {String(safeCurrentPage).padStart(2, '0')}
               </span>
-            );
-          }
 
-          const isActive = item === safeCurrentPage;
+              <span className="blog-pagination__summary-divider">
+                /
+              </span>
 
-          return (
-            <button
-              key={item}
-              type="button"
-              className={[
-                'blog-pagination__button',
-                isActive ? 'blog-pagination__button--active' : '',
-              ]
-                .filter(Boolean)
-                .join(' ')}
-              onClick={() => handlePageChange(item)}
-              aria-label={`Ir a la página ${item}`}
-              aria-current={isActive ? 'page' : undefined}
-            >
-              {item}
-            </button>
-          );
-        })}
+              <span className="blog-pagination__total">
+                {String(safeTotalPages).padStart(2, '0')}
+              </span>
+            </div>
 
-        <button
-          type="button"
-          className="blog-pagination__button blog-pagination__arrow"
-          onClick={() => handlePageChange(safeCurrentPage + 1)}
-          disabled={safeCurrentPage === safeTotalPages}
-          aria-label="Página siguiente"
-        >
-          <ChevronRight size={18} aria-hidden="true" />
-        </button>
-
-        {showFirstLast && (
-          <button
-            type="button"
-            className="blog-pagination__button"
-            onClick={() => handlePageChange(safeTotalPages)}
-            disabled={safeCurrentPage === safeTotalPages}
-            aria-label="Ir a la última página"
-          >
-            <span aria-hidden="true">»</span>
-          </button>
+            <span className="blog-pagination__summary-caption">
+              Página actual
+            </span>
+          </div>
         )}
+
+        <div className="blog-pagination__navigation">
+          <span className="blog-pagination__navigation-label">
+            NAVEGACIÓN
+          </span>
+
+          <div className="blog-pagination__controls">
+            {showFirstLast && (
+              <button
+                type="button"
+                className="blog-pagination__button blog-pagination__first-last"
+                onClick={() => handlePageChange(1)}
+                disabled={safeCurrentPage === 1}
+                aria-label="Ir a la primera página"
+                title="Primera página"
+              >
+                <ChevronsLeft size={17} aria-hidden="true" />
+              </button>
+            )}
+
+            <button
+              type="button"
+              className="blog-pagination__button blog-pagination__arrow"
+              onClick={() => handlePageChange(safeCurrentPage - 1)}
+              disabled={safeCurrentPage === 1}
+              aria-label="Página anterior"
+              title="Página anterior"
+            >
+              <ChevronLeft size={19} aria-hidden="true" />
+            </button>
+
+            <div className="blog-pagination__pages">
+              {items.map((item, index) => {
+                if (item === 'ellipsis') {
+                  return (
+                    <span
+                      key={`ellipsis-${index}`}
+                      className="blog-pagination__ellipsis"
+                      aria-hidden="true"
+                    >
+                      <MoreHorizontal size={19} />
+                    </span>
+                  );
+                }
+
+                const isActive = item === safeCurrentPage;
+
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    className={[
+                      'blog-pagination__button',
+                      'blog-pagination__page',
+                      isActive
+                        ? 'blog-pagination__page--active'
+                        : '',
+                    ]
+                      .filter(Boolean)
+                      .join(' ')}
+                    onClick={() => handlePageChange(item)}
+                    aria-label={`Ir a la página ${item}`}
+                    aria-current={isActive ? 'page' : undefined}
+                  >
+                    {String(item).padStart(2, '0')}
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              className="blog-pagination__button blog-pagination__arrow"
+              onClick={() => handlePageChange(safeCurrentPage + 1)}
+              disabled={safeCurrentPage === safeTotalPages}
+              aria-label="Página siguiente"
+              title="Página siguiente"
+            >
+              <ChevronRight size={19} aria-hidden="true" />
+            </button>
+
+            {showFirstLast && (
+              <button
+                type="button"
+                className="blog-pagination__button blog-pagination__first-last"
+                onClick={() => handlePageChange(safeTotalPages)}
+                disabled={safeCurrentPage === safeTotalPages}
+                aria-label="Ir a la última página"
+                title="Última página"
+              >
+                <ChevronsRight size={17} aria-hidden="true" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        <div className="blog-pagination__next">
+          <span className="blog-pagination__next-label">
+            {safeCurrentPage === safeTotalPages
+              ? 'ÚLTIMA PÁGINA'
+              : 'SIGUIENTE'}
+          </span>
+
+          <span className="blog-pagination__next-value">
+            {safeCurrentPage === safeTotalPages
+              ? 'Has llegado al final'
+              : `Página ${safeCurrentPage + 1}`}
+          </span>
+
+          <MoveRight
+            className="blog-pagination__next-icon"
+            size={20}
+            aria-hidden="true"
+          />
+        </div>
       </div>
     </nav>
   );

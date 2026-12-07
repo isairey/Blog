@@ -1,9 +1,21 @@
 
 import { useMemo } from 'react';
 
+import {
+  ArrowRight,
+  BookOpen,
+  FileSearch,
+  Hash,
+  LayoutGrid,
+  Search,
+  Sparkles,
+} from 'lucide-react';
+
 import BlogCard from './BlogCard';
 import type { BlogArticle } from './BlogFeatured';
 import type { BlogCategory } from './BlogFilters';
+
+import './BlogGrid.css';
 
 interface BlogGridProps {
   articles?: BlogArticle[];
@@ -103,23 +115,45 @@ function matchesCategory(
   const articleCategory = normalizeText(article.category);
 
   const categoryMap: Record<Exclude<BlogCategory, 'all'>, string[]> = {
-    development: ['desarrollo', 'development', 'programacion'],
+    development: [
+      'desarrollo',
+      'development',
+      'programacion',
+      'programming',
+    ],
     backend: ['backend', 'back-end'],
     frontend: ['frontend', 'front-end'],
-    database: ['bases de datos', 'database', 'databases'],
+    database: [
+      'bases de datos',
+      'base de datos',
+      'database',
+      'databases',
+    ],
     'artificial-intelligence': [
       'inteligencia artificial',
       'artificial intelligence',
       'machine learning',
       'deep learning',
+      'computer vision',
       'ia',
     ],
-    architecture: ['arquitectura', 'architecture'],
+    architecture: [
+      'arquitectura',
+      'architecture',
+      'diseno de software',
+      'software design',
+    ],
   };
 
-  return categoryMap[category].some((value) =>
-    articleCategory.includes(normalizeText(value)),
+  return categoryMap[category].some(
+    (value) => articleCategory === normalizeText(value),
   );
+}
+
+function getDateValue(date: string): number {
+  const value = new Date(`${date}T12:00:00`).getTime();
+
+  return Number.isNaN(value) ? 0 : value;
 }
 
 export default function BlogGrid({
@@ -148,6 +182,7 @@ export default function BlogGrid({
             article.title,
             article.description,
             article.category,
+            article.author ?? '',
             ...(article.tags ?? []),
           ].join(' '),
         );
@@ -156,8 +191,7 @@ export default function BlogGrid({
       })
       .sort(
         (a, b) =>
-          new Date(b.publishedAt).getTime() -
-          new Date(a.publishedAt).getTime(),
+          getDateValue(b.publishedAt) - getDateValue(a.publishedAt),
       );
   }, [articleList, category, searchQuery]);
 
@@ -169,30 +203,136 @@ export default function BlogGrid({
     .filter(Boolean)
     .join(' ');
 
+  const hasFilters = category !== 'all' || searchQuery.trim().length > 0;
+
   if (filteredArticles.length === 0) {
     return (
-      <div className="blog-grid__empty" role="status">
-        <h3 className="blog-grid__empty-title">
-          No se encontraron artículos
-        </h3>
+      <section className="blog-grid__empty" role="status">
+        <div className="blog-grid__empty-visual">
+          <div className="blog-grid__empty-grid" />
 
-        <p className="blog-grid__empty-description">
-          Prueba con otra categoría o modifica tu búsqueda.
-        </p>
-      </div>
+          <div className="blog-grid__empty-icon">
+            <FileSearch size={42} strokeWidth={1.6} />
+          </div>
+
+          <span className="blog-grid__empty-code">
+            404 / POSTS
+          </span>
+        </div>
+
+        <div className="blog-grid__empty-content">
+          <span className="blog-grid__empty-eyebrow">
+            <Search size={13} aria-hidden="true" />
+            SIN RESULTADOS
+          </span>
+
+          <h3 className="blog-grid__empty-title">
+            No encontramos artículos
+          </h3>
+
+          <p className="blog-grid__empty-description">
+            No hay publicaciones que coincidan con los filtros
+            actuales. Prueba con otra categoría o modifica tu búsqueda.
+          </p>
+
+          {hasFilters && (
+            <div className="blog-grid__empty-hint">
+              <Sparkles size={15} aria-hidden="true" />
+              Intenta utilizar palabras clave diferentes.
+            </div>
+          )}
+        </div>
+      </section>
     );
   }
 
   return (
-    <div className={gridClasses}>
-      {filteredArticles.map((article) => (
-        <BlogCard
-          key={article.id}
-          article={article}
-          showDescription={showDescriptions}
-          showTags={showTags}
-        />
-      ))}
-    </div>
+    <section className="blog-grid-section">
+      {/* Grid heading */}
+      <div className="blog-grid__header">
+        <div className="blog-grid__heading">
+          <div className="blog-grid__heading-icon">
+            <BookOpen size={21} aria-hidden="true" />
+          </div>
+
+          <div>
+            <span className="blog-grid__eyebrow">
+              KNOWLEDGE ARCHIVE
+            </span>
+
+            <h3 className="blog-grid__title">
+              Explora los artículos
+            </h3>
+          </div>
+        </div>
+
+        <div className="blog-grid__results">
+          <span className="blog-grid__results-number">
+            {String(filteredArticles.length).padStart(2, '0')}
+          </span>
+
+          <span className="blog-grid__results-label">
+            {filteredArticles.length === 1
+              ? 'ARTÍCULO'
+              : 'ARTÍCULOS'}
+          </span>
+        </div>
+      </div>
+
+      {/* Active filters */}
+      <div className="blog-grid__toolbar">
+        <div className="blog-grid__toolbar-info">
+          <span className="blog-grid__toolbar-dot" />
+
+          <span>
+            {hasFilters
+              ? 'RESULTADOS FILTRADOS'
+              : 'MOSTRANDO TODAS LAS PUBLICACIONES'}
+          </span>
+        </div>
+
+        <div className="blog-grid__toolbar-layout">
+          <LayoutGrid size={14} aria-hidden="true" />
+          <span>{columns} COLUMNAS</span>
+        </div>
+      </div>
+
+      {/* Articles */}
+      <div className={gridClasses}>
+        {filteredArticles.map((article, index) => (
+          <div
+            className="blog-grid__item"
+            key={article.id}
+            style={
+              {
+                '--grid-item-index': index,
+              } as React.CSSProperties
+            }
+          >
+            <BlogCard
+              article={article}
+              showDescription={showDescriptions}
+              showTags={showTags}
+            />
+          </div>
+        ))}
+      </div>
+
+      {/* Bottom information */}
+      <div className="blog-grid__footer">
+        <span className="blog-grid__footer-mark">
+          <Hash size={13} aria-hidden="true" />
+          DEV / BLOG
+        </span>
+
+        <span className="blog-grid__footer-message">
+          Cada artículo es una nueva oportunidad para aprender.
+        </span>
+
+        <span className="blog-grid__footer-arrow">
+          <ArrowRight size={16} aria-hidden="true" />
+        </span>
+      </div>
+    </section>
   );
 }
