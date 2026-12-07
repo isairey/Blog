@@ -4,7 +4,13 @@ import {
   type TextareaHTMLAttributes,
 } from 'react';
 
-import { AlertCircle } from 'lucide-react';
+import {
+  AlertCircle,
+  Code2,
+  MessageSquareText,
+} from 'lucide-react';
+
+import './ContactTextarea.css';
 
 interface ContactTextareaProps
   extends Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'size'> {
@@ -48,51 +54,91 @@ export default function ContactTextarea({
     .filter(Boolean)
     .join(' ') || undefined;
 
+  const wrapperClasses = [
+    'contact-textarea',
+    error ? 'contact-textarea--error' : '',
+    disabled ? 'contact-textarea--disabled' : '',
+    wrapperClassName,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  const inputClasses = [
+    'contact-textarea__input',
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <div
-      className={[
-        'contact-textarea',
-        error ? 'contact-textarea--error' : '',
-        disabled ? 'contact-textarea--disabled' : '',
-        wrapperClassName,
-      ]
-        .filter(Boolean)
-        .join(' ')}
-    >
-      <label
-        htmlFor={fieldId}
-        className="contact-textarea__label"
-      >
-        {label}
-
-        {required && (
-          <span
-            className="contact-textarea__required"
-            aria-hidden="true"
-          >
-            *
+    <div className={wrapperClasses}>
+      {/* Field header */}
+      <div className="contact-textarea__header">
+        <label
+          htmlFor={fieldId}
+          className="contact-textarea__label"
+        >
+          <span className="contact-textarea__label-icon">
+            <MessageSquareText size={15} strokeWidth={2.5} />
           </span>
-        )}
-      </label>
 
-      <textarea
-        {...textareaProps}
-        id={fieldId}
-        value={value}
-        defaultValue={defaultValue}
-        maxLength={maxLength}
-        required={required}
-        disabled={disabled}
-        className={[
-          'contact-textarea__input',
-          className,
-        ]
-          .filter(Boolean)
-          .join(' ')}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy}
-      />
+          <span>{label}</span>
 
+          {required && (
+            <span
+              className="contact-textarea__required"
+              aria-hidden="true"
+            >
+              *
+            </span>
+          )}
+        </label>
+
+        <span className="contact-textarea__field-code">
+          TEXT_AREA
+        </span>
+      </div>
+
+      {/* Editor */}
+      <div className="contact-textarea__editor">
+        <div className="contact-textarea__editor-bar">
+          <div className="contact-textarea__editor-dots">
+            <span />
+            <span />
+            <span />
+          </div>
+
+          <div className="contact-textarea__editor-file">
+            <Code2 size={12} />
+            <span>your_message.txt</span>
+          </div>
+
+          <span className="contact-textarea__editor-language">
+            TXT
+          </span>
+        </div>
+
+        <div className="contact-textarea__editor-body">
+          <span className="contact-textarea__line-number" aria-hidden="true">
+            01
+          </span>
+
+          <textarea
+            {...textareaProps}
+            id={fieldId}
+            value={value}
+            defaultValue={defaultValue}
+            maxLength={maxLength}
+            required={required}
+            disabled={disabled}
+            className={inputClasses}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={describedBy}
+          />
+        </div>
+      </div>
+
+      {/* Footer */}
       <div className="contact-textarea__footer">
         <div className="contact-textarea__feedback">
           {error ? (
@@ -101,8 +147,8 @@ export default function ContactTextarea({
               className="contact-textarea__error"
               role="alert"
             >
-              <AlertCircle size={14} aria-hidden="true" />
-              {error}
+              <AlertCircle size={15} aria-hidden="true" />
+              <span>{error}</span>
             </p>
           ) : hint ? (
             <p
@@ -119,7 +165,11 @@ export default function ContactTextarea({
             className="contact-textarea__counter"
             aria-label={`${characterCount} de ${maxLength} caracteres`}
           >
-            {characterCount}/{maxLength}
+            <span className="contact-textarea__counter-current">
+              {characterCount}
+            </span>
+            <span className="contact-textarea__counter-divider">/</span>
+            <span>{maxLength}</span>
           </span>
         )}
       </div>

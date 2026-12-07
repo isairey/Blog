@@ -1,11 +1,14 @@
 
 import {
+  ArrowDown,
   ArrowUpRight,
   Mail,
   MapPin,
   MessageCircle,
   Send,
   Sparkles,
+  Terminal,
+  Zap,
 } from 'lucide-react';
 
 import './ContactSection.css';
@@ -22,48 +25,134 @@ export default function ContactSection() {
       aria-labelledby="contact-section-title"
     >
       <div className="contact-section__container">
-        {/* Header */}
+
+        {/* Decorative elements */}
+        <span className="contact-section__deco contact-section__deco--plus">+</span>
+        <span className="contact-section__deco contact-section__deco--star">✳</span>
+        <span className="contact-section__deco contact-section__deco--asterisk">✳</span>
+        <span className="contact-section__deco contact-section__deco--code">{'{ }'}</span>
+
+        {/* HEADER */}
         <header className="contact-section__header">
-          <span className="contact-section__eyebrow">
-            <MessageCircle size={15} aria-hidden="true" />
-            Hablemos de tu próximo proyecto
-          </span>
 
-          <h2
-            id="contact-section-title"
-            className="contact-section__title"
-          >
-            Construyamos algo
-            <span className="contact-section__title-highlight">
-              {' '}extraordinario.
-            </span>
-          </h2>
+          <div className="contact-section__topline">
+            <div className="contact-section__eyebrow">
+              <span className="contact-section__eyebrow-icon">
+                <MessageCircle size={17} />
+              </span>
+              <span>¿TIENES ALGO EN MENTE?</span>
+            </div>
 
-          <p className="contact-section__description">
-            ¿Tienes una idea, una oportunidad laboral o un proyecto
-            interesante? Estoy abierto a colaborar y crear soluciones
-            tecnológicas que generen un impacto real.
-          </p>
-        </header>
+            <div className="contact-section__counter">
+              <span>04</span>
+              <span className="contact-section__counter-divider" />
+              <span>CONTACTO</span>
+            </div>
+          </div>
 
-        {/* Main content */}
-        <div className="contact-section__content">
-          {/* Contact information */}
-          <aside className="contact-section__sidebar">
-            <div className="contact-section__sidebar-heading">
-              <span className="contact-section__label">
-                Información de contacto
+          <div className="contact-section__hero">
+            <div className="contact-section__hero-copy">
+              <span className="contact-section__hero-overline">
+                LET'S BUILD SOMETHING GREAT
               </span>
 
-              <h3 className="contact-section__subtitle">
-                Conectemos.
-              </h3>
+              <h2
+                id="contact-section-title"
+                className="contact-section__title"
+              >
+                HAGAMOS
+                <br />
+                <span className="contact-section__title-highlight">
+                  ALGO
+                </span>
+                <br />
+                <span className="contact-section__title-highlight">
+                  INCREÍBLE.
+                </span>
+              </h2>
 
-              <p className="contact-section__sidebar-description">
-                Puedes escribirme directamente o encontrarme
-                en mis plataformas profesionales.
-              </p>
+              <div className="contact-section__hero-bottom">
+                <span className="contact-section__hero-arrow">
+                  <ArrowDown size={24} />
+                </span>
+
+                <p>
+                  Las grandes soluciones comienzan con una conversación.
+                  Cuéntame qué tienes en mente y hagámoslo realidad.
+                </p>
+              </div>
             </div>
+
+            <div className="contact-section__hero-art">
+              <div className="contact-section__art-card">
+                <div className="contact-section__art-top">
+                  <Terminal size={17} />
+                  <span>INITIATE_CONTACT</span>
+                  <span>●</span>
+                </div>
+
+                <div className="contact-section__art-content">
+                  <span className="contact-section__art-bracket">{'<'}</span>
+                  <span className="contact-section__art-symbol">✳</span>
+                  <span className="contact-section__art-bracket">{'/>'}</span>
+                </div>
+
+                <div className="contact-section__art-bottom">
+                  <span>IDEA</span>
+                  <span>→</span>
+                  <span>PROJECT</span>
+                  <span>→</span>
+                  <span>IMPACT</span>
+                </div>
+              </div>
+
+              <div className="contact-section__art-sticker">
+                <Sparkles size={19} />
+                <span>LET'S<br />CREATE!</span>
+              </div>
+
+              <span className="contact-section__art-number">01—04</span>
+            </div>
+          </div>
+
+          <div className="contact-section__marquee">
+            <div className="contact-section__marquee-track">
+              {Array.from({ length: 4 }).map((_, index) => (
+                <span key={index}>
+                  IDEAS INTO REALITY
+                  <span className="contact-section__marquee-star">✳</span>
+                  LET'S COLLABORATE
+                  <span className="contact-section__marquee-star">✳</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        </header>
+
+        {/* MAIN CONTACT */}
+        <div className="contact-section__content">
+
+          {/* LEFT PANEL */}
+          <aside className="contact-section__sidebar">
+
+            <div className="contact-section__sidebar-top">
+              <span className="contact-section__block-number">01 / CONNECT</span>
+              <span className="contact-section__sidebar-symbol">↘</span>
+            </div>
+
+            <div className="contact-section__sidebar-title">
+              <span>ENCUÉNTRAME</span>
+              <h3>
+                Hablemos
+                <br />
+                de negocios<span>.</span>
+              </h3>
+            </div>
+
+            <p className="contact-section__sidebar-description">
+              Ya sea una idea, una colaboración o una oportunidad
+              profesional, siempre estoy abierto a conocer nuevos retos.
+            </p>
 
             <div className="contact-section__info">
               <ContactInfo
@@ -80,65 +169,115 @@ export default function ContactSection() {
               />
 
               <ContactInfo
-                icon={Sparkles}
+                icon={Zap}
                 label="Disponibilidad"
                 value="Abierto a oportunidades"
               />
             </div>
 
             <div className="contact-section__socials">
+              <div className="contact-section__socials-heading">
+                <span>OTROS CANALES</span>
+                <span>03</span>
+              </div>
+
               <ContactSocials />
             </div>
 
             <div className="contact-section__availability">
               <span className="contact-section__availability-dot" />
 
-              <span>
-                Disponible para nuevos proyectos
-              </span>
-            </div>
-          </aside>
-
-          {/* Contact form */}
-          <div className="contact-section__form-wrapper">
-            <div className="contact-section__form-heading">
               <div>
-                <span className="contact-section__label">
-                  Envíame un mensaje
-                </span>
-
-                <h3 className="contact-section__subtitle">
-                  Cuéntame tu idea.
-                </h3>
+                <strong>OPEN TO WORK</strong>
+                <span>Disponible para nuevos proyectos</span>
               </div>
 
-              <Send
-                className="contact-section__form-icon"
-                size={28}
-                strokeWidth={1.5}
-                aria-hidden="true"
-              />
+              <ArrowUpRight size={21} />
             </div>
 
-            <p className="contact-section__form-description">
-              Completa el formulario y me pondré en contacto contigo
-              lo antes posible.
-            </p>
+            <span className="contact-section__sidebar-decoration">✳</span>
+          </aside>
 
-            <ContactForm />
+          {/* RIGHT PANEL */}
+          <div
+            id="contact-form"
+            className="contact-section__form-wrapper"
+          >
+            <div className="contact-section__form-topbar">
+              <div className="contact-section__window-controls">
+                <span />
+                <span />
+                <span />
+              </div>
+
+              <span className="contact-section__terminal-title">
+                <Terminal size={14} />
+                SEND_A_MESSAGE.exe
+              </span>
+
+              <span className="contact-section__terminal-status">
+                ONLINE
+              </span>
+            </div>
+
+            <div className="contact-section__form-inner">
+
+              <div className="contact-section__form-heading">
+                <div>
+                  <span className="contact-section__form-kicker">
+                    02 / START A PROJECT
+                  </span>
+
+                  <h3>
+                    CUÉNTAME
+                    <br />
+                    TU <span>IDEA.</span>
+                  </h3>
+                </div>
+
+                <div className="contact-section__form-stamp">
+                  <Send size={28} />
+                  <span>YOUR<br />MESSAGE</span>
+                </div>
+              </div>
+
+              <p className="contact-section__form-description">
+                Completa los siguientes campos. Me encantaría conocer
+                los detalles de tu proyecto y encontrar la mejor forma
+                de hacerlo realidad.
+              </p>
+
+              <div className="contact-section__form-separator">
+                <span>MESSAGE DETAILS</span>
+                <span />
+                <span>01—04</span>
+              </div>
+
+              <ContactForm />
+            </div>
+
+            <div className="contact-section__form-bottom">
+              <span>NO IDEA IS TOO BIG.</span>
+              <span>MADE WITH CURIOSITY <Sparkles size={13} /></span>
+            </div>
           </div>
         </div>
 
-        {/* Footer call to action */}
+        {/* GITHUB CTA */}
         <div className="contact-section__bottom">
-          <div className="contact-section__bottom-content">
-            <span className="contact-section__bottom-eyebrow">
-              ¿Prefieres GitHub?
-            </span>
 
-            <p>
-              Explora mis proyectos, experimentos y contribuciones.
-            </p>
+          <div className="contact-section__bottom-left">
+            <div className="contact-section__github-icon">
+              <ArrowUpRight size={16} />
+            </div>
+
+            <div>
+              <span>03 / EXPLORE MY WORK</span>
+              <h3>EL CÓDIGO TAMBIÉN HABLA.</h3>
+              <p>
+                Explora mis proyectos, experimentos y contribuciones.
+              </p>
+            </div>
           </div>
 
           <a
@@ -147,10 +286,20 @@ export default function ContactSection() {
             rel="noopener noreferrer"
             className="contact-section__github-link"
           >
-            Visitar GitHub
-            <ArrowUpRight size={17} aria-hidden="true" />
+            <span>VISITAR GITHUB</span>
+            <ArrowUpRight size={22} />
           </a>
+
+          <span className="contact-section__bottom-decoration">GIT</span>
         </div>
+
+        {/* FOOTER */}
+        <footer className="contact-section__closing">
+          <span>ISAÍ REYES — FULL STACK DEVELOPER</span>
+          <span>BUILD. CREATE. REPEAT. ✳</span>
+          <span>04 / 04</span>
+        </footer>
+
       </div>
     </section>
   );

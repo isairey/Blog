@@ -4,7 +4,10 @@ import {
   CheckCircle2,
   LoaderCircle,
   Send,
+  Zap,
 } from 'lucide-react';
+
+import './ContactSubmit.css';
 
 export type ContactSubmitStatus =
   | 'idle'
@@ -34,6 +37,7 @@ export default function ContactSubmit({
 }: ContactSubmitProps) {
   const isLoading = status === 'loading';
   const isSuccess = status === 'success';
+  const isDisabled = disabled || isLoading || isSuccess;
 
   const buttonLabel = isLoading
     ? loadingLabel
@@ -46,6 +50,9 @@ export default function ContactSubmit({
     fullWidth ? 'contact-submit--full-width' : '',
     isLoading ? 'contact-submit--loading' : '',
     isSuccess ? 'contact-submit--success' : '',
+    disabled && !isLoading && !isSuccess
+      ? 'contact-submit--disabled'
+      : '',
     className,
   ]
     .filter(Boolean)
@@ -55,35 +62,48 @@ export default function ContactSubmit({
     <button
       type="submit"
       className={buttonClasses}
-      disabled={disabled || isLoading || isSuccess}
+      disabled={isDisabled}
       aria-busy={isLoading}
+      aria-live="polite"
     >
-      <span className="contact-submit__label">
-        {buttonLabel}
+      <span className="contact-submit__main">
+        <span className="contact-submit__label">
+          {buttonLabel}
+        </span>
+
+        {!isLoading && !isSuccess && (
+          <span className="contact-submit__hint">
+            <Zap size={12} strokeWidth={3} />
+            <span>LET'S TALK</span>
+          </span>
+        )}
       </span>
 
       {showIcon && (
         <span className="contact-submit__icon" aria-hidden="true">
           {isLoading ? (
             <LoaderCircle
-              size={19}
+              size={22}
+              strokeWidth={2.5}
               className="contact-submit__spinner"
             />
           ) : isSuccess ? (
-            <CheckCircle2 size={19} />
+            <CheckCircle2 size={22} strokeWidth={2.5} />
           ) : (
-            <Send size={18} />
+            <Send size={21} strokeWidth={2.3} />
           )}
         </span>
       )}
 
       {!isLoading && !isSuccess && (
-        <ArrowRight
-          className="contact-submit__arrow"
-          size={17}
-          aria-hidden="true"
-        />
+        <span className="contact-submit__arrow" aria-hidden="true">
+          <ArrowRight size={20} strokeWidth={2.5} />
+        </span>
       )}
+
+      <span className="contact-submit__decoration" aria-hidden="true">
+        ✳
+      </span>
     </button>
   );
 }

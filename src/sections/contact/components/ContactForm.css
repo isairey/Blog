@@ -1,0 +1,622 @@
+
+/* =========================================
+   CONTACT FORM — NEO BRUTALISM
+========================================= */
+
+.contact-form {
+  --form-black: #111111;
+  --form-white: #FFFFFF;
+  --form-surface: #F4F3EF;
+  --form-primary: #B2E85A;
+  --form-purple: #A788F6;
+  --form-cyan: #69DDF3;
+  --form-pink: #F77F98;
+  --form-yellow: #F2C75C;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+
+  width: 100%;
+  min-width: 0;
+
+  background: var(--form-white);
+  border: 3px solid var(--form-black);
+  box-shadow: 8px 8px 0 var(--form-black);
+
+  color: var(--form-black);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.contact-form__header {
+  position: relative;
+  padding: 0 25px 24px;
+
+  background: var(--form-white);
+  border-bottom: 3px solid var(--form-black);
+}
+
+.contact-form__header-top {
+  min-height: 43px;
+  margin: 0 -25px 23px;
+  padding: 0 17px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: var(--form-black);
+  color: var(--form-white);
+}
+
+.contact-form__terminal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.contact-form__terminal svg {
+  color: var(--form-primary);
+}
+
+.contact-form__form-id {
+  padding: 4px 7px;
+
+  background: var(--form-primary);
+  color: var(--form-black);
+
+  font-family: 'Courier New', monospace;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+/* =========================================
+   HEADING
+========================================= */
+
+.contact-form__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.contact-form__heading-copy {
+  min-width: 0;
+}
+
+.contact-form__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 12px;
+
+  color: var(--form-black);
+
+  font-family: 'Courier New', monospace;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.contact-form__eyebrow-dot {
+  width: 9px;
+  height: 9px;
+
+  background: var(--form-primary);
+  border: 1.5px solid var(--form-black);
+  border-radius: 50%;
+}
+
+.contact-form__title {
+  margin: 0;
+
+  color: var(--form-black);
+
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 1000;
+  line-height: 0.91;
+  letter-spacing: -0.075em;
+}
+
+.contact-form__title span {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 3px 9px 7px;
+
+  background: var(--form-primary);
+  border: 2px solid var(--form-black);
+
+  color: var(--form-black);
+}
+
+.contact-form__heading-icon {
+  position: relative;
+
+  width: 65px;
+  height: 65px;
+  min-width: 65px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--form-purple);
+  border: 2.5px solid var(--form-black);
+  box-shadow: 5px 5px 0 var(--form-black);
+
+  transform: rotate(5deg);
+}
+
+.contact-form__heading-icon > span {
+  position: absolute;
+  top: -13px;
+  right: -11px;
+
+  width: 25px;
+  height: 25px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--form-yellow);
+  border: 2px solid var(--form-black);
+
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.contact-form__description {
+  max-width: 440px;
+  margin: 17px 0 0;
+
+  color: #686868;
+
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.7;
+}
+
+/* =========================================
+   PROGRESS
+========================================= */
+
+.contact-form__progress {
+  margin-top: 23px;
+}
+
+.contact-form__progress-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-bottom: 8px;
+
+  font-family: 'Courier New', monospace;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.contact-form__progress-info span:last-child {
+  color: #777777;
+  text-align: right;
+}
+
+.contact-form__progress-track {
+  position: relative;
+  width: 100%;
+  height: 9px;
+
+  overflow: hidden;
+
+  background: #E7E7E7;
+  border: 1.5px solid var(--form-black);
+}
+
+.contact-form__progress-fill {
+  display: block;
+  height: 100%;
+
+  background: var(--form-primary);
+  border-right: 2px solid var(--form-black);
+
+  transition: width 0.3s ease;
+}
+
+/* =========================================
+   FIELDS AREA
+========================================= */
+
+.contact-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+
+  padding: 25px;
+}
+
+.contact-form__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.contact-form__section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding-bottom: 12px;
+
+  border-bottom: 2px solid var(--form-black);
+}
+
+.contact-form__section-number {
+  width: 37px;
+  height: 37px;
+  min-width: 37px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--form-cyan);
+  border: 2px solid var(--form-black);
+  box-shadow: 2px 2px 0 var(--form-black);
+
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.contact-form__section-number--purple {
+  background: var(--form-purple);
+}
+
+.contact-form__section-heading h4 {
+  margin: 0;
+
+  color: var(--form-black);
+
+  font-size: 12px;
+  font-weight: 950;
+  letter-spacing: -0.02em;
+}
+
+.contact-form__section-heading p {
+  margin: 4px 0 0;
+
+  color: #777777;
+
+  font-size: 10px;
+  font-weight: 550;
+  line-height: 1.5;
+}
+
+.contact-form__section-icon {
+  margin-left: auto;
+  color: #777777;
+}
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.contact-form__divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin: 1px 0;
+}
+
+.contact-form__divider span:first-child,
+.contact-form__divider span:last-child {
+  flex: 1;
+  height: 1px;
+
+  background: #D7D7D7;
+}
+
+.contact-form__divider span:nth-child(2) {
+  color: #888888;
+
+  font-family: 'Courier New', monospace;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  white-space: nowrap;
+}
+
+/* =========================================
+   PRIVACY
+========================================= */
+
+.contact-form__footer {
+  padding: 20px 25px 0;
+
+  background: var(--form-surface);
+  border-top: 3px solid var(--form-black);
+}
+
+.contact-form__privacy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 13px;
+
+  background: var(--form-white);
+  border: 2px solid var(--form-black);
+}
+
+.contact-form__privacy-icon {
+  width: 39px;
+  height: 39px;
+  min-width: 39px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--form-primary);
+  border: 1.5px solid var(--form-black);
+
+  color: var(--form-black);
+}
+
+.contact-form__privacy-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-form__privacy-copy strong {
+  display: block;
+
+  color: var(--form-black);
+
+  font-size: 9px;
+  font-weight: 950;
+  letter-spacing: 0.025em;
+}
+
+.contact-form__privacy-copy p {
+  margin: 4px 0 0;
+
+  color: #777777;
+
+  font-size: 10px;
+  font-weight: 550;
+  line-height: 1.5;
+}
+
+.contact-form__privacy-lock {
+  align-self: flex-start;
+
+  padding: 4px 5px;
+
+  background: var(--form-surface);
+  border: 1px solid var(--form-black);
+
+  color: var(--form-black);
+
+  font-family: 'Courier New', monospace;
+  font-size: 8px;
+  font-weight: 900;
+}
+
+/* =========================================
+   SUBMIT
+========================================= */
+
+.contact-form__submit-area {
+  padding: 20px 0 18px;
+}
+
+.contact-form__submit-note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-bottom: 12px;
+
+  color: #777777;
+
+  font-family: 'Courier New', monospace;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.045em;
+}
+
+.contact-form__submit-note svg {
+  color: #8A6BE0;
+}
+
+/* =========================================
+   BOTTOM BAR
+========================================= */
+
+.contact-form__bottom {
+  min-height: 35px;
+  margin: 0 -25px;
+  padding: 0 15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  background: var(--form-black);
+  color: var(--form-white);
+
+  font-family: 'Courier New', monospace;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.contact-form__bottom span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  color: var(--form-primary);
+}
+
+/* =========================================
+   ERROR SPACING
+========================================= */
+
+.contact-form > .contact-error {
+  width: auto;
+  margin: 0 25px 20px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 650px) {
+  .contact-form {
+    box-shadow: 5px 5px 0 var(--form-black);
+  }
+
+  .contact-form__header {
+    padding: 0 18px 20px;
+  }
+
+  .contact-form__header-top {
+    margin-right: -18px;
+    margin-left: -18px;
+  }
+
+  .contact-form__fields {
+    gap: 17px;
+    padding: 20px 18px;
+  }
+
+  .contact-form__footer {
+    padding: 17px 18px 0;
+  }
+
+  .contact-form__bottom {
+    margin-right: -18px;
+    margin-left: -18px;
+  }
+
+  .contact-form > .contact-error {
+    margin-right: 18px;
+    margin-left: 18px;
+  }
+
+  .contact-form__title {
+    font-size: clamp(31px, 8vw, 42px);
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-form__row {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .contact-form__heading-icon {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+  }
+
+  .contact-form__heading-icon > svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .contact-form__heading-icon > span {
+    width: 21px;
+    height: 21px;
+    font-size: 12px;
+  }
+
+  .contact-form__privacy {
+    flex-wrap: wrap;
+  }
+
+  .contact-form__privacy-lock {
+    margin-left: 51px;
+  }
+
+  .contact-form__progress-info {
+    font-size: 8px;
+  }
+
+  .contact-form__section-heading h4 {
+    font-size: 11px;
+  }
+
+  .contact-form__bottom {
+    font-size: 7px;
+  }
+}
+
+@media (max-width: 350px) {
+  .contact-form__header {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .contact-form__header-top {
+    margin-right: -13px;
+    margin-left: -13px;
+  }
+
+  .contact-form__fields {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .contact-form__footer {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .contact-form__bottom {
+    margin-right: -13px;
+    margin-left: -13px;
+  }
+
+  .contact-form__title {
+    font-size: 30px;
+  }
+
+  .contact-form__heading-icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-form__progress-fill {
+    transition: none;
+  }
+}

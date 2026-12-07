@@ -1,0 +1,448 @@
+
+/* =========================================
+   CONTACT ERROR — NEO BRUTALISM
+========================================= */
+
+.contact-error {
+  --error-color: #F77F98;
+  --error-dark: #e96783;
+
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+
+  background: var(--white, #FFFFFF);
+  border: 3px solid var(--black, #111111);
+  box-shadow: 7px 7px 0 var(--black, #111111);
+
+  color: var(--black, #111111);
+  font-family: inherit;
+
+  animation: contact-error-enter 0.35s ease both;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.contact-error__header {
+  min-height: 43px;
+  padding: 0 15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  background: var(--black, #111111);
+  color: var(--white, #FFFFFF);
+}
+
+.contact-error__window-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.contact-error__window-controls span {
+  width: 9px;
+  height: 9px;
+  display: block;
+
+  border: 1.5px solid var(--black, #111111);
+  border-radius: 50%;
+  background: var(--error-color);
+}
+
+.contact-error__window-controls span:nth-child(2) {
+  background: var(--accent-yellow, #F2C75C);
+}
+
+.contact-error__window-controls span:nth-child(3) {
+  background: var(--primary, #B2E85A);
+}
+
+.contact-error__terminal-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--white, #FFFFFF);
+
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.contact-error__terminal-label svg {
+  color: var(--error-color);
+}
+
+.contact-error__error-code {
+  padding: 4px 7px;
+
+  background: var(--error-color);
+  color: var(--black, #111111);
+
+  font-family: 'Courier New', monospace;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+
+/* =========================================
+   BODY
+========================================= */
+
+.contact-error__body {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+
+  padding: 24px;
+}
+
+/* =========================================
+   ICON
+========================================= */
+
+.contact-error__icon {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--error-color);
+  border: 2.5px solid var(--black, #111111);
+  box-shadow: 4px 4px 0 var(--black, #111111);
+
+  color: var(--black, #111111);
+}
+
+.contact-error__icon-mark {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+
+  width: 23px;
+  height: 23px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--accent-yellow, #F2C75C);
+  border: 2px solid var(--black, #111111);
+
+  font-size: 13px;
+  font-weight: 950;
+  line-height: 1;
+}
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.contact-error__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-error__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-bottom: 9px;
+
+  color: var(--gray, #6A6A6A);
+
+  font-family: 'Courier New', monospace;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.contact-error__status-dot {
+  width: 8px;
+  height: 8px;
+
+  background: var(--error-color);
+  border: 1.5px solid var(--black, #111111);
+  border-radius: 50%;
+
+  animation: contact-error-pulse 1.5s ease-in-out infinite;
+}
+
+.contact-error__title {
+  margin: 0 0 9px;
+
+  color: var(--black, #111111);
+
+  font-size: clamp(17px, 2vw, 21px);
+  font-weight: 950;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+.contact-error__message {
+  max-width: 540px;
+  margin: 0;
+
+  color: var(--gray, #6A6A6A);
+
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.7;
+}
+
+/* =========================================
+   ACTIONS
+========================================= */
+
+.contact-error__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+
+  margin-top: 20px;
+}
+
+.contact-error__retry,
+.contact-error__dismiss {
+  min-height: 42px;
+  padding: 0 14px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  border: 2px solid var(--black, #111111);
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+.contact-error__retry {
+  background: var(--primary, #B2E85A);
+  color: var(--black, #111111);
+  box-shadow: 3px 3px 0 var(--black, #111111);
+}
+
+.contact-error__dismiss {
+  background: var(--white, #FFFFFF);
+  color: var(--black, #111111);
+  box-shadow: 3px 3px 0 var(--black, #111111);
+}
+
+.contact-error__button-arrow {
+  margin-left: 2px;
+}
+
+.contact-error__retry:hover,
+.contact-error__dismiss:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--black, #111111);
+}
+
+.contact-error__retry:hover {
+  background: var(--primary-dark, #9AD94A);
+}
+
+.contact-error__dismiss:hover {
+  background: var(--card, #ECECEC);
+}
+
+.contact-error__retry:active,
+.contact-error__dismiss:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.contact-error__retry:focus-visible,
+.contact-error__dismiss:focus-visible {
+  outline: 3px solid var(--accent-purple, #A788F6);
+  outline-offset: 4px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.contact-error__footer {
+  min-height: 31px;
+  padding: 7px 15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  background: var(--error-color);
+  border-top: 2px solid var(--black, #111111);
+
+  color: var(--black, #111111);
+
+  font-family: 'Courier New', monospace;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+}
+
+.contact-error__footer-code {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.contact-error__footer-code span {
+  opacity: 0.65;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes contact-error-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes contact-error-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 520px) {
+  .contact-error {
+    box-shadow: 4px 4px 0 var(--black, #111111);
+  }
+
+  .contact-error__header {
+    min-height: 39px;
+    padding: 0 10px;
+  }
+
+  .contact-error__terminal-label {
+    font-size: 8px;
+  }
+
+  .contact-error__error-code {
+    font-size: 8px;
+  }
+
+  .contact-error__body {
+    gap: 13px;
+    padding: 18px 14px;
+  }
+
+  .contact-error__icon {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+  }
+
+  .contact-error__icon > svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .contact-error__icon-mark {
+    width: 19px;
+    height: 19px;
+    font-size: 11px;
+  }
+
+  .contact-error__title {
+    font-size: 16px;
+  }
+
+  .contact-error__message {
+    font-size: 12px;
+  }
+
+  .contact-error__actions {
+    gap: 9px;
+  }
+
+  .contact-error__retry,
+  .contact-error__dismiss {
+    min-height: 39px;
+    padding: 0 10px;
+    font-size: 9px;
+  }
+
+  .contact-error__footer {
+    padding: 7px 10px;
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .contact-error__body {
+    flex-direction: column;
+  }
+
+  .contact-error__actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .contact-error__retry,
+  .contact-error__dismiss {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-error,
+  .contact-error__status-dot {
+    animation: none;
+  }
+
+  .contact-error__retry,
+  .contact-error__dismiss {
+    transition: none;
+  }
+}

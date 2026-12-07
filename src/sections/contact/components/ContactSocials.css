@@ -1,0 +1,295 @@
+
+/* =========================================
+   CONTACT SOCIALS
+   Neo-Brutalist Design
+========================================= */
+
+.contact-socials {
+  --social-black: var(--black, #111111);
+  --social-white: var(--white, #ffffff);
+  --social-surface: var(--surface, #f4f3ef);
+  --social-gray: var(--gray, #6a6a6a);
+  --social-primary: var(--primary, #b2e85a);
+  --social-purple: var(--accent-purple, #a788f6);
+  --social-cyan: var(--accent-cyan, #69ddf3);
+  --social-yellow: var(--accent-yellow, #f2c75c);
+
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Heading */
+
+.contact-socials__heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.contact-socials__heading-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: var(--social-white);
+  background: var(--social-black);
+  border: 2px solid var(--social-black);
+}
+
+.contact-socials__title {
+  margin: 0;
+  color: var(--social-black);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: -0.3px;
+}
+
+.contact-socials__heading-code {
+  margin-left: auto;
+  color: var(--social-gray);
+  font-family: 'Courier New', monospace;
+  font-size: 9px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Social list */
+
+.contact-socials__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 11px;
+}
+
+/* Social link */
+
+.contact-socials__link {
+  position: relative;
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 13px;
+  color: var(--social-black);
+  background: var(--social-white);
+  border: 2.5px solid var(--social-black);
+  text-decoration: none;
+  box-shadow: 4px 4px 0 var(--social-black);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.contact-socials__link:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0 var(--social-black);
+}
+
+.contact-socials__link:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--social-black);
+}
+
+.contact-socials__link:focus-visible {
+  outline: 3px dashed var(--social-black);
+  outline-offset: 5px;
+}
+
+/* Index */
+
+.contact-socials__index {
+  align-self: flex-start;
+  padding-top: 3px;
+  color: var(--social-gray);
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+/* Icon */
+
+.contact-socials__icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: var(--social-black);
+  background: var(--social-primary);
+  border: 2px solid var(--social-black);
+  transition:
+    transform 180ms ease,
+    background 180ms ease;
+}
+
+.contact-socials__link:hover .contact-socials__icon {
+  transform: rotate(-7deg);
+}
+
+.contact-socials__link--purple .contact-socials__icon {
+  background: var(--social-purple);
+}
+
+.contact-socials__link--cyan .contact-socials__icon {
+  background: var(--social-cyan);
+}
+
+.contact-socials__link--yellow .contact-socials__icon {
+  background: var(--social-yellow);
+}
+
+.contact-socials__link--primary .contact-socials__icon {
+  background: var(--social-primary);
+}
+
+/* Text */
+
+.contact-socials__content {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.contact-socials__name {
+  color: var(--social-black);
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+}
+
+.contact-socials__username {
+  overflow: hidden;
+  color: var(--social-gray);
+  font-family: 'Courier New', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Arrow */
+
+.contact-socials__arrow {
+  width: 31px;
+  height: 31px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: var(--social-black);
+  background: var(--social-surface);
+  border: 2px solid var(--social-black);
+  transition:
+    transform 180ms ease,
+    background 180ms ease;
+}
+
+.contact-socials__link:hover .contact-socials__arrow {
+  transform: translate(2px, -2px);
+  background: var(--social-primary);
+}
+
+/* Footer */
+
+.contact-socials__footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+  color: var(--social-gray);
+  font-family: 'Courier New', monospace;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+}
+
+.contact-socials__footer-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  background: var(--social-primary);
+  border: 1.5px solid var(--social-black);
+  border-radius: 50%;
+}
+
+.contact-socials__footer-line {
+  height: 2px;
+  flex: 1;
+  background: var(--social-black);
+  opacity: 0.2;
+}
+
+.contact-socials__footer-code {
+  color: var(--social-black);
+  white-space: nowrap;
+}
+
+/* Compact mode */
+
+.contact-socials--compact .contact-socials__link {
+  min-height: 54px;
+  padding: 8px 10px;
+}
+
+.contact-socials--compact .contact-socials__icon {
+  width: 34px;
+  height: 34px;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .contact-socials__heading {
+    flex-wrap: wrap;
+  }
+
+  .contact-socials__heading-code {
+    display: none;
+  }
+
+  .contact-socials__link {
+    min-height: 62px;
+    gap: 9px;
+    padding: 9px 10px;
+  }
+
+  .contact-socials__icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .contact-socials__name {
+    font-size: 13px;
+  }
+
+  .contact-socials__username {
+    font-size: 9px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-socials__link,
+  .contact-socials__icon,
+  .contact-socials__arrow {
+    transition: none;
+  }
+
+  .contact-socials__link:hover,
+  .contact-socials__link:active,
+  .contact-socials__link:hover .contact-socials__icon,
+  .contact-socials__link:hover .contact-socials__arrow {
+    transform: none;
+  }
+}
