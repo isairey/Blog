@@ -1,0 +1,197 @@
+
+/* =========================================
+   BLOG META — NEO BRUTALISM
+========================================= */
+
+.blog-meta {
+  --meta-ink: #111111;
+  --meta-muted: #6A6A6A;
+  --meta-border: rgba(17, 17, 17, 0.12);
+  --meta-accent: #B2E85A;
+
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px 16px;
+
+  width: 100%;
+  min-width: 0;
+
+  color: var(--meta-muted);
+  font-family: inherit;
+}
+
+/* =========================================
+   META ITEM
+========================================= */
+
+.blog-meta__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  min-width: 0;
+
+  color: var(--meta-muted);
+  font-size: 0.76rem;
+  font-weight: 650;
+  line-height: 1.4;
+
+  transition: color 180ms ease;
+}
+
+.blog-meta__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 25px;
+  height: 25px;
+
+  color: var(--meta-ink);
+  background: #FFFFFF;
+
+  border: 1.5px solid var(--meta-ink);
+  border-radius: 3px;
+
+  box-shadow: 2px 2px 0 var(--meta-ink);
+
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.blog-meta__text {
+  min-width: 0;
+}
+
+.blog-meta__item:hover {
+  color: var(--meta-ink);
+}
+
+.blog-meta__item:hover .blog-meta__icon {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--meta-ink);
+}
+
+/* =========================================
+   ITEM COLORS
+========================================= */
+
+.blog-meta__date .blog-meta__icon {
+  background: #F2C75C;
+}
+
+.blog-meta__reading .blog-meta__icon {
+  background: #69DDF3;
+}
+
+.blog-meta__author .blog-meta__icon {
+  background: #B2E85A;
+}
+
+.blog-meta__comments .blog-meta__icon {
+  background: #A788F6;
+}
+
+/* =========================================
+   COMPACT VARIANT
+========================================= */
+
+.blog-meta--compact {
+  gap: 7px 12px;
+}
+
+.blog-meta--compact .blog-meta__item {
+  gap: 6px;
+  font-size: 0.69rem;
+}
+
+.blog-meta--compact .blog-meta__icon {
+  width: 21px;
+  height: 21px;
+  box-shadow: 1.5px 1.5px 0 var(--meta-ink);
+}
+
+.blog-meta--compact .blog-meta__icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* =========================================
+   FEATURED VARIANT
+========================================= */
+
+.blog-meta--featured {
+  gap: 10px 18px;
+  padding: 12px 14px;
+
+  background: #FFFFFF;
+  border: 1.5px solid var(--meta-ink);
+  border-radius: 3px;
+
+  box-shadow: 3px 3px 0 var(--meta-ink);
+}
+
+.blog-meta--featured .blog-meta__item {
+  color: var(--meta-ink);
+  font-size: 0.75rem;
+  font-weight: 750;
+}
+
+.blog-meta--featured .blog-meta__icon {
+  width: 27px;
+  height: 27px;
+  box-shadow: none;
+}
+
+/* =========================================
+   DATE
+========================================= */
+
+.blog-meta time {
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+  .blog-meta {
+    gap: 9px 12px;
+  }
+
+  .blog-meta__item {
+    font-size: 0.7rem;
+  }
+
+  .blog-meta--featured {
+    padding: 10px;
+    gap: 9px 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .blog-meta {
+    gap: 8px;
+  }
+
+  .blog-meta__icon {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-meta__item,
+  .blog-meta__icon {
+    transition: none;
+  }
+}

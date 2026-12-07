@@ -6,6 +6,8 @@ import {
   UserRound,
 } from 'lucide-react';
 
+import './BlogMeta.css';
+
 interface BlogMetaProps {
   publishedAt?: string;
   readingTime?: number;
@@ -13,6 +15,13 @@ interface BlogMetaProps {
   commentsCount?: number;
   showAuthor?: boolean;
   showComments?: boolean;
+  className?: string;
+  variant?: 'default' | 'compact' | 'featured';
+}
+
+interface MetaItemProps {
+  icon: typeof CalendarDays;
+  children: React.ReactNode;
   className?: string;
 }
 
@@ -32,6 +41,24 @@ function formatDate(date?: string): string {
   }).format(parsedDate);
 }
 
+function MetaItem({
+  icon: Icon,
+  children,
+  className = '',
+}: MetaItemProps) {
+  return (
+    <span className={`blog-meta__item ${className}`.trim()}>
+      <span className="blog-meta__icon">
+        <Icon size={14} strokeWidth={2.4} aria-hidden="true" />
+      </span>
+
+      <span className="blog-meta__text">
+        {children}
+      </span>
+    </span>
+  );
+}
+
 export default function BlogMeta({
   publishedAt,
   readingTime,
@@ -40,51 +67,43 @@ export default function BlogMeta({
   showAuthor = true,
   showComments = false,
   className = '',
+  variant = 'default',
 }: BlogMetaProps) {
+  const classes = [
+    'blog-meta',
+    `blog-meta--${variant}`,
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <div className={`blog-meta ${className}`.trim()}>
+    <div className={classes}>
       {publishedAt && (
-        <span className="blog-meta__item">
-          <CalendarDays
-            size={15}
-            aria-hidden="true"
-          />
+        <MetaItem icon={CalendarDays} className="blog-meta__date">
           <time dateTime={publishedAt}>
             {formatDate(publishedAt)}
           </time>
-        </span>
+        </MetaItem>
       )}
 
       {typeof readingTime === 'number' && readingTime > 0 && (
-        <span className="blog-meta__item">
-          <Clock3
-            size={15}
-            aria-hidden="true"
-          />
-          <span>{readingTime} min de lectura</span>
-        </span>
+        <MetaItem icon={Clock3} className="blog-meta__reading">
+          {readingTime} min de lectura
+        </MetaItem>
       )}
 
       {showAuthor && author && (
-        <span className="blog-meta__item">
-          <UserRound
-            size={15}
-            aria-hidden="true"
-          />
-          <span>{author}</span>
-        </span>
+        <MetaItem icon={UserRound} className="blog-meta__author">
+          {author}
+        </MetaItem>
       )}
 
       {showComments && typeof commentsCount === 'number' && (
-        <span className="blog-meta__item">
-          <MessageCircle
-            size={15}
-            aria-hidden="true"
-          />
-          <span>
-            {commentsCount} {commentsCount === 1 ? 'comentario' : 'comentarios'}
-          </span>
-        </span>
+        <MetaItem icon={MessageCircle} className="blog-meta__comments">
+          {commentsCount}{' '}
+          {commentsCount === 1 ? 'comentario' : 'comentarios'}
+        </MetaItem>
       )}
     </div>
   );

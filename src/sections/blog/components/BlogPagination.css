@@ -1,0 +1,318 @@
+
+/* =========================================
+   BLOG PAGINATION
+   Neo-Brutalist Editorial Design
+========================================= */
+
+.blog-pagination {
+  --pagination-border: 2px solid var(--black);
+  --pagination-shadow: 4px 4px 0 var(--black);
+
+  width: 100%;
+  margin: 64px 0 24px;
+  padding: 0;
+}
+
+.blog-pagination__inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 28px;
+  padding: 22px 24px;
+  background: var(--white);
+  border: var(--pagination-border);
+  box-shadow: var(--pagination-shadow);
+}
+
+/* =========================================
+   SUMMARY
+========================================= */
+
+.blog-pagination__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 115px;
+}
+
+.blog-pagination__summary-label,
+.blog-pagination__navigation-label,
+.blog-pagination__next-label {
+  color: var(--gray);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.blog-pagination__summary-content {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.blog-pagination__current {
+  color: var(--black);
+  font-size: 27px;
+  font-weight: 950;
+  line-height: 1;
+  letter-spacing: -1.5px;
+}
+
+.blog-pagination__summary-divider {
+  color: var(--gray);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.blog-pagination__total {
+  color: var(--gray);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.blog-pagination__summary-caption {
+  color: var(--gray);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.blog-pagination__navigation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.blog-pagination__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.blog-pagination__pages {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.blog-pagination__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  color: var(--black);
+  background: var(--surface);
+  border: 1.5px solid var(--black);
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.blog-pagination__button:hover:not(:disabled) {
+  background: var(--accent-yellow);
+  box-shadow: 3px 3px 0 var(--black);
+  transform: translate(-2px, -2px);
+}
+
+.blog-pagination__button:active:not(:disabled) {
+  box-shadow: none;
+  transform: translate(2px, 2px);
+}
+
+.blog-pagination__button:focus-visible {
+  outline: 3px solid var(--accent-purple);
+  outline-offset: 3px;
+}
+
+.blog-pagination__button:disabled {
+  color: #a5a5a5;
+  background: #e5e5e5;
+  border-color: #bcbcbc;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Active page */
+
+.blog-pagination__page--active,
+.blog-pagination__page--active:hover {
+  color: var(--black);
+  background: var(--primary);
+  border: 2px solid var(--black);
+  box-shadow: 3px 3px 0 var(--black);
+  transform: translate(-2px, -2px);
+}
+
+.blog-pagination__arrow {
+  background: var(--accent-cyan);
+}
+
+.blog-pagination__first-last {
+  background: var(--accent-purple);
+}
+
+/* =========================================
+   ELLIPSIS
+========================================= */
+
+.blog-pagination__ellipsis {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 42px;
+  color: var(--gray);
+}
+
+/* =========================================
+   NEXT PAGE INDICATOR
+========================================= */
+
+.blog-pagination__next {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  min-width: 145px;
+}
+
+.blog-pagination__next-label {
+  display: none;
+}
+
+.blog-pagination__next-value {
+  color: var(--black);
+  font-size: 11px;
+  font-weight: 800;
+  text-align: right;
+}
+
+.blog-pagination__next-icon {
+  flex-shrink: 0;
+  color: var(--black);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+  .blog-pagination__inner {
+    grid-template-columns: 1fr auto;
+    gap: 18px;
+  }
+
+  .blog-pagination__navigation {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    align-items: flex-start;
+    padding-top: 16px;
+    border-top: 1.5px dashed #bdbdbd;
+  }
+
+  .blog-pagination__controls {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .blog-pagination__next {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .blog-pagination__summary {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+@media (max-width: 520px) {
+  .blog-pagination {
+    margin-top: 44px;
+  }
+
+  .blog-pagination__inner {
+    padding: 17px 12px;
+    gap: 15px;
+  }
+
+  .blog-pagination__button {
+    width: 36px;
+    height: 38px;
+    font-size: 11px;
+  }
+
+  .blog-pagination__controls,
+  .blog-pagination__pages {
+    gap: 4px;
+  }
+
+  .blog-pagination__ellipsis {
+    width: 17px;
+  }
+
+  .blog-pagination__first-last {
+    display: none;
+  }
+
+  .blog-pagination__next {
+    min-width: auto;
+  }
+
+  .blog-pagination__next-value {
+    font-size: 10px;
+  }
+
+  .blog-pagination__current {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 360px) {
+  .blog-pagination__inner {
+    padding: 14px 9px;
+  }
+
+  .blog-pagination__button {
+    width: 32px;
+    height: 35px;
+  }
+
+  .blog-pagination__next-value {
+    display: none;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-pagination__button {
+    transition: none;
+  }
+
+  .blog-pagination__button:hover:not(:disabled),
+  .blog-pagination__button:active:not(:disabled) {
+    transform: none;
+  }
+}
