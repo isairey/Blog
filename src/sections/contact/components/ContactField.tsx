@@ -6,8 +6,11 @@ import {
 
 import {
   AlertCircle,
+  Asterisk,
   type LucideIcon,
 } from 'lucide-react';
+
+import './ContactField.css';
 
 export type ContactFieldType =
   | 'text'
@@ -64,30 +67,42 @@ export default function ContactField({
         .filter(Boolean)
         .join(' ')}
     >
-      <label
-        htmlFor={fieldId}
-        className="contact-field__label"
-      >
-        {label}
-
-        {required && (
-          <span
-            className="contact-field__required"
-            aria-hidden="true"
-          >
-            *
+      {/* Label */}
+      <div className="contact-field__label-row">
+        <label
+          htmlFor={fieldId}
+          className="contact-field__label"
+        >
+          <span className="contact-field__label-text">
+            {label}
           </span>
-        )}
-      </label>
 
+          {required && (
+            <span
+              className="contact-field__required"
+              aria-hidden="true"
+            >
+              *
+            </span>
+          )}
+        </label>
+
+        <span className="contact-field__field-type">
+          {type.toUpperCase()}
+        </span>
+      </div>
+
+      {/* Input */}
       <div className="contact-field__input-wrapper">
         {Icon && (
-          <Icon
-            className="contact-field__icon"
-            size={18}
-            strokeWidth={1.8}
-            aria-hidden="true"
-          />
+          <div className="contact-field__icon-box">
+            <Icon
+              className="contact-field__icon"
+              size={19}
+              strokeWidth={2.2}
+              aria-hidden="true"
+            />
+          </div>
         )}
 
         <input
@@ -106,27 +121,39 @@ export default function ContactField({
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
         />
+
+        <span className="contact-field__input-decoration" />
       </div>
 
+      {/* Hint */}
       {hint && !error && (
         <p
           id={hintId}
           className="contact-field__hint"
         >
+          <span className="contact-field__hint-symbol">
+            i
+          </span>
           {hint}
         </p>
       )}
 
+      {/* Error */}
       {error && (
         <p
           id={errorId}
           className="contact-field__error"
           role="alert"
         >
-          <AlertCircle size={14} aria-hidden="true" />
-          {error}
+          <AlertCircle
+            size={15}
+            strokeWidth={2.5}
+            aria-hidden="true"
+          />
+          <span>{error}</span>
         </p>
       )}
     </div>
   );
 }
+

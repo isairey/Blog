@@ -1,0 +1,18 @@
+html {
+  scroll-padding-top: 115px;
+}
+
+#profile,
+#projects,
+#experience,
+#stack,
+#fundamentals,
+#blog,
+#contact {
+  scroll-margin-top: 115px;
+}
+
+
+.app-main {
+  padding-top: 110px;
+}

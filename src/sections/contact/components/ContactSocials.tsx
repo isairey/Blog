@@ -4,8 +4,11 @@ import {
   Code2,
   Globe,
   Mail,
+  Terminal,
   type LucideIcon,
 } from 'lucide-react';
+
+import './ContactSocials.css';
 
 interface SocialLink {
   id: string;
@@ -41,11 +44,17 @@ const defaultSocials: SocialLink[] = [
   {
     id: 'email',
     name: 'Email',
-    url: 'mailto:tu-correo@ejemplo.com',
+    url: 'mailto:isai.reyes.dev@gmail.com',
     icon: Mail,
     username: 'Envíame un mensaje',
   },
 ];
+
+const socialColors: Record<string, string> = {
+  github: 'purple',
+  linkedin: 'cyan',
+  email: 'yellow',
+};
 
 export default function ContactSocials({
   socials = defaultSocials,
@@ -55,31 +64,49 @@ export default function ContactSocials({
   className = '',
 }: ContactSocialsProps) {
   return (
-    <div className={`contact-socials ${className}`.trim()}>
+    <section
+      className={`contact-socials ${className}`.trim()}
+      aria-label="Redes sociales y contacto"
+    >
       {title && (
-        <h4 className="contact-socials__title">
-          {title}
-        </h4>
+        <div className="contact-socials__heading">
+          <div className="contact-socials__heading-icon">
+            <Terminal size={16} strokeWidth={2.5} />
+          </div>
+
+          <h4 className="contact-socials__title">{title}</h4>
+
+          <span className="contact-socials__heading-code">
+            SOCIAL_LINKS
+          </span>
+        </div>
       )}
 
       <div className="contact-socials__list">
-        {socials.map((social) => {
+        {socials.map((social, index) => {
           const SocialIcon = social.icon;
 
-          const isExternal = social.url.startsWith('https://') ||
+          const isExternal =
+            social.url.startsWith('https://') ||
             social.url.startsWith('http://');
+
+          const color = socialColors[social.id] ?? 'primary';
 
           return (
             <a
               key={social.id}
               href={social.url}
-              className="contact-socials__link"
+              className={`contact-socials__link contact-socials__link--${color}`}
               target={isExternal ? '_blank' : undefined}
               rel={isExternal ? 'noopener noreferrer' : undefined}
-              aria-label={`Visitar ${social.name}`}
+              aria-label={`Visitar ${social.name}${social.username ? `: ${social.username}` : ''}`}
             >
+              <span className="contact-socials__index">
+                0{index + 1}
+              </span>
+
               <span className="contact-socials__icon">
-                <SocialIcon size={19} strokeWidth={1.8} />
+                <SocialIcon size={21} strokeWidth={2.2} />
               </span>
 
               {showLabels && (
@@ -96,15 +123,20 @@ export default function ContactSocials({
                 </span>
               )}
 
-              <ArrowUpRight
-                className="contact-socials__arrow"
-                size={16}
-                aria-hidden="true"
-              />
+              <span className="contact-socials__arrow">
+                <ArrowUpRight size={19} strokeWidth={2.5} />
+              </span>
             </a>
           );
         })}
       </div>
-    </div>
+
+      <div className="contact-socials__footer">
+        <span className="contact-socials__footer-dot" />
+        <span>LET'S CONNECT</span>
+        <span className="contact-socials__footer-line" />
+        <span className="contact-socials__footer-code">END_OF_LIST</span>
+      </div>
+    </section>
   );
 }

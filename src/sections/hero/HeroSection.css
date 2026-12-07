@@ -3453,3 +3453,27 @@
     animation: none;
   }
 }
+
+
+
+.devblog-hero {
+  padding-top: 120px;
+  box-sizing: border-box;
+}
+
+.devblog-hero {
+  padding-top: 120px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .devblog-hero {
+    padding-top: 105px;
+  }
+}
+
+@media (max-width: 480px) {
+  .devblog-hero {
+    padding-top: 95px;
+  }
+}

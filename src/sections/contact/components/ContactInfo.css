@@ -1,0 +1,269 @@
+
+/* =========================================
+   CONTACT INFO — NEO BRUTALISM
+========================================= */
+
+.contact-info {
+  --info-accent: #69DDF3;
+
+  position: relative;
+  width: 100%;
+  min-width: 0;
+
+  background: #FFFFFF;
+  border: 2.5px solid #111111;
+
+  color: #111111;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+/* =========================================
+   LINK / ITEM
+========================================= */
+
+.contact-info__link,
+.contact-info__item {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  width: 100%;
+  min-height: 82px;
+
+  padding: 13px;
+
+  color: inherit;
+  text-decoration: none;
+}
+
+.contact-info__link {
+  cursor: pointer;
+}
+
+/* =========================================
+   ICON
+========================================= */
+
+.contact-info__icon {
+  position: relative;
+
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--info-accent);
+  border: 2px solid #111111;
+  box-shadow: 3px 3px 0 #111111;
+
+  color: #111111;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.contact-info__icon-decoration {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+
+  width: 19px;
+  height: 19px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #F2C75C;
+  border: 1.5px solid #111111;
+
+  color: #111111;
+
+  font-size: 11px;
+  font-weight: 900;
+}
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.contact-info__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.contact-info__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: #6A6A6A;
+
+  font-family: 'Courier New', monospace;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.contact-info__label-dot {
+  width: 7px;
+  height: 7px;
+  min-width: 7px;
+
+  background: var(--info-accent);
+  border: 1px solid #111111;
+  border-radius: 50%;
+}
+
+.contact-info__value {
+  overflow-wrap: anywhere;
+
+  color: #111111;
+
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+.contact-info__description {
+  margin-top: 2px;
+
+  color: #777777;
+
+  font-size: 10px;
+  font-weight: 550;
+  line-height: 1.5;
+}
+
+/* =========================================
+   ARROW
+========================================= */
+
+.contact-info__arrow {
+  width: 31px;
+  height: 31px;
+  min-width: 31px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #F4F3EF;
+  border: 1.5px solid #111111;
+
+  color: #111111;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+/* =========================================
+   INTERACTION
+========================================= */
+
+.contact-info--clickable {
+  box-shadow: 3px 3px 0 #111111;
+}
+
+.contact-info--clickable:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 #111111;
+  background: #FAFAFA;
+}
+
+.contact-info--clickable:hover .contact-info__icon {
+  background: #B2E85A;
+  transform: rotate(-5deg);
+}
+
+.contact-info--clickable:hover .contact-info__arrow {
+  background: #B2E85A;
+  transform: rotate(45deg);
+}
+
+.contact-info--clickable:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #111111;
+}
+
+.contact-info__link:focus-visible {
+  outline: 3px solid #A788F6;
+  outline-offset: 4px;
+}
+
+/* =========================================
+   VARIANTS BY ICON
+========================================= */
+
+.contact-info:has(svg.lucide-mail) {
+  --info-accent: #69DDF3;
+}
+
+.contact-info:has(svg.lucide-map-pin) {
+  --info-accent: #F2C75C;
+}
+
+.contact-info:has(svg.lucide-phone) {
+  --info-accent: #B2E85A;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 520px) {
+  .contact-info__link,
+  .contact-info__item {
+    min-height: 74px;
+    gap: 11px;
+    padding: 11px;
+  }
+
+  .contact-info__icon {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+  }
+
+  .contact-info__icon > svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .contact-info__value {
+    font-size: 12px;
+  }
+
+  .contact-info__description {
+    font-size: 9px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-info,
+  .contact-info__icon,
+  .contact-info__arrow {
+    transition: none;
+  }
+}

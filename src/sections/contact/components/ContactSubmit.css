@@ -1,0 +1,287 @@
+
+/* =========================================
+   CONTACT SUBMIT
+   Neo-Brutalist Button
+========================================= */
+
+.contact-submit {
+  --submit-black: var(--black, #111111);
+  --submit-white: var(--white, #ffffff);
+  --submit-primary: var(--primary, #b2e85a);
+  --submit-green: var(--primary-dark, #9ad94a);
+  --submit-gray: var(--gray, #6a6a6a);
+  --submit-pink: var(--accent-pink, #f77f98);
+
+  position: relative;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  overflow: hidden;
+  padding: 13px 17px 13px 21px;
+
+  color: var(--submit-black);
+  background: var(--submit-primary);
+
+  border: 3px solid var(--submit-black);
+  border-radius: 2px;
+
+  box-shadow: 7px 7px 0 var(--submit-black);
+
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease,
+    opacity 180ms ease;
+}
+
+/* Hover */
+
+.contact-submit:not(:disabled):hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 10px 10px 0 var(--submit-black);
+  background: var(--submit-green);
+}
+
+.contact-submit:not(:disabled):active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--submit-black);
+}
+
+/* Focus */
+
+.contact-submit:focus-visible {
+  outline: 3px dashed var(--submit-black);
+  outline-offset: 6px;
+}
+
+/* Full width */
+
+.contact-submit--full-width {
+  width: 100%;
+}
+
+/* Main content */
+
+.contact-submit__main {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.contact-submit__label {
+  color: var(--submit-black);
+  font-size: 17px;
+  font-weight: 950;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+  text-transform: uppercase;
+}
+
+/* Small hint */
+
+.contact-submit__hint {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--submit-black);
+  font-family: 'Courier New', monospace;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+/* Icon block */
+
+.contact-submit__icon {
+  position: relative;
+  z-index: 1;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+
+  color: var(--submit-white);
+  background: var(--submit-black);
+  border: 2px solid var(--submit-black);
+
+  transition:
+    transform 180ms ease,
+    background 180ms ease;
+}
+
+.contact-submit:not(:disabled):hover .contact-submit__icon {
+  transform: rotate(-7deg);
+  background: #292929;
+}
+
+/* Arrow */
+
+.contact-submit__arrow {
+  position: relative;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+
+  color: var(--submit-black);
+  background: var(--submit-white);
+  border: 2px solid var(--submit-black);
+
+  transition:
+    transform 180ms ease,
+    background 180ms ease;
+}
+
+.contact-submit:not(:disabled):hover .contact-submit__arrow {
+  transform: translateX(4px);
+  background: var(--submit-primary);
+}
+
+/* Decorative element */
+
+.contact-submit__decoration {
+  position: absolute;
+  right: 68px;
+  bottom: -27px;
+  color: var(--submit-black);
+  font-size: 82px;
+  line-height: 1;
+  opacity: 0.07;
+  pointer-events: none;
+  transition: transform 250ms ease;
+}
+
+.contact-submit:not(:disabled):hover .contact-submit__decoration {
+  transform: rotate(25deg) scale(1.15);
+}
+
+/* Loading state */
+
+.contact-submit--loading {
+  color: var(--submit-white);
+  background: var(--submit-black);
+  cursor: wait;
+}
+
+.contact-submit--loading .contact-submit__label,
+.contact-submit--loading .contact-submit__hint {
+  color: var(--submit-white);
+}
+
+.contact-submit--loading .contact-submit__icon {
+  color: var(--submit-black);
+  background: var(--submit-primary);
+  border-color: var(--submit-primary);
+}
+
+.contact-submit__spinner {
+  animation: contact-submit-spin 850ms linear infinite;
+}
+
+@keyframes contact-submit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Success state */
+
+.contact-submit--success {
+  color: var(--submit-black);
+  background: var(--submit-primary);
+  cursor: default;
+  box-shadow: 4px 4px 0 var(--submit-black);
+}
+
+.contact-submit--success .contact-submit__icon {
+  color: var(--submit-black);
+  background: var(--submit-white);
+  border-color: var(--submit-black);
+}
+
+/* Disabled state */
+
+.contact-submit:disabled {
+  cursor: not-allowed;
+}
+
+.contact-submit--disabled {
+  color: var(--submit-gray);
+  background: #deded9;
+  box-shadow: 4px 4px 0 var(--submit-black);
+  opacity: 0.75;
+}
+
+.contact-submit--disabled .contact-submit__label {
+  color: var(--submit-gray);
+}
+
+.contact-submit--disabled .contact-submit__icon {
+  background: #bdbdb8;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .contact-submit {
+    min-height: 68px;
+    padding: 11px 12px 11px 15px;
+    gap: 9px;
+    box-shadow: 5px 5px 0 var(--submit-black);
+  }
+
+  .contact-submit__label {
+    font-size: 14px;
+  }
+
+  .contact-submit__icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .contact-submit__arrow {
+    width: 30px;
+    height: 30px;
+  }
+
+  .contact-submit__hint {
+    font-size: 8px;
+  }
+
+  .contact-submit__decoration {
+    right: 55px;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-submit,
+  .contact-submit__icon,
+  .contact-submit__arrow,
+  .contact-submit__decoration {
+    transition: none;
+  }
+
+  .contact-submit__spinner {
+    animation-duration: 2s;
+  }
+
+  .contact-submit:not(:disabled):hover,
+  .contact-submit:not(:disabled):active {
+    transform: none;
+  }
+}

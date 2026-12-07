@@ -1,0 +1,357 @@
+
+/* =========================================
+   CONTACT FIELD — NEO BRUTALISM
+========================================= */
+
+.contact-field {
+  --field-border: #111111;
+  --field-background: #FFFFFF;
+  --field-accent: #69DDF3;
+
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================
+   LABEL
+========================================= */
+
+.contact-field__label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.contact-field__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  color: var(--black, #111111);
+
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+
+  cursor: pointer;
+}
+
+.contact-field__label-text {
+  line-height: 1.4;
+}
+
+.contact-field__required {
+  color: #E96783;
+
+  font-size: 17px;
+  font-weight: 950;
+  line-height: 1;
+}
+
+.contact-field__field-type {
+  padding: 3px 6px;
+
+  background: var(--card, #ECECEC);
+  border: 1px solid var(--black, #111111);
+
+  color: var(--gray, #6A6A6A);
+
+  font-family: 'Courier New', monospace;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+
+/* =========================================
+   INPUT WRAPPER
+========================================= */
+
+.contact-field__input-wrapper {
+  position: relative;
+
+  display: flex;
+  align-items: stretch;
+
+  width: 100%;
+  min-height: 52px;
+
+  background: var(--field-background);
+  border: 2.5px solid var(--field-border);
+
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+/* =========================================
+   ICON BOX
+========================================= */
+
+.contact-field__icon-box {
+  width: 50px;
+  min-width: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--field-accent);
+  border-right: 2.5px solid var(--field-border);
+
+  color: var(--black, #111111);
+
+  transition: background 0.18s ease;
+}
+
+.contact-field__icon {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   INPUT
+========================================= */
+
+.contact-field__input {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 47px;
+
+  padding: 12px 14px;
+
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+
+  color: var(--black, #111111);
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.5;
+
+  transition: background 0.18s ease;
+}
+
+.contact-field__input--with-icon {
+  padding-left: 13px;
+}
+
+.contact-field__input::placeholder {
+  color: #999999;
+  opacity: 1;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.contact-field__input:focus {
+  outline: none;
+}
+
+.contact-field__input-decoration {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+
+  width: 0;
+  height: 4px;
+
+  background: var(--primary, #B2E85A);
+
+  transition: width 0.22s ease;
+}
+
+.contact-field__input-wrapper:focus-within {
+  box-shadow: 4px 4px 0 var(--black, #111111);
+  transform: translate(-1px, -1px);
+}
+
+.contact-field__input-wrapper:focus-within
+.contact-field__input-decoration {
+  width: 100%;
+}
+
+.contact-field__input-wrapper:focus-within
+.contact-field__icon-box {
+  background: var(--primary, #B2E85A);
+}
+
+/* =========================================
+   HINT
+========================================= */
+
+.contact-field__hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+
+  margin: 0;
+
+  color: var(--gray, #6A6A6A);
+
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 1.5;
+}
+
+.contact-field__hint-symbol {
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--accent-cyan, #69DDF3);
+  border: 1px solid var(--black, #111111);
+
+  color: var(--black, #111111);
+
+  font-family: Georgia, serif;
+  font-size: 10px;
+  font-weight: 900;
+  font-style: italic;
+}
+
+/* =========================================
+   ERROR
+========================================= */
+
+.contact-field--error {
+  --field-accent: #F77F98;
+}
+
+.contact-field--error .contact-field__input-wrapper {
+  border-color: var(--black, #111111);
+  box-shadow: 3px 3px 0 #F77F98;
+}
+
+.contact-field--error .contact-field__icon-box {
+  background: var(--accent-pink, #F77F98);
+}
+
+.contact-field--error .contact-field__input-decoration {
+  width: 100%;
+  background: var(--accent-pink, #F77F98);
+}
+
+.contact-field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+
+  margin: 0;
+  padding: 7px 9px;
+
+  background: #FFF0F3;
+  border-left: 3px solid var(--accent-pink, #F77F98);
+
+  color: #B82F50;
+
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.contact-field__error svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* =========================================
+   DISABLED
+========================================= */
+
+.contact-field--disabled {
+  opacity: 0.55;
+}
+
+.contact-field--disabled .contact-field__input-wrapper {
+  background: var(--card, #ECECEC);
+  border-style: dashed;
+  box-shadow: none;
+  transform: none;
+}
+
+.contact-field--disabled .contact-field__icon-box {
+  background: #D8D8D8;
+}
+
+.contact-field__input:disabled {
+  cursor: not-allowed;
+  color: var(--gray, #6A6A6A);
+  -webkit-text-fill-color: var(--gray, #6A6A6A);
+}
+
+.contact-field--disabled .contact-field__label {
+  cursor: not-allowed;
+}
+
+/* =========================================
+   AUTOFILL
+========================================= */
+
+.contact-field__input:-webkit-autofill,
+.contact-field__input:-webkit-autofill:hover,
+.contact-field__input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--black, #111111);
+  -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 520px) {
+  .contact-field {
+    gap: 7px;
+  }
+
+  .contact-field__label {
+    font-size: 11px;
+  }
+
+  .contact-field__input-wrapper {
+    min-height: 48px;
+  }
+
+  .contact-field__icon-box {
+    width: 45px;
+    min-width: 45px;
+  }
+
+  .contact-field__input {
+    min-height: 43px;
+    padding: 10px 11px;
+    font-size: 12px;
+  }
+
+  .contact-field__input::placeholder {
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-field__input-wrapper,
+  .contact-field__icon-box,
+  .contact-field__input-decoration,
+  .contact-field__input {
+    transition: none;
+  }
+}
