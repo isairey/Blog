@@ -1,10 +1,21 @@
 # BLOG — Neo-Brutalist Portfolio
 
-<p align="center">   <strong>Un espacio personal para compartir proyectos, ideas y experiencias de desarrollo.</strong> </p>
+<p align="center">
+  <strong>Un espacio personal para compartir proyectos, ideas y experiencias de desarrollo.</strong>
+</p>
 
-<p align="center">   <img src="[https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge\&logo=react\&logoColor=black)" alt="React 19"/>   <img src="[https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript&logoColor=white](https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript&logoColor=white)" alt="TypeScript"/>   <img src="[https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge\&logo=vite\&logoColor=white)" alt="Vite"/>   <img src="[https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge\&logo=tailwindcss\&logoColor=white)" alt="Tailwind CSS"/> </p>
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 19"/>
+  <img src="https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"/>
+  <img src="https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite"/>
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS"/>
+</p>
 
-<p align="center">   <a href="[https://github.com/isairey/Blog](https://github.com/isairey/Blog)">     <strong>Repositorio</strong>   </a> </p>
+<p align="center">
+  <a href="https://github.com/isairey/Blog">
+    <strong>Repositorio</strong>
+  </a>
+</p>
 
 ---
 
